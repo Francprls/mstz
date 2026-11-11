@@ -528,6 +528,7 @@ header.top .estado { font-size: 12px; white-space: nowrap; overflow: hidden; tex
 .acciones.mas-abierto .mas { display: flex; }
 .mas button { width: 100%; justify-content: flex-start; text-align: left; background: transparent; border: 0; color: var(--txt); padding: 11px 12px; min-height: 0; font-size: 14px; font-weight: 500; border-radius: 8px; }
 .mas button:hover { background: var(--marron); color: var(--txt); }
+.mas .ver-app { margin-top: 4px; padding: 8px 12px 4px; border-top: 1px solid var(--borde); font-size: 11px; color: var(--mute); font-variant-numeric: tabular-nums; }
 #btnTemaMenu { display: none; }
 @media (max-width: 640px) { #btnTemaMenu { display: flex; } }
 
@@ -741,6 +742,7 @@ nav.tabs a .n.ctl-b.err { color: var(--err); }
         <button id="btnHist" class="sec" style="display:none">Historial</button>
         <button id="btnNombre" class="sec" title="Tu nombre: se ve cuando editás un proyecto y queda en el historial">Mi nombre</button>
         <button id="btnCfg" class="sec" title="Conectar GitHub">GitHub</button>
+        <div class="ver-app" title="Versión de la app">v11 · 11/11/26 16:25</div>
       </div>
     </div>
   </header>
@@ -1076,11 +1078,16 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const restaFondoAncho = (esp === 15) ? 2 * E : E;
     const frenteLargo = r2(c.largoCajon - 2 * E);
     const frenteAncho = r2(c.hCajon - restaFrenteAncho);
+    // Frente Cajón: L Frente × A Frente cargados a mano. Con regla Puerta2 / Puerta32 se le resta al L Frente (el alto del frente) lo mismo que a una puerta
+    // y al A Frente (el ancho) 3 mm de juego, como la puerta de una hoja (L − 3). Sin regla queda como se cargó (y el motor avisa).
+    const conRegla = (c.corteFrente === 'Puerta2' || c.corteFrente === 'Puerta32');
+    const offFrente = conRegla ? PUERTA_OFFSETS[c.corteFrente] : 0;
+    const offFrenteAncho = conRegla ? -3 : 0;
     return [
       { pieza: 'Lateral de cajón', largo: r2(c.profCajon), ancho: r2(c.hCajon), espesor: E, cantidad: 2, tapacanto: '2 en Ancho', _tipo: 'Cajón' },
       { pieza: 'Trasera', largo: frenteLargo, ancho: frenteAncho, espesor: E, cantidad: 2, tapacanto: '2 en Largo', _tipo: 'Cajón' },
       { pieza: 'Fondo de cajón', largo: r2(c.profCajon), ancho: r2(c.largoCajon - restaFondoAncho), espesor: esp, cantidad: 1, tapacanto: 'Ninguno', _tipo: 'Cajón' },
-      { pieza: 'Frente Cajón', largo: r2(c.largoPlacaTirador), ancho: r2(c.anchoPlacaTirador), espesor: E, cantidad: 1,
+      { pieza: 'Frente Cajón', largo: r2(c.largoPlacaTirador + offFrente), ancho: r2(c.anchoPlacaTirador + offFrenteAncho), espesor: E, cantidad: 1,
         tapacanto: '2 en Largo, 2 en Ancho', _tipo: 'Cajón', _rol: 'Frente' },
     ];
   }
@@ -1188,7 +1195,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     (d.cajones || []).filter(r => str(r.idModulo) !== '').forEach(r => {
       const id = str(r.idModulo).trim();
       const c = { hCajon: num(r.h), largoCajon: num(r.l), profCajon: num(r.p), espesorFondo: num(r.fondo),
-                  largoPlacaTirador: num(r.lPlaca), anchoPlacaTirador: num(r.aPlaca) };
+                  largoPlacaTirador: num(r.lPlaca), anchoPlacaTirador: num(r.aPlaca), corteFrente: str(r.corte).trim() };
       if (!map.has(id)) map.set(id, []);
       map.get(id).push(c);
     });
@@ -1384,6 +1391,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
             av('Módulo ' + m.idModulo + ', cajón ' + (i + 1) + ': H de Cajón (' + c.hCajon +
                          'mm) está por debajo del mínimo funcional de ' + H_MIN_CAJON + 'mm.', { codigo: 'cajon-bajo', idModulo: m.idModulo, tabla: 'cajones' });
           }
+          if (c.corteFrente !== 'Puerta2' && c.corteFrente !== 'Puerta32') {
+            av('Módulo ' + m.idModulo + ', cajón ' + (i + 1) + ': el frente no tiene regla (Puerta2 o Puerta32): sale a la medida cargada, sin el juego de 2 o 32 mm en el alto ni los 3 mm en el ancho.', { codigo: 'frente-sin-regla', idModulo: m.idModulo, tabla: 'cajones' });
+          }
           try { explotarCajon_(c).forEach(calc => filas.push(armarFila_(m, calc, overrides, proy, cat))); }
           catch (e) { av('Módulo ' + m.idModulo + ', cajón ' + (i + 1) + ': ' + e.message, { codigo: 'error-cajon', idModulo: m.idModulo, tabla: 'cajones' }); }
         });
@@ -1404,10 +1414,11 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       filas.forEach(f => revisarMedidas(f, f.cortePuerta ? 'puertas' : (/cajón/i.test(String(f.pieza)) ? 'cajones' : 'modulos')));
 
       // Puerta con apertura Perfil L: tiene que haber un perfil L cargado para este módulo (propio o cubierto por el de otro módulo).
-      if (listaPuertas.some(p => esPerfilL_(p.tipoApertura))) {
+      const cajonPerfilL = (cajones.get(m.idModulo) || []).some(c => c.corteFrente === 'Puerta32');
+      if (listaPuertas.some(p => esPerfilL_(p.tipoApertura)) || cajonPerfilL) {
         const propios = (piezasSueltas.porModulo.get(m.idModulo) || []).filter(p => esPerfilL_(p.categoria));
         if (!propios.length && !piezasSueltas.cubiertos.has(m.idModulo)) {
-          av('Módulo ' + m.idModulo + ': tiene puerta con Perfil L pero no tiene cargado el largo del perfil L (se completa en la ficha, debajo de Puertas).', { codigo: 'perfil-l-sin-largo', idModulo: m.idModulo, tabla: 'puertas' });
+          av('Módulo ' + m.idModulo + ': tiene ' + (listaPuertas.some(p => esPerfilL_(p.tipoApertura)) ? 'puerta' : 'frente de cajón (Puerta32)') + ' con Perfil L pero no tiene cargado el largo del perfil L (se completa en la ficha, en la sección Perfil L).', { codigo: 'perfil-l-sin-largo', idModulo: m.idModulo, tabla: 'puertas' });
         }
       }
 
@@ -2564,6 +2575,15 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   function fichas(desc) {
     return String(desc || '').toLowerCase().split(/[^a-z0-9ñ]+/).filter(t => t.length >= 3 && !/^\d+(x\d*[.,]?\d+)?$/.test(t) && !/^\d+x/.test(t));
   }
+  // ¿La placa sirve para una pieza de este espesor? Los fondos de 5, 6 y 7 mm son medidas de compensación (no el espesor real):
+  // cualquier placa fina (hasta 7 mm, p. ej. la de 6 mm de Dilegno) les sirve. El fondo de cajón de 15 mm puede ir en la placa de 18.
+  function espesorOk(espPieza, espPlaca) {
+    if (!(espPieza > 0) || typeof espPlaca !== 'number') return true;
+    if (Math.abs(espPlaca - espPieza) < 1) return true;
+    if (espPieza <= 7 && espPlaca <= 7.5) return true;
+    if (espPieza === 15 && espPlaca >= 14.5 && espPlaca <= 18.5) return true;
+    return false;
+  }
   function cantoRelleno(cat, slot, ref) {
     const cand = []; cat.forEach(x => { if (x.tipo === 1 && tipoCanto(x) === slot) cand.push(x); });
     if (ref) {
@@ -2646,7 +2666,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const placa = cat.get(pid);
       if (!placa) { avisos.push('La placa ' + pid + ' no está en el catálogo cargado: no se exportó.'); return; }
       ['base', 'altura', 'espesor'].forEach(k => { if (typeof placa[k] !== 'number') sinDatosPlaca.add(k); });
-      if (esp > 0 && typeof placa.espesor === 'number' && Math.abs(placa.espesor - esp) >= 1) {
+      if (!espesorOk(esp, placa.espesor)) {
         lista.forEach(it => { const k = it.f.pieza + '|' + esp + '|' + pid; if (!desparejas.has(k)) desparejas.set(k, '“' + it.f.pieza + '” (' + esp + ' mm) tiene la placa “' + (placa.description || pid) + '” de ' + placa.espesor + ' mm'); });
       }
       if (typeof placa.veta !== 'boolean') sinDatosPlaca.add('veta');
@@ -2702,7 +2722,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     return out;
   }
 
-  root.Dilegno = { descripciones, siglas, cantoRelleno, armar, zip, girar, idDe, cantos, mapa, LADOS, GRUPO };
+  root.Dilegno = { espesorOk, descripciones, siglas, cantoRelleno, armar, zip, girar, idDe, cantos, mapa, LADOS, GRUPO };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -3086,14 +3106,15 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     },
     cajones: {
       titulo: 'Cajones', arr: 'cajones',
-      ayuda: 'Una fila por cajón. H, L y P son las medidas del cajón armado; el Frente Cajón (L Frente × A Frente) se carga a mano. Fondo: 5 o 15 mm. Alto mínimo funcional: 100 mm (sólo avisa).',
+      ayuda: 'Una fila por cajón. H, L y P son las medidas del cajón armado; el Frente Cajón (L Frente × A Frente) se carga a mano. Regla frente: igual que en las puertas, Puerta2 le resta 2 mm al L Frente (el alto del frente) y Puerta32 le resta 32 (Perfil L); con cualquiera de las dos, al A Frente (el ancho) se le restan 3 mm. Sin regla el frente sale a la medida cargada y avisa. Fondo: 5 o 15 mm. Alto mínimo funcional: 100 mm (sólo avisa).',
       cols: [
         { k: 'idModulo', t: 'ID Módulo', tipo: 'sel', opts: optsModulos, vacio: '—' },
         { k: 'h', t: 'H', tipo: 'num' }, { k: 'l', t: 'L', tipo: 'num' }, { k: 'p', t: 'P', tipo: 'num' },
         { k: 'fondo', t: 'Fondo', tipo: 'sel', opts: () => [{ v: 5, l: '5 mm' }, { v: 15, l: '15 mm' }] },
         { k: 'lPlaca', t: 'L Frente', tipo: 'num' }, { k: 'aPlaca', t: 'A Frente', tipo: 'num' },
+        { k: 'corte', t: 'Regla frente', tipo: 'sel', vacio: '— elegir —', opts: () => [{ v: 'Puerta2', l: 'Puerta2 (−2)' }, { v: 'Puerta32', l: 'Puerta32 (−32)' }] },
       ],
-      nuevo() { const u = D.cajones[D.cajones.length - 1]; return u ? Object.assign({}, u) : { idModulo: '', h: '', l: '', p: '', fondo: 15, lPlaca: '', aPlaca: '' }; },
+      nuevo() { const u = D.cajones[D.cajones.length - 1]; return u ? Object.assign({}, u) : { idModulo: '', h: '', l: '', p: '', fondo: 15, lPlaca: '', aPlaca: '', corte: '' }; },
     },
     overrides: {
       titulo: 'Override', arr: 'overrides',
@@ -3459,7 +3480,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (!R || !R.ok) return [];
     return detallesAvisos().filter(d => d.idModulo === id);
   }
-  const RESUMEN_AVISO = { 'medida-invalida': 'medida en cero', 'puerta-repetida': 'puerta repetida', 'suelta-repetida': 'pieza repetida', 'perfil-l-sin-largo': 'falta perfil L', 'piso-aplicado-sin-pieza': 'falta piso aplicado', 'sin-puertas': 'falta puerta', 'cajonera-sin-cajones': 'faltan cajones', 'id-repetido': 'ID repetido', 'cajon-bajo': 'cajón muy bajo',
+  const RESUMEN_AVISO = { 'medida-invalida': 'medida en cero', 'puerta-repetida': 'puerta repetida', 'suelta-repetida': 'pieza repetida', 'perfil-l-sin-largo': 'falta perfil L', 'piso-aplicado-sin-pieza': 'falta piso aplicado', 'sin-puertas': 'falta puerta', 'cajonera-sin-cajones': 'faltan cajones', 'id-repetido': 'ID repetido', 'cajon-bajo': 'cajón muy bajo', 'frente-sin-regla': 'frente sin regla',
     'suelta-duplicada': 'pieza duplicada', 'tapacanto-cantidad': 'revisar tapacantos', 'tapacanto-filas-abiertas': 'revisar tapacantos',
     'taller-cantidad': 'revisar corte en taller', 'puertas-hechas-con-filas': 'puertas sin usar', 'error-puerta': 'revisar puerta', 'error-cajon': 'revisar cajón' };
   function resumenAviso(d) { return RESUMEN_AVISO[d && d.codigo] || 'revisar aviso'; }
@@ -3553,7 +3574,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     return r ? String(r.idModulo).trim() : '';
   }
   function sumaPerfilL(id, row) { return [id].concat(Array.isArray(row && row.cubre) ? row.cubre : []).reduce((s, x) => s + num((moduloPorId(String(x).trim()) || {}).l), 0); }
-  function tienePuertaPerfilL(id) { return D.puertas.some(r => String(r.idModulo || '').trim() === id && M.esPerfilL_(r.tipo)); }
+  function tienePuertaPerfilL(id) { return D.puertas.some(r => String(r.idModulo || '').trim() === id && M.esPerfilL_(r.tipo)) || D.cajones.some(r => String(r.idModulo || '').trim() === id && String(r.corte || '').trim() === 'Puerta32'); }
   function seccionPerfilL(id) {
     const conPuerta = tienePuertaPerfilL(id), i = indicePerfilL(id), row = i >= 0 ? D.sueltas[i] : null, dueno = duenoPerfilL(id);
     if (!conPuerta && !row && !dueno) return '';
@@ -4821,7 +4842,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const sinCanto = ['arr', 'ab', 'izq', 'der'].filter(l => { const v = num(f[l]); return v && idCat(v === 1 ? f.tapacantoPrincipal : f.tapacantoSecundario) === null; });
       if (sinCanto.length) CTL.push(Object.assign({ codigo: 'prov-sin-canto', texto: 'Dilegno: ' + quien + ' tiene lados con canto pero sin el tapacanto (principal o secundario) elegido: saldría sin canto.' }, base));
       const placa = cat.get(pid), esp = num(f.espesor);
-      if (placa && typeof placa.espesor === 'number' && esp > 0 && Math.abs(placa.espesor - esp) >= 1) CTL.push(Object.assign({ codigo: 'prov-espesor', texto: 'Dilegno: ' + quien + ' (' + esp + ' mm) tiene la placa “' + (placa.description || pid) + '” de ' + placa.espesor + ' mm.' }, base));
+      if (placa && !window.Dilegno.espesorOk(esp, placa.espesor)) CTL.push(Object.assign({ codigo: 'prov-espesor', texto: 'Dilegno: ' + quien + ' (' + esp + ' mm) tiene la placa “' + (placa.description || pid) + '” de ' + placa.espesor + ' mm.' }, base));
     });
   }
   function ctlPara(destino) { return CTL.filter(x => x.destino === 'ambos' || x.destino === destino); }
@@ -5734,7 +5755,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
           D.modulos.push(m); creados.push(m.id);
           (t.puertas || []).forEach(pu => D.puertas.push(Object.assign({}, pu, { idModulo: m.id })));
           (t.cajones || []).forEach(c => D.cajones.push({ idModulo: m.id, h: c.h, l: (c.dl === '' || c.dl === undefined) ? '' : Number(L) + Number(c.dl), p: c.p, fondo: c.fondo,
-            lPlaca: (c.dlPlaca === '' || c.dlPlaca === undefined) ? '' : Number(L) + Number(c.dlPlaca), aPlaca: c.aPlaca }));
+            lPlaca: (c.dlPlaca === '' || c.dlPlaca === undefined) ? '' : Number(L) + Number(c.dlPlaca), aPlaca: c.aPlaca, corte: c.corte || '' }));
         }
         tocado(true); dlg.close(); if (tab !== 'modulos') { tab = 'ficha'; fichaSel = creados[0]; } render();
         toast('Se creó' + (n > 1 ? 'ron ' + n + ' módulos' : ' el módulo') + ': ' + creados.join(', '), 'ok');
@@ -5751,7 +5772,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       nombre,
       modulo: { tipo: m.tipo, h: m.h, l: m.l, p: m.p, material: m.material || '', eMovil: m.eMovil || 0, eFijo: m.eFijo || 0, pteExtra: m.pteExtra || 0, fondo: m.fondo !== false, puertasHechas: m.puertasHechas === true, observaciones: m.observaciones || '' },
       puertas: D.puertas.filter(r => String(r.idModulo).trim() === id).map(r => { const c = JSON.parse(JSON.stringify(r)); delete c.idModulo; return c; }),
-      cajones: D.cajones.filter(r => String(r.idModulo).trim() === id).map(r => ({ h: r.h, dl: rel(r.l), p: r.p, fondo: r.fondo, dlPlaca: rel(r.lPlaca), aPlaca: r.aPlaca })),
+      cajones: D.cajones.filter(r => String(r.idModulo).trim() === id).map(r => ({ h: r.h, dl: rel(r.l), p: r.p, fondo: r.fondo, dlPlaca: rel(r.lPlaca), aPlaca: r.aPlaca, corte: r.corte || '' })),
     };
     const lista = St.tiposCompartidos().slice();
     const ya = lista.findIndex(x => String(x.nombre).toLowerCase() === nombre.toLowerCase());
