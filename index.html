@@ -717,6 +717,99 @@ nav.tabs a .n.ctl-b.err { color: var(--err); }
 #navInf a.ctl.ctl-err::after { background: var(--err); }
 @media print { .cutstep button:not(.cn), .ctl-ico, .faltan { display: none !important; } table.tabla-corte tr.ctl-fila td { background: none !important; box-shadow: none !important; } .ctl-panel { display: none !important; } .cutstep button.cn { border: 0; background: none; color: #000; padding: 0; min-width: 0; } }
 </style>
+<style id="css-tierra">
+/* ===== Colores Tierra: un color por tipo de pieza (siempre el mismo) y uno por tipo de módulo ===== */
+:root { --on-s: #1A1713; --s-puertas: #D9A875; --s-cajones: #B3C483; --s-perfil: #E79F87; --s-piso: #D9BB5A; --s-material: #9FC0D2; --s-sueltas: #D2A7C9; --s-taller: #E99494; --s-tapa: #8FC7B4; --s-neutro: #B9B6AC; --tc-proyecto: #C2BA9E; --tc-ficha: #B3C483; --tc-manual: #E2AC74; --tc-overrides: #9FC0D2; --tc-taller: #E99494; --tc-proveedores: #8FC7B4; --tc-listas: #AAB9D8; }
+:root[data-tema="claro"] { --on-s: #FFFFFF; --s-puertas: #7A4E24; --s-cajones: #55652F; --s-perfil: #9A4A33; --s-piso: #725A10; --s-material: #456070; --s-sueltas: #6E4A66; --s-taller: #8F3A3A; --s-tapa: #35665A; --s-neutro: #5F6059; --tc-proyecto: #6B6450; --tc-ficha: #55652F; --tc-manual: #8A5320; --tc-overrides: #456070; --tc-taller: #8F3A3A; --tc-proveedores: #35665A; --tc-listas: #4A5A74; }
+[data-sec="puertas"] { --s: var(--s-puertas); }
+[data-sec="cajones"] { --s: var(--s-cajones); }
+[data-sec="perfil"] { --s: var(--s-perfil); }
+[data-sec="piso"] { --s: var(--s-piso); }
+[data-sec="material"] { --s: var(--s-material); }
+[data-sec="sueltas"] { --s: var(--s-sueltas); }
+[data-sec="taller"] { --s: var(--s-taller); }
+[data-sec="tapa"] { --s: var(--s-tapa); }
+[data-sec="neutro"] { --s: var(--s-neutro); }
+[data-tipo="bajos"] { --mc: #DDB98C; --mb: color-mix(in srgb, #DDB98C 18%, var(--card)); }
+[data-tipo="alacena"] { --mc: #BECB98; --mb: color-mix(in srgb, #BECB98 18%, var(--card)); }
+[data-tipo="abatible"] { --mc: #E7A68D; --mb: color-mix(in srgb, #E7A68D 18%, var(--card)); }
+[data-tipo="nicho"] { --mc: #E0C568; --mb: color-mix(in srgb, #E0C568 18%, var(--card)); }
+[data-tipo="columna"] { --mc: #A3C0CF; --mb: color-mix(in srgb, #A3C0CF 18%, var(--card)); }
+[data-tipo="cajonera"] { --mc: #D3A8C6; --mb: color-mix(in srgb, #D3A8C6 18%, var(--card)); }
+[data-tipo="otro"] { --mc: #C4C1B8; --mb: color-mix(in srgb, #C4C1B8 18%, var(--card)); }
+:root[data-tema="claro"] [data-tipo="bajos"] { --mc: #5E3A17; --mb: #E6D3B8; }
+:root[data-tema="claro"] [data-tipo="alacena"] { --mc: #3F4A22; --mb: #D8DFC4; }
+:root[data-tema="claro"] [data-tipo="abatible"] { --mc: #7C3520; --mb: #EBD0C3; }
+:root[data-tema="claro"] [data-tipo="nicho"] { --mc: #5F4B07; --mb: #EFE0B0; }
+:root[data-tema="claro"] [data-tipo="columna"] { --mc: #2F4653; --mb: #CFD9DE; }
+:root[data-tema="claro"] [data-tipo="cajonera"] { --mc: #5C3752; --mb: #E2D0DA; }
+:root[data-tema="claro"] [data-tipo="otro"] { --mc: #4A4B45; --mb: #E4E2DA; }
+
+/* Lista de módulos: el fondo es el del tipo, sin contorno; el abierto queda relleno */
+.f-items .f-mod[data-tipo] { background: var(--mb); border: 0; box-shadow: none; }
+.f-items .f-mod[data-tipo] .f-sub, .f-items .f-mod[data-tipo] b { color: var(--mc); }
+.f-items .f-mod[data-tipo] b .id-pill { background: var(--mc); color: var(--on-s); border: 0; }
+.f-items .f-mod[data-tipo] .dot { box-shadow: 0 0 0 2px var(--card); }
+.f-items .f-mod[data-tipo] .f-warn { color: #F2C879 !important; }
+:root[data-tema="claro"] .f-items .f-mod[data-tipo] .f-warn { color: #6B4400 !important; }
+.f-items .f-mod[data-tipo] .cp { background: var(--card); }
+.f-items .f-mod.on[data-tipo] { background: var(--mc); }
+.f-items .f-mod.on[data-tipo] .f-sub, .f-items .f-mod.on[data-tipo] b { color: var(--on-s); }
+.f-items .f-mod.on[data-tipo] b .id-pill { background: var(--on-s); color: var(--mc); }
+.f-items .f-mod.on[data-tipo] .f-warn { color: #5A3A00 !important; }
+:root[data-tema="claro"] .f-items .f-mod.on[data-tipo] .f-warn { color: #FFE2A8 !important; }
+
+/* Ficha: encabezado, pestañas internas y panel */
+.f-cab { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.f-cab .id-pill[data-tipo] { background: var(--mc); color: var(--on-s); border: 0; }
+.f-cab .chip.chip-tipo[data-tipo] { background: var(--mb); color: var(--mc); border-color: transparent; font-weight: 700; }
+.f-cab .f-borrar { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; }
+.f-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; margin-bottom: 10px; }
+.f-tabs button.f-tab { min-width: 0; height: 52px; padding: 0 2px; border: 0; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; line-height: 1.1; background: color-mix(in srgb, var(--s) 12%, var(--card)); color: var(--s); filter: none; opacity: 1; cursor: pointer; }
+.f-tabs button.f-tab.on { background: var(--s); color: var(--on-s); }
+.f-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f-p[hidden] { display: none; }
+.f-cuerpo.con-lado { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 12px; align-items: start; }
+.f-lado .tabla-wrap { overflow-x: auto; }
+.f-lado table.tabla-corte th { padding: 6px 2px; letter-spacing: 0; }
+.f-lado table.tabla-corte td { padding: 5px 2px; }
+.f-lado table.tabla-corte td.mat { overflow-wrap: anywhere; }
+.f-lado .pz-tag { width: 16px; height: 16px; border-radius: 4px; }
+.f-lado .pz-tag svg { width: 11px; height: 11px; }
+@media (min-width: 1500px) { .f-cuerpo.con-lado { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } }
+@media (max-width: 420px) { .f-tabs { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Encabezado de cada sección: etiqueta suave del tamaño del título */
+.f-detalle .fsec[data-sec] { border-radius: 8px; }
+.f-enc { display: inline-flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; box-sizing: border-box; min-height: 30px; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--s) 12%, var(--card)); color: var(--s); font-size: 13px; font-weight: 700; text-transform: none; letter-spacing: 0; vertical-align: middle; }
+.f-enc svg { flex: none; }
+.f-enc .chip { color: inherit; border-color: color-mix(in srgb, var(--s) 45%, transparent); }
+.f-enc .chip.ctl-chip { color: var(--warn); border-color: var(--warn); }
+
+/* La misma pieza, el mismo color (Así va saliendo y Taller) */
+.pz-tag { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--s); color: var(--on-s); }
+.pz-tag[data-tipo] { background: var(--mc); }
+
+/* Control manual: cada tabla con el color de su tipo de pieza */
+.seg a[data-sec] { background: color-mix(in srgb, var(--s) 12%, var(--card)); color: var(--s); box-shadow: none; }
+.seg a[data-sec].on { background: var(--s); color: var(--on-s); box-shadow: none; }
+
+/* Pestañas de la app: la activa va en color pleno */
+nav.tabs a[data-tab] { color: var(--tc, var(--mute)); }
+nav.tabs a[data-tab] svg { color: inherit; }
+nav.tabs a[data-tab].activa { background: var(--tc, var(--info)); color: var(--on-s); box-shadow: none; }
+nav.tabs a[data-tab].activa .n, nav.tabs a[data-tab].activa .n.ctl-b, nav.tabs a[data-tab].activa .n.ctl-b.err { color: var(--on-s); opacity: 1; }
+#navInf a[data-nav]:not([data-nav="mas"]) { color: var(--tc); }
+#navInf a[data-nav]:not([data-nav="mas"]) svg { color: inherit; }
+#navInf a[data-nav].on { background: var(--tc, var(--info)); color: var(--on-s); }
+#navInf a[data-nav].on svg { background: transparent; color: inherit; }
+
+@media print {
+  .f-tabs, .pz-tag { display: none !important; }
+  .f-p[hidden] { display: block !important; }
+  .f-cuerpo.con-lado { display: block; }
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -826,6 +919,9 @@ i.ag-sem.hecha, i.ag-sem.terminado { background: transparent; border: 2px solid 
 [data-tab="agenda"], [data-nav="agenda"] { --tc: var(--tc-agenda); }
 /* Taller → ficha: la sección de la pieza queda a la vista y se marca un momento */
 .f-detalle .fsec { scroll-margin-top: 110px; }
+/* Pantalla angosta: la ficha se abre debajo del módulo elegido, dentro de la lista */
+@media (max-width: 720px) { .f-detalle.f-cerrada { display: none; } }
+.f-items > .f-detalle { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 2px solid var(--borde2); }
 .f-sec-res { outline: 2px solid var(--info); outline-offset: 4px; border-radius: 8px; transition: outline-color .6s; }
 /* Semáforo del proyecto abierto, debajo de su nombre (en el celular también se ve) */
 header.top .titulo .sub.ag-sub { position: relative; overflow: visible; text-overflow: clip; white-space: normal; display: flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 500; color: var(--mute); }
@@ -2931,6 +3027,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   let ocultarCortadas = false;   // vista Taller (por módulo) / etiquetas: esconder piezas ya cortadas
   let avisosAbierto = false;
   let fichaSel = '';             // ID del módulo abierto en la pestaña Fichas
+  let fichaCerrada = false;      // true: no hay ninguna ficha desplegada (se tocó de nuevo el módulo abierto)
   const modoSel = {};            // selección por lote: contexto -> true mientras el modo está activo
   const sel = new Set();         // elegidas: referencias a filas, o claves de texto para los elementos de las listas compartidas
   // Deshacer / rehacer: fotos del proyecto (sin meta). Los cambios seguidos en pocos segundos se juntan en un paso.
@@ -3239,7 +3336,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
 
   function subnavManual() {
     ultimoManual = tab;
-    return '<div class="card no-print" style="padding:10px 14px"><div class="barra" style="margin:0"><div class="seg">' + MANUAL.map(([k, t]) => '<a data-tab="' + k + '" class="' + (tab === k ? 'on' : '') + '">' + t + (D[TABLAS[k].arr].length ? ' <span style="opacity:.6">' + D[TABLAS[k].arr].length + '</span>' : '') + '</a>').join('') + '</div>' +
+    return '<div class="card no-print" style="padding:10px 14px"><div class="barra" style="margin:0"><div class="seg">' + MANUAL.map(([k, t]) => '<a data-tab="' + k + '" data-sec="' + ({ puertas: 'puertas', cajones: 'cajones', sueltas: 'sueltas', tapacantos: 'tapa' }[k] || 'neutro') + '" class="' + (tab === k ? 'on' : '') + '">' + t + (D[TABLAS[k].arr].length ? ' <span style="opacity:.6">' + D[TABLAS[k].arr].length + '</span>' : '') + '</a>').join('') + '</div>' +
       '<span class="hint" style="margin:0">Carga manual de las mismas tablas que usan las fichas: lo que cambies acá aparece en la ficha y al revés.</span></div></div>';
   }
   function barraCatalogo() {
@@ -3308,7 +3405,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         '<button class="sec mini cn" data-acc="cut-un" data-ck="' + esc(k) + '" data-n="' + N + '" data-d="todo" title="Marcar todas / ninguna">' + n + '/' + N + '</button>' +
         '<button class="sec mini" data-acc="cut-un" data-ck="' + esc(k) + '" data-n="' + N + '" data-d="1" title="Marcar una unidad más como cortada"' + (hecha ? ' disabled' : '') + '>+</button></span>';
     const clases = [hecha ? 'cortada' : '', parcial ? 'parcial' : '', ctl.length ? 'ctl-fila' : ''].filter(Boolean).join(' ');
-    return '<tr' + (clases ? ' class="' + clases + '"' : '') + (tit ? ' title="' + esc(tit) + '"' : '') + '><td class="n chk' + (N > 1 ? ' cnt' : '') + '">' + celda + '</td><td><span class="nom">' + lnkMod(idMod, esc(nombreVis(p)), secDePieza(p)) + chipsMec(p) + (ctl.length ? '<span class="ctl-ico" title="' + esc(tit) + '">⚠</span>' : '') + (parcial ? '<span class="faltan">faltan ' + (N - n) + '</span>' : '') + '</span>' + (p.observaciones ? '<div class="obs-p">' + esc(p.observaciones) + '</div>' : '') + '</td>' + (p.material ? '<td class="mat">' + esc(p.material) + '</td>' : '<td class="mat sin">–</td>') +
+    return '<tr' + (clases ? ' class="' + clases + '"' : '') + (tit ? ' title="' + esc(tit) + '"' : '') + '><td class="n chk' + (N > 1 ? ' cnt' : '') + '">' + celda + '</td><td><span class="nom">' + tagPieza(p, idMod) + lnkMod(idMod, esc(nombreVis(p)), secDePieza(p)) + chipsMec(p) + (ctl.length ? '<span class="ctl-ico" title="' + esc(tit) + '">⚠</span>' : '') + (parcial ? '<span class="faltan">faltan ' + (N - n) + '</span>' : '') + '</span>' + (p.observaciones ? '<div class="obs-p">' + esc(p.observaciones) + '</div>' : '') + '</td>' + (p.material ? '<td class="mat">' + esc(p.material) + '</td>' : '<td class="mat sin">–</td>') +
       '<td class="n">' + p.cantidad + '</td><td class="n">' + p.largo + '</td><td class="n">' + p.ancho + '</td><td class="n">' + p.espesor + '</td>' + tapsHtml(p) + '</tr>';
   }
   const THEAD_TALLER = '<thead><tr><th class="n">✓</th><th>Pieza</th><th>Material</th><th class="n">Cant.</th><th class="n">L</th><th class="n">A</th><th class="n">E</th><th class="n">T.L.</th><th class="n">T.A.</th></tr></thead>';
@@ -3504,6 +3601,32 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   function campoFicha(tk, i, c, row) { return '<div class="campo"><label class="l">' + esc(c.t) + '</label>' + interiorCelda(tk, i, c, row) + '</div>'; }
 
   // Mini tabla de una sección de la ficha: las mismas columnas y los mismos data-k que las pestañas de tablas.
+  const SECI = { med: 'M4 20L20 4M4 20h6M4 20v-6M20 4h-6M20 4v6', puertas: 'M5 21V3h14v18M3 21h18M15 12v2', cajones: 'M4 4h16v16H4zM4 12h16M10 8h4M10 16h4', perfil: 'M6 4v16h12', piso: 'M3 18h18M5 14h14M7 10h10', material: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', sueltas: 'M5 8l7-4 7 4v8l-7 4-7-4zM5 8l7 4 7-4M12 12v8', taller: 'M14 7a4 4 0 0 1 5-4l-3 3 2 2 3-3a4 4 0 0 1-5 5l-8 9-2-2 9-8z', tapa: 'M6 6l12 12M6 18L18 6M6 6a2 2 0 1 0 .1 0M6 18a2 2 0 1 0 .1 0', salida: 'M4 6h16M4 12h16M4 18h10', modulo: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9' };
+  const secIco = (k, t) => '<svg aria-hidden="true" width="' + (t || 17) + '" height="' + (t || 17) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + SECI[k] + '"/></svg>';
+  const encSec = (k, titulo, extra) => '<span class="f-enc">' + secIco(k) + '<span>' + titulo + '</span>' + (extra || '') + '</span>';
+  const SEC_DE_TABLA = { puertas: 'puertas', cajones: 'cajones', overrides: 'material', sueltas: 'sueltas' };
+  const TIPO_KEY = { 'Bajos': 'bajos', 'Alacena': 'alacena', 'Alacena Abatible': 'abatible', 'Nicho Abierto': 'nicho', 'Columna': 'columna', 'Cajonera': 'cajonera' };
+  const tipoKey = (t) => TIPO_KEY[String(t || '').trim()] || 'otro';
+  // Marca de color de una pieza: el mismo color que tiene su sección en la ficha; las piezas propias del módulo usan el del tipo de módulo.
+  function tagPieza(p, idMod) {
+    const m = moduloPorId(idMod);
+    let sec = (secDePieza(p) || '').replace(/^f-(sec-)?/, '').replace('perfil-l', 'perfil');
+    if (m && cortesTallerDe(m).some(x => x.pieza === p.pieza)) sec = 'taller';
+    const dato = sec ? ' data-sec="' + sec + '"' : ' data-tipo="' + tipoKey(m && m.tipo) + '"';
+    const nombre = { puertas: 'Puertas', cajones: 'Cajones', perfil: 'Perfil L', piso: 'Piso aplicado', sueltas: 'Piezas sueltas', taller: 'Corte en taller' }[sec] || 'Módulo';
+    return '<span class="pz-tag"' + dato + ' title="' + nombre + '">' + secIco(sec || 'modulo', 15) + '</span>';
+  }
+
+  // Pestañas internas de la ficha. La elegida se conserva al pasar de un módulo a otro.
+  let fichaTab = 'med';
+  const mqAncha = matchMedia('(min-width: 1200px)');   // desde este ancho, “Así va saliendo” queda al costado
+  function mostrarFichaTab(k) {
+    const d = document.querySelector('#main .f-detalle'); if (!d || !d.querySelector('.f-p[data-p="' + k + '"]')) return;
+    fichaTab = k;
+    d.querySelectorAll('.f-p').forEach(x => { x.hidden = x.dataset.p !== k; });
+    d.querySelectorAll('.f-tab').forEach(x => { const on = x.dataset.ftab === k; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  }
+
   function seccionFicha(titulo, tk, id, textoAdd, opt) {
     opt = opt || {};
     const T = TABLAS[tk];
@@ -3514,11 +3637,11 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const head = (modo ? '<th></th>' : '') + cols.map(c => '<th>' + esc(c.t) + '</th>').join('') + (opt.extraTh ? '<th>' + opt.extraTh + '</th>' : '') + '<th></th>';
     const cuerpo = filas.map(({ row, i }) => '<tr>' + (modo ? '<td class="selc">' + chkSel(ctx, tk + ':' + i, row) + '</td>' : '') + cols.map(c => celdaEt(tk, i, c, row)).join('') + (opt.extraTd ? '<td class="ro" data-l="' + esc(opt.extraTh || '') + '">' + opt.extraTd(row) + '</td>' : '') +
       '<td class="acc"><button class="sec ico" data-acc="f-dup" data-t="' + tk + '" data-i="' + i + '" title="Duplicar fila">' + ICO.copy + ' Duplicar</button> <button class="peligro ico" data-acc="f-del" data-t="' + tk + '" data-i="' + i + '" title="Borrar fila">' + ICO.trash + ' Eliminar</button></td></tr>').join('');
-    const cab = '<h4>' + esc(titulo) + (filas.length ? ' <span class="chip">' + filas.length + '</span>' : '') + '</h4>' + (opt.ayuda ? '<p class="hint" style="margin:0 0 8px">' + esc(opt.ayuda) + '</p>' : '');
+    const cab = '<h4>' + encSec(SEC_DE_TABLA[tk], esc(titulo), filas.length ? ' <span class="chip">' + filas.length + '</span>' : '') + '</h4>' + (opt.ayuda ? '<p class="hint" style="margin:0 0 8px">' + esc(opt.ayuda) + '</p>' : '');
     const cierre = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="sec mini" data-acc="f-add" data-t="' + tk + '">' + esc(textoAdd) + '</button>' + (filas.length > 1 ? btnSel(ctx) : '') + '</div>';
     const cuerpoHtml = (modo && filas.length ? barraSel(ctx) : '') + (filas.length ? '<div class="cards-wrap"><table class="t t-cards"><thead><tr>' + head + '</tr></thead><tbody>' + cuerpo + '</tbody></table></div>' : '') + cierre;
     if (opt.plegable) return '<details class="fsec" id="f-sec-' + tk + '"' + (filas.length ? ' open' : '') + '><summary>' + cab.replace(/^<h4>/, '<span>').replace(/<\/h4>/, '</span>') + '</summary>' + cuerpoHtml + '</details>';
-    return '<div class="fsec" id="f-sec-' + tk + '">' + cab + cuerpoHtml + '</div>';
+    return '<div class="fsec" data-sec="' + SEC_DE_TABLA[tk] + '" id="f-sec-' + tk + '">' + cab + cuerpoHtml + '</div>';
   }
 
   // Tapacantos dentro de la ficha: una tarjeta por pieza, todos los datos a la vista sin recorrer horizontalmente.
@@ -3536,7 +3659,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         '<div class="tc-mat">' + f('materialPlaca') + f('tapPrincipal') + f('tapSecundario') + '</div>' +
         (av ? '<div class="tc-aviso">⚠ ' + esc(av) + '</div>' : '') + '</div>';
     }).join('');
-    return '<details class="fsec"' + (filas.length ? ' open' : '') + '><summary><span>Enviar piezas al proveedor (Tapacantos)' + (filas.length ? ' <span class="chip">' + filas.length + '</span>' : '') + '</span></summary>' +
+    return '<details class="fsec" data-sec="tapa" id="f-sec-tapacantos"' + (filas.length ? ' open' : '') + '><summary>' + encSec('tapa', 'Enviar piezas al proveedor (Tapacantos)', filas.length ? ' <span class="chip">' + filas.length + '</span>' : '') + '</summary>' +
       '<p class="hint" style="margin:0 0 8px">Elegí la pieza y los lados con canto. <strong>Cant. a enviar</strong>: cuántas piezas de ese tipo van al proveedor; vacío = todas las que haya. Para mandar todo el módulo: elegí los materiales en una fila y tocá <strong>Agregar todas las piezas del módulo</strong>. Si otros módulos van igual, tocá <strong>Aplicar a otros módulos…</strong>.</p>' + (modo && filas.length ? barraSel(ctx) : '') + tarjetas +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="sec mini" data-acc="f-add" data-t="tapacantos">+ Tapacanto</button>' + (filas.length > 1 ? btnSel(ctx) : '') + '<button class="sec mini" data-acc="tc-todas-ficha" title="Agrega una fila por cada pieza del módulo, con los materiales de la última fila que cargaste">⊞ Agregar todas las piezas del módulo</button>' + (filas.length ? '<button class="sec mini" data-acc="tc-aplicar-ficha" title="Copia estas filas de Tapacantos a otros módulos">⇉ Aplicar a otros módulos…</button>' : '') + '</div></details>';
   }
@@ -3561,7 +3684,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         (nuevo ? '' : '<div class="f-taller-cant"><label class="l">Unidades</label><input type="number" inputmode="numeric" min="1" step="1" data-taller-cant="' + j + '" value="' + esc(v.cantidad) + '" placeholder="todas"></div>' +
           '<span class="hint f-taller-de">' + (total ? 'de ' + total : '') + '</span>') + '</div>';
     };
-    return '<div class="fsec"><h4>Corte en taller' + (elegidas.length ? ' <span class="chip">' + elegidas.length + '</span>' : '') + '</h4>' +
+    return '<div class="fsec" data-sec="taller" id="f-sec-taller"><h4>' + encSec('taller', 'Corte en taller', elegidas.length ? ' <span class="chip">' + elegidas.length + '</span>' : '') + '</h4>' +
       '<p class="hint" style="margin:0 0 8px">Las piezas que elijas acá las cortan ustedes: <strong>no salen en la Lista de Cortes ni en Dilegno</strong>; van a la lista “Cortes en Taller” (y siguen en Taller). <strong>Unidades</strong>: cuántas se cortan en el taller; vacío = todas las de ese tipo. Al elegir una pieza aparece otro desplegable para agregar más.</p>' +
       '<div class="f-taller">' + elegidas.map(renglon).join('') + renglon(null, elegidas.length) + '</div></div>';
   }
@@ -3578,12 +3701,12 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   function seccionPerfilL(id) {
     const conPuerta = tienePuertaPerfilL(id), i = indicePerfilL(id), row = i >= 0 ? D.sueltas[i] : null, dueno = duenoPerfilL(id);
     if (!conPuerta && !row && !dueno) return '';
-    if (dueno) return '<div class="fsec" id="f-perfil-l"><h4>Perfil L</h4><p class="hint" style="margin:0 0 8px">El perfil L de este módulo es el de <strong>' + esc(dueno) + '</strong>: un solo perfil recorre los dos módulos.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sec mini" data-acc="perfil-ir" data-id="' + esc(dueno) + '">Ir a ' + esc(dueno) + '</button><button class="sec mini" data-acc="perfil-quitar-cubre" data-id="' + esc(id) + '" data-dueno="' + esc(dueno) + '">Que este módulo tenga su propio perfil</button></div></div>';
+    if (dueno) return '<div class="fsec" data-sec="perfil" id="f-perfil-l"><h4>' + encSec('perfil', 'Perfil L') + '</h4><p class="hint" style="margin:0 0 8px">El perfil L de este módulo es el de <strong>' + esc(dueno) + '</strong>: un solo perfil recorre los dos módulos.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sec mini" data-acc="perfil-ir" data-id="' + esc(dueno) + '">Ir a ' + esc(dueno) + '</button><button class="sec mini" data-acc="perfil-quitar-cubre" data-id="' + esc(id) + '" data-dueno="' + esc(dueno) + '">Que este módulo tenga su propio perfil</button></div></div>';
     const cubre = Array.isArray(row && row.cubre) ? row.cubre.map(x => String(x).trim()) : [];
     const cand = D.modulos.map(m => String(m.id).trim()).filter(x => x && x !== id && (cubre.indexOf(x) >= 0 || (tienePuertaPerfilL(x) && indicePerfilL(x) < 0 && !duenoPerfilL(x))));
     const chips = cand.length ? cand.map(x => '<label class="chip-sel"><input type="checkbox" data-perfil-cubre="' + esc(x) + '"' + (cubre.indexOf(x) >= 0 ? ' checked' : '') + '> ' + esc(x) + '</label>').join('') : '<span class="hint">No hay otros módulos con puerta Perfil L para sumar.</span>';
     const falta = !row || !(num(row.l) > 0);
-    return '<div class="fsec" id="f-perfil-l"><h4>Perfil L' + (falta ? ' <span class="chip ctl-chip">falta el largo</span>' : '') + '</h4>' +
+    return '<div class="fsec" data-sec="perfil" id="f-perfil-l"><h4>' + encSec('perfil', 'Perfil L', falta ? ' <span class="chip ctl-chip">falta el largo</span>' : '') + '</h4>' +
       '<p class="hint" style="margin:0 0 8px">Ancho fijo: <strong>110 mm</strong>, con 2 tapacantos en el largo. Cargá el largo del perfil L: se guarda como pieza suelta “Perfil L” vinculada a <strong>' + esc(id) + '</strong>. Si un solo perfil recorre varios módulos juntos, marcalos en “Cubre también”.</p>' +
       '<div class="f-fila2"><div class="campo"><label class="l">Largo del perfil L (mm)</label><input type="number" inputmode="decimal" data-perfil="largo" value="' + esc(row ? row.l : '') + '" placeholder="mm"></div>' +
       '<div class="campo"><label class="l">Cantidad</label><input type="number" inputmode="numeric" min="1" step="1" data-perfil="cant" value="' + esc(row ? (row.cant || 1) : 1) + '"></div></div>' +
@@ -3602,13 +3725,13 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   function seccionPiso(id) {
     const conPuerta = tienePuertaPiso(id), i = indicePiso(id), row = i >= 0 ? D.sueltas[i] : null, dueno = duenoPiso(id);
     if (!conPuerta && !row && !dueno) return '';
-    if (dueno) return '<div class="fsec" id="f-piso"><h4>Piso aplicado</h4><p class="hint" style="margin:0 0 8px">El piso aplicado de este módulo es el de <strong>' + esc(dueno) + '</strong>: un solo piso cubre los dos módulos.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sec mini" data-acc="piso-ir" data-id="' + esc(dueno) + '">Ir a ' + esc(dueno) + '</button><button class="sec mini" data-acc="piso-quitar-cubre" data-id="' + esc(id) + '" data-dueno="' + esc(dueno) + '">Que este módulo tenga su propio piso</button></div></div>';
+    if (dueno) return '<div class="fsec" data-sec="piso" id="f-piso"><h4>' + encSec('piso', 'Piso aplicado') + '</h4><p class="hint" style="margin:0 0 8px">El piso aplicado de este módulo es el de <strong>' + esc(dueno) + '</strong>: un solo piso cubre los dos módulos.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sec mini" data-acc="piso-ir" data-id="' + esc(dueno) + '">Ir a ' + esc(dueno) + '</button><button class="sec mini" data-acc="piso-quitar-cubre" data-id="' + esc(id) + '" data-dueno="' + esc(dueno) + '">Que este módulo tenga su propio piso</button></div></div>';
     const cubre = Array.isArray(row && row.cubre) ? row.cubre.map(x => String(x).trim()) : [];
     const cand = D.modulos.map(m => String(m.id).trim()).filter(x => x && x !== id && (cubre.indexOf(x) >= 0 || (tienePuertaPiso(x) && indicePiso(x) < 0 && !duenoPiso(x))));
     const chips = cand.length ? cand.map(x => '<label class="chip-sel"><input type="checkbox" data-piso-cubre="' + esc(x) + '"' + (cubre.indexOf(x) >= 0 ? ' checked' : '') + '> ' + esc(x) + '</label>').join('') : '<span class="hint">No hay otros módulos con puerta Piso aplicado para sumar.</span>';
     const falta = !row || !(num(row.l) > 0);
     const m0 = moduloPorId(id) || {};
-    return '<div class="fsec" id="f-piso"><h4>Piso aplicado' + (falta ? ' <span class="chip ctl-chip">falta cargar el piso</span>' : '') + '</h4>' +
+    return '<div class="fsec" data-sec="piso" id="f-piso"><h4>' + encSec('piso', 'Piso aplicado', falta ? ' <span class="chip ctl-chip">falta cargar el piso</span>' : '') + '</h4>' +
       '<p class="hint" style="margin:0 0 8px">Se guarda como pieza suelta “Pisos” vinculada a <strong>' + esc(id) + '</strong>. Si un solo piso cubre varios módulos juntos, marcalos en “Cubre también”: así no avisa uno por uno.</p>' +
       '<div class="f-fila2"><div class="campo"><label class="l">Largo (mm)</label><input type="number" inputmode="decimal" data-piso="largo" value="' + esc(row ? row.l : '') + '" placeholder="mm"></div>' +
       '<div class="campo"><label class="l">Ancho (mm)</label><input type="number" inputmode="decimal" data-piso="ancho" value="' + esc(row ? row.a : '') + '" placeholder="' + esc(num(m0.p) > 0 ? String(num(m0.p)) : 'mm') + '"></div>' +
@@ -3652,12 +3775,12 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
 
   /* ---- Resumen visual de cada módulo en la lista de fichas: un chip de color por especificación (1–2 letras + cantidad) ---- */
   const CHIPS = {
-    em: ['EM', 'Estantes móviles', '#3FA66B'], ef: ['EF', 'Estantes fijos', '#2E9AA6'], pt: ['Pt', 'Parante extra', '#8C6FD6'], cj: ['Cj', 'Cajones', '#E08A2E'],
-    pl: ['PL', 'Perfil L', '#D1587B'], pa: ['PA', 'Piso aplicado', '#B89B2E'],
-    pu: ['Pu', 'Push', '#4C8DE0'], mj: ['Mj', 'Con manija', '#4C8DE0'], bu: ['Bñ', 'Buña', '#4C8DE0'], ab: ['Ab', 'Abatible', '#4C8DE0'],
-    cs: ['CS', 'Cierre suave', '#1FB2C9'],
-    ap: ['Ap', 'Aplicados', '#6F88B8'], aj: ['Aj', 'Ajustes', '#C9774F'], ot: ['Ot', 'Otros', '#8A8F96'],
-    dg: ['Dg', 'Piezas a Tapacantos / Dilegno', '#7FA33B'], tl: ['Tl', 'Corte en taller', '#E0583D'], ph: ['PH', 'Puertas ya hechas', '#A07CC4'], ta: ['Ta', 'Tapa', '#B08968'],
+    em: ['EM', 'Estantes móviles', 'var(--s-neutro)'], ef: ['EF', 'Estantes fijos', 'var(--s-neutro)'], pt: ['Pt', 'Parante extra', 'var(--s-neutro)'], cj: ['Cj', 'Cajones', 'var(--s-cajones)'],
+    pl: ['PL', 'Perfil L', 'var(--s-perfil)'], pa: ['PA', 'Piso aplicado', 'var(--s-piso)'],
+    pu: ['Pu', 'Push', 'var(--s-puertas)'], mj: ['Mj', 'Con manija', 'var(--s-puertas)'], bu: ['Bñ', 'Buña', 'var(--s-puertas)'], ab: ['Ab', 'Abatible', 'var(--s-puertas)'],
+    cs: ['CS', 'Cierre suave', 'var(--s-puertas)'],
+    ap: ['Ap', 'Aplicados', 'var(--s-sueltas)'], aj: ['Aj', 'Ajustes', 'var(--s-sueltas)'], ot: ['Ot', 'Otros', 'var(--s-sueltas)'],
+    dg: ['Dg', 'Piezas a Tapacantos / Dilegno', 'var(--s-tapa)'], tl: ['Tl', 'Corte en taller', 'var(--s-taller)'], ph: ['PH', 'Puertas ya hechas', 'var(--s-puertas)'], ta: ['Ta', 'Tapa', 'var(--s-sueltas)'],
   };
   function chipsDeModulo(x) {
     const id = String(x.id).trim(), out = new Map();
@@ -3676,7 +3799,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       if (t) {
         if (/perfil\s*l\b/.test(tn)) poner('pl'); else if (/piso/.test(tn)) poner('pa'); else if (/push/.test(tn)) poner('pu'); else if (/manija/.test(tn)) poner('mj');
         else if (/buna/.test(tn)) poner('bu'); else if (/abatible/.test(tn)) poner('ab');
-        else poner('ap_' + tn, 0, '', t, t.slice(0, 2), '#4C8DE0');
+        else poner('ap_' + tn, 0, '', t, t.slice(0, 2), 'var(--s-puertas)');
       }
       if (r.cierreSuave === true) poner('cs');
     });
@@ -3722,7 +3845,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const sub = esc([x.tipo, dims].filter(Boolean).join(' ')) + (av.length ? '<span class="f-warn f-av">⚠ ' + esc(resumenAviso(av[0])) + (av.length > 1 ? ' +' + (av.length - 1) : '') + '</span>' : '');
       const chips = chipsDeModulo(x).map(chipHtml).join('');
       const ii = D.modulos.indexOf(x);
-      return '<div class="f-mod' + (xid === id ? ' on' : '') + '" data-ficha="' + esc(xid) + '"><b>' + chkSel('lista-mod', 'modulos:' + ii, x) + '<span class="dot ' + (av.length ? 'w' : 'ok') + '"></span><span class="id-pill">' + esc(xid || '(sin ID)') + '</span></b><span class="f-sub">' + sub + '</span>' + (chips ? '<div class="f-chips">' + chips + '</div>' : '') + '</div>';
+      return '<div class="f-mod' + (xid === id && !fichaCerrada ? ' on' : '') + '" data-tipo="' + tipoKey(x.tipo) + '" data-ficha="' + esc(xid) + '"><b>' + chkSel('lista-mod', 'modulos:' + ii, x) + '<span class="dot ' + (av.length ? 'w' : 'ok') + '"></span><span class="id-pill">' + esc(xid || '(sin ID)') + '</span></b><span class="f-sub">' + sub + '</span>' + (chips ? '<div class="f-chips">' + chips + '</div>' : '') + '</div>';
     }).join('')).join('');
 
     const camposMod = TABLAS.modulos.cols;
@@ -3731,8 +3854,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const av = avisosDeModulo(id);
     const avHtml = av.length ? '<div class="avisos" style="margin:0 0 10px"><ul style="margin:0">' + av.map(a => '<li>' + esc(a.texto) + '</li>').join('') + '</ul></div>' : '';
 
-    const cabecera = '<div class="fsec"><div class="row-f" style="margin-bottom:10px"><span class="id-pill id-grande">' + esc(id) + '</span><span class="chip">' + esc(m.ambiente || '—') + '</span><span class="chip">' + esc(m.tipo || '—') + '</span>' +
-      '<span style="flex:1"></span><button class="mini" data-acc="f-guardar" title="Guardar el proyecto con este módulo">' + ICO.save + ' Guardar módulo</button><button class="sec mini" data-acc="f-tipo-guardar" title="Guardar este módulo como plantilla">☆ Guardar como tipo</button><button class="peligro mini" data-acc="f-borrar-mod">Borrar módulo</button></div>' + avHtml +
+    const cabecera = '<div class="f-cab"><span class="id-pill id-grande" data-tipo="' + tipoKey(m.tipo) + '">' + esc(id) + '</span><span class="chip">' + esc(m.ambiente || '—') + '</span><span class="chip chip-tipo" data-tipo="' + tipoKey(m.tipo) + '">' + esc(m.tipo || '—') + '</span>' +
+      '<span style="flex:1"></span><button class="mini" data-acc="f-guardar" title="Guardar el proyecto con este módulo">' + ICO.save + ' Guardar módulo</button><button class="sec mini" data-acc="f-tipo-guardar" title="Guardar este módulo como plantilla">☆ Guardar como tipo</button><button class="peligro mini f-borrar" data-acc="f-borrar-mod" title="Borrar módulo" aria-label="Borrar módulo">' + ICO.trash + '</button></div>' + avHtml;
+    const sMedidas = '<div class="fsec">' +
       '<div class="f-fila2">' + campo('ambiente') + campo('tipo') + '</div>' +
       '<div class="f-fila2 f-medidas"><div class="fcol">' + campo('h') + campo('l') + campo('p') + '</div><div class="fcol">' + campo('eMovil') + campo('eFijo') + campo('pteExtra') + '</div></div>' +
       '<div class="f-mat">' + campoFicha('modulos', idx, col('material'), m) + '</div>' +
@@ -3755,15 +3879,50 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const bm = R.orden.modulos.find(x => x.idModulo === id);
       const prov = R.proveedor.filter(f => f.idModulo === id).reduce((s, f) => s + num(f.cantidad), 0);
       vivo = bm && bm.piezas.length ? '<div class="tabla-wrap"><table class="tabla-corte t-mini"><thead><tr><th>Pieza</th><th>Material</th><th class="n">Cant.</th><th class="n">L</th><th class="n">A</th><th class="n">E</th><th class="n">T.L.</th><th class="n">T.A.</th></tr></thead><tbody>' +
-        bm.piezas.map(p => '<tr><td class="p1"><span class="nom">' + esc(nombreVis(p)) + chipsMec(p) + '</span>' + (p.observaciones ? '<div class="obs-p">' + esc(p.observaciones) + '</div>' : '') + '</td>' + ((p.material || bm.material) ? '<td class="mat p2" data-l="Material">' + esc(p.material || bm.material) + '</td>' : '<td class="mat sin p2" data-l="Material">–</td>') + '<td class="n" data-l="Cant.">' + p.cantidad + '</td><td class="n" data-l="L">' + p.largo + '</td><td class="n" data-l="A">' + p.ancho + '</td><td class="n" data-l="E">' + p.espesor + '</td>' + '<td class="n" data-l="T.L.">' + esc(p.tapLargo) + '</td><td class="n" data-l="T.A.">' + esc(p.tapAncho) + '</td>' + '</tr>').join('') + '</tbody></table></div>'
+        bm.piezas.map(p => '<tr><td class="p1"><span class="nom">' + tagPieza(p, id) + esc(nombreVis(p)) + chipsMec(p) + '</span>' + (p.observaciones ? '<div class="obs-p">' + esc(p.observaciones) + '</div>' : '') + '</td>' + ((p.material || bm.material) ? '<td class="mat p2" data-l="Material">' + esc(p.material || bm.material) + '</td>' : '<td class="mat sin p2" data-l="Material">–</td>') + '<td class="n" data-l="Cant.">' + p.cantidad + '</td><td class="n" data-l="L">' + p.largo + '</td><td class="n" data-l="A">' + p.ancho + '</td><td class="n" data-l="E">' + p.espesor + '</td>' + '<td class="n" data-l="T.L.">' + esc(p.tapLargo) + '</td><td class="n" data-l="T.A.">' + esc(p.tapAncho) + '</td>' + '</tr>').join('') + '</tbody></table></div>'
         : '<div class="vacio">Este módulo todavía no genera piezas. Completá tipo, H, L y P.</div>';
       if (prov) vivo += '<p class="hint" style="margin:8px 0 0">Además, ' + prov + ' pieza(s) de este módulo van al proveedor (no figuran arriba).</p>';
     }
     const sVivo = '<div class="fsec"><h4>Así va saliendo <span class="hint" style="font-weight:400">(se actualiza al escribir)</span></h4>' + vivo + '</div>';
 
-    return '<div class="ficha"><div class="f-lista"><div class="f-botones"><button data-acc="f-nuevo">+ Módulo</button><button class="sec" data-acc="tipo-nuevo">+ Módulo tipo</button><button class="sec" data-acc="f-duplicar">Duplicar ' + esc(id) + ' ×…</button>' + (D.modulos.length > 1 ? btnSel('lista-mod', 'sec') : '') + (copiasDe(id).length ? '<button class="sec" data-acc="f-aplicar-copias" title="Copia los datos de ' + esc(id) + ' a los módulos duplicados a partir de él">Aplicar ' + esc(id) + ' a sus ' + copiasDe(id).length + ' copias…</button>' : '') + '</div>' + (enSel('lista-mod') ? barraSel('lista-mod') : '') + leyendaChips() + '<div class="f-items">' + lista + '</div></div>' +
-      '<div class="f-detalle">' + cabecera + sPuertas + seccionPerfilL(id) + seccionPiso(id) + sCajones + sOver + sSueltas + sTap + sVivo + '<div class="f-guardar-pie"><button data-acc="f-guardar">' + ICO.save + ' Guardar módulo ' + esc(id) + '</button></div></div></div>';
+    return '<div class="ficha"><div class="f-lista"><div class="f-botones"><button data-acc="f-nuevo">+ Módulo</button><button class="sec" data-acc="tipo-nuevo">+ Módulo tipo</button>' + (fichaCerrada ? '' : '<button class="sec" data-acc="f-duplicar">Duplicar ' + esc(id) + ' ×…</button>') + (D.modulos.length > 1 ? btnSel('lista-mod', 'sec') : '') + (!fichaCerrada && copiasDe(id).length ? '<button class="sec" data-acc="f-aplicar-copias" title="Copia los datos de ' + esc(id) + ' a los módulos duplicados a partir de él">Aplicar ' + esc(id) + ' a sus ' + copiasDe(id).length + ' copias…</button>' : '') + '</div>' + (enSel('lista-mod') ? barraSel('lista-mod') : '') + leyendaChips() + '<div class="f-items">' + lista + '</div></div>' +
+      (fichaCerrada ? '<div class="f-detalle f-cerrada"><div class="vacio">Tocá un módulo para ver su ficha.</div></div></div>' : '<div class="f-detalle">' + cabecera + cuerpoFicha() + '<div class="f-guardar-pie"><button data-acc="f-guardar">' + ICO.save + ' Guardar módulo ' + esc(id) + '</button></div></div></div>');
+
+    function cuerpoFicha() {
+      const hayPuertas = D.puertas.some(r => String(r.idModulo).trim() === id);
+      const sPerfil = seccionPerfilL(id), sPiso = seccionPiso(id), ancho = mqAncha.matches;
+      const tabs = [['med', 'Medidas', 'med', 'neutro', sMedidas]];
+      if (sCajones) tabs.push(['cajones', 'Cajones', 'cajones', 'cajones', sCajones]);
+      if (m.tipo !== 'Nicho Abierto' || hayPuertas || sPerfil || sPiso) tabs.push(['puertas', 'Puertas', 'puertas', 'puertas', sPuertas + sPerfil + sPiso]);
+      tabs.push(['material', 'Material', 'material', 'material', sOver], ['sueltas', 'Sueltas', 'sueltas', 'sueltas', sSueltas], ['envios', 'Envíos', 'taller', 'taller', sTap]);
+      if (!ancho) tabs.push(['salida', 'Resultado', 'salida', 'neutro', sVivo]);
+      const act = tabs.some(t => t[0] === fichaTab) ? fichaTab : 'med';
+      const barra = '<div class="f-tabs no-print" role="tablist">' + tabs.map(([k, t, ic, c]) => '<button type="button" role="tab" class="f-tab' + (k === act ? ' on' : '') + '" aria-selected="' + (k === act) + '" data-ftab="' + k + '" data-sec="' + c + '">' + secIco(ic, 18) + '<span>' + t + '</span></button>').join('') + '</div>';
+      const paneles = tabs.map(([k, , , , html]) => '<div class="f-p" data-p="' + k + '"' + (k === act ? '' : ' hidden') + '>' + html + '</div>').join('');
+      return ancho ? '<div class="f-cuerpo con-lado"><div style="min-width:0">' + barra + paneles + '</div><div class="f-lado" style="min-width:0">' + sVivo + '</div></div>' : '<div class="f-cuerpo">' + barra + paneles + '</div>';
+    }
   }
+
+  // En pantalla angosta la lista y la ficha van en una sola columna: la ficha se intercala debajo del módulo elegido.
+  const mqAngosta = matchMedia('(max-width: 720px)');
+  let fichaVista = null;          // módulo cuya ficha se dibujó la última vez
+  function colocarFicha() {
+    const f = document.querySelector('#main .ficha'); if (!f) return;
+    const d = f.querySelector('.f-detalle'), on = f.querySelector('.f-mod.on'); if (!d) return;
+    if (mqAngosta.matches && on) { if (on.nextElementSibling !== d) on.after(d); }
+    else if (d.parentNode !== f) f.appendChild(d);
+  }
+  // Lleva la vista al módulo elegido, con su ficha justo debajo.
+  function verModuloSel() {
+    const on = mqAngosta.matches && document.querySelector('#main .f-mod.on'); if (!on) return;
+    const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 60;
+    window.scrollTo({ top: Math.max(0, window.scrollY + on.getBoundingClientRect().top - hh - 8), behavior: 'instant' });
+  }
+  mqAngosta.addEventListener('change', colocarFicha);
+  mqAncha.addEventListener('change', () => { if (tab === 'ficha') render(); });
+  // La impresión oculta la lista: la ficha vuelve a su lugar mientras se imprime.
+  window.addEventListener('beforeprint', () => { const f = document.querySelector('#main .ficha'), d = f && f.querySelector('.f-detalle'); if (d) f.appendChild(d); });
+  window.addEventListener('afterprint', colocarFicha);
 
   function nuevoGrupo() { return 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
   // Copias de un módulo = los otros módulos de su mismo grupo (se arma al duplicar).
@@ -4802,8 +4961,11 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
   function irA(t, id, sec) {
     if (id && moduloPorId(id)) {
-      fichaSel = id; tab = 'ficha'; render(); window.scrollTo(0, 0);
+      fichaCerrada = false; fichaSel = id; tab = 'ficha'; render(); window.scrollTo(0, 0); verModuloSel();
       const el = sec ? document.getElementById(sec) : null;
+      // se abre la pestaña de la ficha que tiene lo que se buscaba
+      const panel = el && el.closest('.f-p');
+      mostrarFichaTab(panel ? panel.dataset.p : ({ modulos: 'med', puertas: 'puertas', cajones: 'cajones', overrides: 'material', sueltas: 'sueltas', tapacantos: 'envios' }[t] || fichaTab));
       if (el) { setTimeout(() => { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); el.classList.add('f-sec-res'); setTimeout(() => el.classList.remove('f-sec-res'), 2600); }, 40); }
       return;
     }
@@ -4819,7 +4981,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (!L.length) return '';
     return '<details class="avisos no-print"' + (avisosAbierto ? ' open' : '') + '><summary>⚠ ' + L.length + ' aviso' + (L.length > 1 ? 's' : '') + '</summary><ul>' + L.map(d => {
       const va = d.tabla && (d.idModulo || d.tabla !== 'modulos');
-      return '<li>' + esc(d.texto) + (va ? ' <a href="#" class="ir" data-ir-tab="' + esc(d.tabla) + '" data-ir-id="' + esc(d.idModulo) + '">Ir →</a>' : '') + '</li>';
+      return '<li>' + esc(d.texto) + (va ? ' <a href="#" class="ir" data-ir-tab="' + esc(d.tabla) + '" data-ir-id="' + esc(d.idModulo) + (d.codigo === 'taller-cantidad' ? '" data-ir-sec="f-sec-taller' : '') + '">Ir →</a>' : '') + '</li>';
     }).join('') + '</ul></details>';
   }
 
@@ -4866,7 +5028,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
   function itemControlHtml(d) {
     const va = d.tabla && (d.idModulo || d.tabla !== 'modulos');
-    return '<li class="' + d.nivel + '">' + esc(d.texto) + (va ? ' <a href="#" class="ir" data-ir-tab="' + esc(d.tabla) + '" data-ir-id="' + esc(d.idModulo) + '">Ir →</a>' : '') + '</li>';
+    return '<li class="' + d.nivel + '">' + esc(d.texto) + (va ? ' <a href="#" class="ir" data-ir-tab="' + esc(d.tabla) + '" data-ir-id="' + esc(d.idModulo) + (d.codigo === 'taller-cantidad' ? '" data-ir-sec="f-sec-taller' : '') + '">Ir →</a>' : '') + '</li>';
   }
   function panelControl(destino) {
     if (!R || !R.ok) return '';
@@ -4917,7 +5079,13 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     else if (tab === 'listas') html = vistaListas();
     else if (tab === 'agenda') html = vistaAgenda();
     const fItems = document.querySelector('.f-items'), fTop = fItems ? fItems.scrollTop : null, fLey = document.querySelector('.f-ley') ? document.querySelector('.f-ley').open : false;   // la columna de módulos conserva su posición al redibujar
+    const modVisto = tab === 'ficha' && !fichaCerrada ? moduloPorId(fichaSel) : null;
+    const dAntes = modVisto && modVisto === fichaVista && mqAngosta.matches ? document.querySelector('#main .f-detalle') : null;
+    const yAntes = dAntes ? dAntes.getBoundingClientRect().top : null;
     $('#main').innerHTML = html;
+    colocarFicha();
+    if (yAntes !== null) { const d = document.querySelector('#main .f-detalle'); if (d) { const dy = d.getBoundingClientRect().top - yAntes; if (Math.abs(dy) > 0.5) window.scrollBy({ top: dy, behavior: 'instant' }); } }
+    fichaVista = modVisto;
     if (fTop !== null) { const n = document.querySelector('.f-items'); if (n) n.scrollTop = fTop; const ly = document.querySelector('.f-ley'); if (ly && fLey) ly.open = true; }
     const dl = $('#dl-mat'); dl.innerHTML = materialesConocidos().map(m => '<option value="' + esc(m) + '">').join('');
     $('#nombreProyecto').textContent = D.proyecto.nombre || '(proyecto sin nombre)'; agEncabezado();
@@ -5241,9 +5409,18 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const ir = e.target.closest('[data-ir-tab]'); if (ir) { e.preventDefault(); irA(ir.dataset.irTab, ir.dataset.irId, ir.dataset.irSec); return; }
       const t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab === 'manual' ? ultimoManual : t.dataset.tab; render(); window.scrollTo(0, 0); return; }
       if (e.target.closest('.chk-sel, .sel-todas')) return;
+      const ft = e.target.closest('[data-ftab]'); if (ft) { mostrarFichaTab(ft.dataset.ftab); return; }
       const fm = e.target.closest('[data-ficha]');
       if (fm) {
-        fichaSel = fm.dataset.ficha; render();
+        if (!fichaCerrada && fm.dataset.ficha === fichaSel) {   // tocar el módulo abierto lo cierra; la lista queda donde estaba
+          const y0 = fm.getBoundingClientRect().top, cual = fichaSel;
+          fichaCerrada = true; render();
+          const n = Array.prototype.find.call(document.querySelectorAll('#main .f-mod'), x => x.dataset.ficha === cual);
+          if (n) { const dy = n.getBoundingClientRect().top - y0; if (Math.abs(dy) > 0.5) window.scrollBy({ top: dy, behavior: 'instant' }); }
+          return;
+        }
+        fichaCerrada = false; fichaSel = fm.dataset.ficha; render();
+        if (mqAngosta.matches) { verModuloSel(); return; }
         // al cambiar de módulo, el detalle se muestra desde arriba sin tener que subir la página; la lista conserva su posición
         const d = document.querySelector('.f-detalle');
         if (d) { const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 60, top = d.getBoundingClientRect().top; if (top < hh + 4 && matchMedia('(min-width: 721px)').matches) window.scrollTo(0, Math.max(0, window.scrollY + top - hh - 12)); }
@@ -5289,14 +5466,14 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       ps.forEach(x => { const k = claveCorte(x.id, x.p); if (todas) delete D.cortadas[k]; else D.cortadas[k] = Math.max(1, num(x.p.cantidad)); });
       cortesTocados(); render(); return;
     }
-    if (a === 'piso-ir') { const idp = btn.dataset.id; if (moduloPorId(idp)) { fichaSel = idp; render(); window.scrollTo(0, 0); } return; }
+    if (a === 'piso-ir') { const idp = btn.dataset.id; if (moduloPorId(idp)) { fichaCerrada = false; fichaSel = idp; render(); window.scrollTo(0, 0); verModuloSel(); } return; }
     if (a === 'piso-quitar-cubre') {
       D.sueltas.forEach(r => { if (M.esPisoAplicado_(r.categoria) && String(r.idModulo || '').trim() === btn.dataset.dueno && Array.isArray(r.cubre)) r.cubre = r.cubre.filter(x => String(x).trim() !== btn.dataset.id); });
       tocado(true); render(); return;
     }
     if (a === 'piso-suma') { const ip = indicePiso(btn.dataset.id); if (ip < 0) return; D.sueltas[ip].l = sumaPiso(btn.dataset.id, D.sueltas[ip]); tocado(true); render(); return; }
     if (a === 'piso-quitar') { const ip = indicePiso(btn.dataset.id); if (ip < 0) return; D.sueltas.splice(ip, 1); tocado(true); render(); return; }
-    if (a === 'perfil-ir') { const idp = btn.dataset.id; if (moduloPorId(idp)) { fichaSel = idp; render(); window.scrollTo(0, 0); } return; }
+    if (a === 'perfil-ir') { const idp = btn.dataset.id; if (moduloPorId(idp)) { fichaCerrada = false; fichaSel = idp; render(); window.scrollTo(0, 0); verModuloSel(); } return; }
     if (a === 'perfil-quitar-cubre') {
       D.sueltas.forEach(r => { if (M.esPerfilL_(r.categoria) && String(r.idModulo || '').trim() === btn.dataset.dueno && Array.isArray(r.cubre)) r.cubre = r.cubre.filter(x => String(x).trim() !== btn.dataset.id); });
       tocado(true); render(); return;
@@ -5339,7 +5516,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (a === 'f-nuevo') {
       const sel = moduloPorId(fichaSel), amb = sel ? sel.ambiente : '';
       const m = TABLAS.modulos.nuevo(); if (amb) { m.ambiente = amb; m.id = M.siguienteId(D.modulos, amb, codigoAmbiente(amb), null); }
-      D.modulos.push(m); fichaSel = String(m.id).trim(); tocado(true); render(); return;
+      D.modulos.push(m); fichaCerrada = false; fichaTab = 'med'; fichaSel = String(m.id).trim(); tocado(true); render(); verModuloSel(); return;
     }
     if (a === 'f-aplicar-copias') { dialogoAplicarCopias(); return; }
     if (a === 'sel-modo') { const ctx = btn.dataset.ctx; if (modoSel[ctx]) { delete modoSel[ctx]; itemsSel(ctx).forEach(it => sel.delete(it.id)); } else modoSel[ctx] = true; render(); return; }
@@ -5349,7 +5526,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const c = Math.floor(num(n)); if (!n) return;
       if (!(c >= 1 && c <= 50)) { toast('Poné un número entre 1 y 50.', 'err'); return; }
       const nuevos = duplicarModulo(fichaSel, c); if (nuevos.length) fichaSel = nuevos[0];
-      tocado(true); render(); toast('Se crearon: ' + nuevos.join(', '), 'ok'); return;
+      fichaCerrada = false; tocado(true); render(); verModuloSel(); toast('Se crearon: ' + nuevos.join(', '), 'ok'); return;
     }
     if (a === 'f-borrar-mod') {
       const i0 = D.modulos.findIndex(m => String(m.id).trim() === fichaSel); if (i0 < 0) return;
@@ -5357,7 +5534,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       if (!(await TABLAS.modulos.alBorrar(row))) return;
       D.modulos.splice(i0, 1); TABLAS.modulos.despuesBorrar(row);
       const prox = D.modulos[Math.min(i0, D.modulos.length - 1)]; fichaSel = prox ? String(prox.id).trim() : '';
-      tocado(true); render(); return;
+      tocado(true); render(); verModuloSel(); return;
     }
     if (a === 'f-tipo-guardar') { await guardarComoTipo(D.modulos.findIndex(m => String(m.id).trim() === fichaSel)); return; }
     if (a === 'f-add' || a === 'f-dup' || a === 'f-del') {
@@ -5490,6 +5667,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const conservar = !!(D && D.meta && datos.meta && datos.meta.archivo && datos.meta.archivo === D.meta.archivo && modo === 'editando');   // mismo proyecto: se sigue con la edición
     if (!conservar) liberar(false);
     if (!conservar) { cortesRemoto = null; cortesSha = ''; }
+    fichaCerrada = false;
     D = datos;
     if (!conservar) { avisoBloqueo = ''; bloqueoInfo = null; modo = 'libre'; soloLectura = false; if (puedeBloquear()) { modo = 'verificando'; soloLectura = true; } } sucioRemoto = false; recalcular(); tab = D.proyecto.nombre ? tab : 'proyecto'; busq = { largo: '', ancho: '', espesor: '' };
     St.guardarLocal(D); reiniciarDeshacer(); autoPausado = false; clearTimeout(timerAuto); timerAuto = null; modulosSubidos = D.meta.sha ? D.modulos.length : 0; setEstado('Proyecto abierto', ''); render();
@@ -5757,7 +5935,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
           (t.cajones || []).forEach(c => D.cajones.push({ idModulo: m.id, h: c.h, l: (c.dl === '' || c.dl === undefined) ? '' : Number(L) + Number(c.dl), p: c.p, fondo: c.fondo,
             lPlaca: (c.dlPlaca === '' || c.dlPlaca === undefined) ? '' : Number(L) + Number(c.dlPlaca), aPlaca: c.aPlaca, corte: c.corte || '' }));
         }
-        tocado(true); dlg.close(); if (tab !== 'modulos') { tab = 'ficha'; fichaSel = creados[0]; } render();
+        tocado(true); dlg.close(); if (tab !== 'modulos') { tab = 'ficha'; fichaSel = creados[0]; fichaCerrada = false; } render(); verModuloSel();
         toast('Se creó' + (n > 1 ? 'ron ' + n + ' módulos' : ' el módulo') + ': ' + creados.join(', '), 'ok');
       }
     });
@@ -5865,6 +6043,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
   function permitidoLectura(el) {
     if (!el) return true;
+    if (el.dataset && el.dataset.ftab !== undefined) return true;   // cambiar de pestaña no modifica nada
     if (el.closest && el.closest('#tabs')) return true;
     const d = el.dataset || {};
     if (d.cut !== undefined || d.oc !== undefined || d.busq !== undefined || d.filtro !== undefined || d.agrupar !== undefined || d.subpieza !== undefined || d.matlista !== undefined || d.compl !== undefined || d.nuevo !== undefined) return true;
