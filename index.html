@@ -779,6 +779,21 @@ nav.tabs a .n.ctl-b.err { color: var(--err); }
 @media (min-width: 1500px) { .f-cuerpo.con-lado { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } }
 @media (max-width: 420px) { .f-tabs { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
+/* Reordenar módulos */
+.f-items { padding-top: 4px; }
+.f-items .f-mod { position: relative; }
+.f-items button.f-asa { margin: -6px -6px -6px auto; flex: none; width: 36px; height: 34px; min-height: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 0; box-shadow: none; border-radius: 8px; color: inherit; opacity: .6; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.f-items button.f-asa:hover, .f-items button.f-asa:focus-visible { opacity: 1; }
+body.solo-lectura .f-items button.f-asa { display: none; }
+.f-arrastrando, .f-arrastrando button.f-asa { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.f-arrastrando .f-items > .f-detalle { display: none; }
+.f-items .f-mod.f-moviendo { opacity: .4; }
+.f-items .f-mod.f-ins-antes::before, .f-items .f-mod.f-ins-despues::after { content: ''; position: absolute; left: 0; right: 0; height: 4px; border-radius: 2px; background: var(--txt, currentColor); }
+.f-items .f-mod.f-ins-antes::before { top: -5px; }
+.f-items .f-mod.f-ins-despues::after { bottom: -5px; }
+.f-items .f-mod.f-recien { outline: 3px solid var(--mc); outline-offset: -3px; }
+.f-fantasma { position: fixed; z-index: 1000; pointer-events: none; white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--s-neutro); color: var(--on-s); font-size: 13px; font-weight: 700; }
+
 /* Encabezado de cada sección: etiqueta suave del tamaño del título */
 .f-detalle .fsec[data-sec] { border-radius: 8px; }
 .f-enc { display: inline-flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; box-sizing: border-box; min-height: 30px; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--s) 12%, var(--card)); color: var(--s); font-size: 13px; font-weight: 700; text-transform: none; letter-spacing: 0; vertical-align: middle; }
@@ -3031,7 +3046,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   const modoSel = {};            // selección por lote: contexto -> true mientras el modo está activo
   const sel = new Set();         // elegidas: referencias a filas, o claves de texto para los elementos de las listas compartidas
   // Deshacer / rehacer: fotos del proyecto (sin meta). Los cambios seguidos en pocos segundos se juntan en un paso.
-  let pilaUndo = [], pilaRedo = [], snapActual = '', ultimoCambio = 0;
+  let pilaUndo = [], pilaRedo = [], snapActual = '', ultimoCambio = 0, renPend = [], renLog = [];
   // Edición compartida: quién puede cambiar el proyecto, solo lectura y marcas de corte (ver “quién edita” más abajo).
   const LATIDO_MS = 120000, INACTIVO_MS = 30 * 60000, SONDEO_MS = 10000, SONDEO_OCULTO_MS = 60000;
   let modo = 'libre';            // 'libre' (proyecto sólo local: sin bloqueo) · 'verificando' · 'editando' · 'lectura'
@@ -3104,6 +3119,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
 
   function renombrarModulo(viejo, nuevo) {
     if (!viejo || viejo === nuevo) return;
+    renPend.push([viejo, nuevo]);
+    if (filt.modulo === viejo) filt.modulo = nuevo;
     ['puertas', 'cajones', 'overrides', 'sueltas', 'tapacantos'].forEach(k => D[k].forEach(r => { if (String(r.idModulo).trim() === viejo) r.idModulo = nuevo; }));
     D.sueltas.forEach(r => { if (Array.isArray(r.cubre)) r.cubre = r.cubre.map(x => String(x).trim() === viejo ? nuevo : x); });
     // las marcas de “cortada” van por ID de módulo: se mudan con él
@@ -3116,21 +3133,155 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
   // Tras borrar un módulo, los del mismo ambiente se vuelven a numerar en el orden de la lista (01, 02, 03…).
   // Sólo se tocan los IDs automáticos (NN + código del ambiente); uno escrito a mano se respeta.
-  function renumerarAmbiente(amb) {
-    const cod = codigoAmbiente(amb); if (!cod) return;
+  function planNumeros(amb, lista) {   // qué IDs cambiarían si los módulos quedaran en el orden de “lista”
+    const cod = codigoAmbiente(amb); if (!cod) return [];
     const auto = new RegExp('^\\d{2,}' + cod.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i');
-    const mods = D.modulos.filter(m => m.ambiente === amb && auto.test(String(m.id).trim()));
-    const fijos = new Set(D.modulos.filter(m => mods.indexOf(m) < 0).map(m => String(m.id).trim()));
+    const mods = lista.filter(m => m.ambiente === amb && auto.test(String(m.id).trim()));
+    const fijos = new Set(lista.filter(m => mods.indexOf(m) < 0).map(m => String(m.id).trim()));
     let n = 0; const cambios = [];
     mods.forEach(m => {
       let nuevo; do { n++; nuevo = ('0' + n).slice(-2) + cod; } while (fijos.has(nuevo));
       const viejo = String(m.id).trim(); if (viejo !== nuevo) cambios.push([m, viejo, nuevo]);
     });
+    return cambios;
+  }
+  function renumerarAmbiente(amb) {
+    const cambios = planNumeros(amb, D.modulos);
     // en dos pasos (por nombres temporales) para que dos IDs nunca se pisen en el camino
     const selAntes = fichaSel;
     cambios.forEach(([m, viejo], i) => { renombrarModulo(viejo, '\u0000t' + i); m.id = '\u0000t' + i; });
     cambios.forEach(([m, viejo, nuevo], i) => { renombrarModulo('\u0000t' + i, nuevo); m.id = nuevo; if (selAntes === viejo) fichaSel = nuevo; });
     return cambios.length;
+  }
+
+  /* ---- Reordenar módulos: el número sale del lugar que ocupa dentro de su ambiente ---- */
+  function planMover(filas, ancla, despues) {
+    if (!filas.length) return null;
+    const amb = filas[0].ambiente, delAmb = D.modulos.filter(m => m.ambiente === amb);
+    const bloque = delAmb.filter(m => filas.indexOf(m) >= 0), resto = delAmb.filter(m => filas.indexOf(m) < 0);
+    if (!bloque.length) return null;
+    const pos = ancla ? resto.indexOf(ancla) + (despues ? 1 : 0) : 0;
+    const nuevoOrden = resto.slice(0, pos).concat(bloque, resto.slice(pos));
+    if (nuevoOrden.every((m, i) => m === delAmb[i])) return null;
+    let k = 0; const orden = D.modulos.map(m => m.ambiente === amb ? nuevoOrden[k++] : m);   // los demás ambientes no se mueven
+    return { amb, bloque, orden, cambios: planNumeros(amb, orden) };
+  }
+  // y = altura de pantalla donde se soltó (para que el módulo no “salte” de lugar)
+  async function moverModulos(filas, ancla, despues, y) {
+    if (soloLectura) { avisoSoloLectura(); return false; }
+    const plan = planMover(filas, ancla, despues); if (!plan) return false;
+    const marcas = Object.keys(D.cortadas || {});
+    const conCortes = plan.cambios.filter(([, viejo]) => marcas.some(k => k.indexOf(viejo + '|') === 0));
+    if (conCortes.length && !(await confirmar('Al mover cambia el número de módulos que ya tienen piezas cortadas (' + conCortes.map(c => c[1] + ' → ' + c[2]).join(', ') + '). Las marcas se mudan con cada módulo, pero las etiquetas o listas ya impresas van a quedar con los números viejos.', 'Mover y renumerar'))) return false;
+    const textos = plan.cambios.filter(c => plan.bloque.indexOf(c[0]) >= 0).map(c => c[1] + ' → ' + c[2]), total = plan.cambios.length;
+    D.modulos = plan.orden; renumerarAmbiente(plan.amb);
+    fichaVista = null;
+    tocado(true); render();
+    verMovido(String(plan.bloque[0].id).trim(), y);
+    toast((textos.length ? textos.slice(0, 4).join(', ') + (textos.length > 4 ? '…' : '') + ' · ' : '') + (total ? total + ' módulo' + (total === 1 ? ' renumerado' : 's renumerados') : 'Orden actualizado'), 'ok');
+    return true;
+  }
+  const tarjetaDe = (id) => Array.prototype.find.call(document.querySelectorAll('#main .f-mod'), x => x.dataset.ficha === id);
+  function verMovido(id, y) {
+    const c = tarjetaDe(id); if (!c) return;
+    const cont = c.closest('.f-items'), r = c.getBoundingClientRect();
+    if (cont && cont.scrollHeight > cont.clientHeight + 1 && !mqAngosta.matches) {
+      const rc = cont.getBoundingClientRect();
+      if (r.top < rc.top) cont.scrollTop += r.top - rc.top - 6; else if (r.bottom > rc.bottom) cont.scrollTop += r.bottom - rc.bottom + 6;
+    } else if (y !== undefined) window.scrollBy({ top: r.top + r.height / 2 - y, behavior: 'instant' });
+    else c.scrollIntoView({ block: 'nearest' });
+    c.classList.add('f-recien'); setTimeout(() => c.classList.remove('f-recien'), 1400);
+  }
+  // Si el módulo que se agarra está tildado, viajan juntos todos los tildados de su mismo ambiente.
+  function grupoAMover(m) {
+    if (!enSel('lista-mod') || !sel.has(m)) return [m];
+    return D.modulos.filter(x => sel.has(x) && x.ambiente === m.ambiente);
+  }
+  function dialogoMover() {
+    const filas = D.modulos.filter(m => sel.has(m)); if (!filas.length) return;
+    const amb = filas[0].ambiente;
+    if (filas.some(m => m.ambiente !== amb)) { toast('Tildá módulos de un solo ambiente: cada ambiente tiene su propia numeración.', 'err'); return; }
+    const resto = D.modulos.filter(m => m.ambiente === amb && filas.indexOf(m) < 0);
+    if (!resto.length) { toast('No queda otro módulo en ese ambiente para usar de referencia.', 'err'); return; }
+    const nombre = (m) => String(m.id).trim() + ' · ' + [m.tipo, [m.h, m.l, m.p].filter(v => v !== '' && v !== undefined && v !== null).join('×')].filter(Boolean).join(' ');
+    const dlg = dialogo('<h3>Mover ' + filas.length + ' módulo' + (filas.length === 1 ? '' : 's') + '</h3><p class="hint" style="margin:0 0 8px">' + filas.map(m => esc(String(m.id).trim())).join(', ') + '</p><div class="campo"><label class="l" for="movDest">Poner</label><select id="movDest" style="width:100%"><option value="-1">Al principio de ' + esc(amb || '(sin ambiente)') + '</option>' + resto.map((m, i) => '<option value="' + i + '">Después de ' + esc(nombre(m)) + '</option>').join('') + '</select></div><div class="pie-d"><button class="sec" data-r="x">Cancelar</button><button data-r="ok">Mover</button></div>');
+    dlg.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-r]'); if (!b) return;
+      const j = Number(dlg.querySelector('#movDest').value); dlg.close();
+      if (b.dataset.r === 'ok') moverModulos(filas, j < 0 ? null : resto[j], j >= 0);
+    });
+  }
+
+  /* arrastre con mouse o con el dedo, desde la manija de cada tarjeta */
+  let arrastre = null;
+  function arrastreInicio(e) {
+    const asa = e.target.closest && e.target.closest('.f-asa'); if (!asa || e.button > 0 || arrastre) return;
+    e.preventDefault();
+    if (soloLectura) { avisoSoloLectura(); return; }
+    const card = asa.closest('.f-mod'), m = card && moduloPorId(card.dataset.ficha); if (!m) return;
+    arrastre = { asa, card, m, filas: grupoAMover(m), x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, activo: false, destino: null, id: e.pointerId };
+    try { asa.setPointerCapture(e.pointerId); } catch (er) { /* sin captura igual funciona */ }
+  }
+  function arrastreActivar() {
+    const a = arrastre, ficha = a.card.closest('.ficha'), antes = a.card.getBoundingClientRect().top;
+    a.activo = true;
+    ficha.classList.add('f-arrastrando');   // la ficha intercalada se esconde para poder recorrer la lista
+    const dy = a.card.getBoundingClientRect().top - antes; if (dy) window.scrollBy({ top: dy, behavior: 'instant' });
+    a.cards = Array.from(ficha.querySelectorAll('.f-mod')).filter(c => { const x = moduloPorId(c.dataset.ficha); return x && x.ambiente === a.m.ambiente; });
+    a.cards.forEach(c => { if (a.filas.indexOf(moduloPorId(c.dataset.ficha)) >= 0) c.classList.add('f-moviendo'); });
+    a.fantasma = document.createElement('div'); a.fantasma.className = 'f-fantasma'; document.body.appendChild(a.fantasma);
+    a.lazo = requestAnimationFrame(arrastreDesplazar);
+  }
+  function arrastreDestino() {
+    const a = arrastre; if (!a || !a.activo) return;
+    a.cards.forEach(c => c.classList.remove('f-ins-antes', 'f-ins-despues'));
+    const libres = a.cards.filter(c => !c.classList.contains('f-moviendo'));
+    const rl = a.card.closest('.f-items').getBoundingClientRect(), fuera = a.x < rl.left - 80 || a.x > rl.right + 80;
+    a.destino = null;
+    const tope = a.cards[0].getBoundingClientRect().top - 40, piso = a.cards[a.cards.length - 1].getBoundingClientRect().bottom + 40;   // sólo dentro de su ambiente
+    if (libres.length && !fuera && a.y > tope && a.y < piso) {
+      let i = libres.findIndex(c => { const r = c.getBoundingClientRect(); return a.y < r.top + r.height / 2; });
+      const despues = i < 0; if (despues) i = libres.length - 1;
+      libres[i].classList.add(despues ? 'f-ins-despues' : 'f-ins-antes');
+      a.destino = { ancla: moduloPorId(libres[i].dataset.ficha), despues };
+    }
+    const plan = a.destino && planMover(a.filas, a.destino.ancla, a.destino.despues);
+    const propio = plan && plan.cambios.find(c => c[0] === a.m);
+    a.fantasma.textContent = String(a.m.id).trim() + (propio ? ' → ' + propio[2] : '') + (a.filas.length > 1 ? ' (+' + (a.filas.length - 1) + ')' : '');
+    a.fantasma.style.left = Math.min(a.x + 16, innerWidth - a.fantasma.offsetWidth - 6) + 'px';
+    a.fantasma.style.top = Math.max(6, a.y - 40) + 'px';
+  }
+  function arrastreDesplazar() {   // acercarse al borde de arriba o de abajo desplaza la lista
+    const a = arrastre; if (!a || !a.activo) return;
+    if (!a.card.isConnected) { arrastreFin(false); return; }
+    const cont = a.card.closest('.f-items'), propia = cont.scrollHeight > cont.clientHeight + 1 && !mqAngosta.matches, r = cont.getBoundingClientRect();
+    const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 60;
+    const arriba = propia ? r.top + 36 : hh + 40, abajo = propia ? r.bottom - 36 : innerHeight - 110;
+    const v = a.y < arriba ? -Math.min(14, (arriba - a.y) / 4 + 2) : (a.y > abajo ? Math.min(14, (a.y - abajo) / 4 + 2) : 0);
+    if (v) { if (propia) cont.scrollTop += v; else window.scrollBy({ top: v, behavior: 'instant' }); arrastreDestino(); }
+    a.lazo = requestAnimationFrame(arrastreDesplazar);
+  }
+  function arrastreMover(e) {
+    const a = arrastre; if (!a || e.pointerId !== a.id) return;
+    a.x = e.clientX; a.y = e.clientY;
+    if (!a.activo) { if (Math.hypot(a.x - a.x0, a.y - a.y0) < 6) return; arrastreActivar(); }
+    e.preventDefault(); arrastreDestino();
+  }
+  async function arrastreFin(soltar) {
+    const a = arrastre; if (!a) return; arrastre = null;
+    if (!a.activo) return;
+    cancelAnimationFrame(a.lazo); a.fantasma.remove();
+    a.cards.forEach(c => c.classList.remove('f-ins-antes', 'f-ins-despues', 'f-moviendo'));
+    const ficha = a.card.closest('.ficha');
+    const movido = soltar && a.destino ? await moverModulos(a.filas, a.destino.ancla, a.destino.despues, a.y) : false;
+    if (!movido && ficha && ficha.isConnected) { ficha.classList.remove('f-arrastrando'); verMovido(String(a.m.id).trim(), a.y0); }
+  }
+  async function moverConTeclado(id, paso) {
+    const m = moduloPorId(id); if (!m) return;
+    const filas = grupoAMover(m), delAmb = D.modulos.filter(x => x.ambiente === m.ambiente), resto = delAmb.filter(x => filas.indexOf(x) < 0);
+    const pos = delAmb.slice(0, delAmb.indexOf(filas[0])).filter(x => filas.indexOf(x) < 0).length + paso;
+    if (pos < 0 || pos > resto.length) return;
+    if (await moverModulos(filas, pos ? resto[pos - 1] : null, pos > 0)) { const c = tarjetaDe(String(m.id).trim()); if (c) c.querySelector('.f-asa').focus({ preventScroll: true }); }
   }
 
   /* ------------------------------------------------------------------ definición de tablas */
@@ -3816,6 +3967,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (x.puertasHechas === true) poner('ph');
     return Array.from(out.values());
   }
+  const ASA = '<svg viewBox="0 0 12 18" width="12" height="18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';
   const chipHtml = (c) => '<span class="cp" style="--c:' + c.color + '" title="' + esc(c.tit) + '">' + esc(c.letras) + (c.n > 0 ? '<i>' + c.n + '</i>' : '') + '</span>';
   // Los de siempre + cualquier tipo de pieza o de puerta que figure en las listas o en el proyecto y no tenga un color propio (para que la leyenda no se quede corta).
   function chipsLeyenda() {
@@ -3845,7 +3997,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const sub = esc([x.tipo, dims].filter(Boolean).join(' ')) + (av.length ? '<span class="f-warn f-av">⚠ ' + esc(resumenAviso(av[0])) + (av.length > 1 ? ' +' + (av.length - 1) : '') + '</span>' : '');
       const chips = chipsDeModulo(x).map(chipHtml).join('');
       const ii = D.modulos.indexOf(x);
-      return '<div class="f-mod' + (xid === id && !fichaCerrada ? ' on' : '') + '" data-tipo="' + tipoKey(x.tipo) + '" data-ficha="' + esc(xid) + '"><b>' + chkSel('lista-mod', 'modulos:' + ii, x) + '<span class="dot ' + (av.length ? 'w' : 'ok') + '"></span><span class="id-pill">' + esc(xid || '(sin ID)') + '</span></b><span class="f-sub">' + sub + '</span>' + (chips ? '<div class="f-chips">' + chips + '</div>' : '') + '</div>';
+      return '<div class="f-mod' + (xid === id && !fichaCerrada ? ' on' : '') + '" data-tipo="' + tipoKey(x.tipo) + '" data-ficha="' + esc(xid) + '"><b>' + chkSel('lista-mod', 'modulos:' + ii, x) + '<span class="dot ' + (av.length ? 'w' : 'ok') + '"></span><span class="id-pill">' + esc(xid || '(sin ID)') + '</span>' + (D.modulos.length > 1 ? '<button type="button" class="f-asa" title="Arrastrá para cambiar el orden" aria-label="Mover ' + esc(xid) + ': arrastrá, o usá las flechas arriba y abajo">' + ASA + '</button>' : '') + '</b><span class="f-sub">' + sub + '</span>' + (chips ? '<div class="f-chips">' + chips + '</div>' : '') + '</div>';
     }).join('')).join('');
 
     const camposMod = TABLAS.modulos.cols;
@@ -5130,7 +5282,17 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
 
   /* ------------------------------------------------------------------ cambios */
   function foto() { return JSON.stringify(Object.assign({}, D, { meta: null, cortadas: null })); }   // las marcas de corte van aparte: Deshacer no las toca
-  function reiniciarDeshacer() { pilaUndo = []; pilaRedo = []; snapActual = foto(); ultimoCambio = 0; }
+  function reiniciarDeshacer() { pilaUndo = []; pilaRedo = []; snapActual = foto(); ultimoCambio = 0; renPend = []; renLog = []; }
+  // Cambios de ID de cada paso: las marcas de “cortada” no están en la foto, así que se mudan aparte al deshacer o rehacer.
+  function mudarMarcas(a, b, alReves) {
+    const r = renLog.find(x => x.a === a && x.b === b); if (!r) return;
+    const pasos = alReves ? r.pasos.slice().reverse().map(([v, n]) => [n, v]) : r.pasos, c = D.cortadas || {};
+    pasos.forEach(([v, n]) => {
+      Object.keys(c).forEach(k => { if (k.indexOf(v + '|') === 0) { c[n + k.slice(v.length)] = c[k]; delete c[k]; } });
+      if (fichaSel === v) fichaSel = n;
+      if (filt.modulo === v) filt.modulo = n;
+    });
+  }
   function programarGuardado() {
     sucioRemoto = true;
     setEstado('Guardando…', '');
@@ -5148,8 +5310,10 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const f = foto();
     if (f !== snapActual) {
       const ahora = Date.now();
-      if (forzar === true || ahora - ultimoCambio > 900) { pilaUndo.push(snapActual); if (pilaUndo.length > 100) pilaUndo.shift(); }
-      ultimoCambio = ahora; snapActual = f; pilaRedo = [];
+      if (forzar === true || renPend.length || ahora - ultimoCambio > 900) { pilaUndo.push(snapActual); if (pilaUndo.length > 100) pilaUndo.shift(); }
+      if (renPend.length) { renLog.push({ a: snapActual, b: f, pasos: renPend }); if (renLog.length > 100) renLog.shift(); renPend = []; ultimoCambio = 0; }
+      else ultimoCambio = ahora;
+      snapActual = f; pilaRedo = [];
       D.meta.editado = new Date().toISOString();
     }
     programarGuardado();
@@ -5160,8 +5324,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const meta = D.meta, cort = D.cortadas || {}; D = JSON.parse(f); D.meta = meta; D.cortadas = cort; D.meta.editado = new Date().toISOString();
     snapActual = f; ultimoCambio = 0; recalcular(); programarGuardado(); render();
   }
-  function deshacer() { if (soloLectura) { avisoSoloLectura(); return; } if (!pilaUndo.length) { toast('No hay nada para deshacer'); return; } pilaRedo.push(snapActual); aplicarFoto(pilaUndo.pop()); toast('Deshecho', 'ok'); }
-  function rehacer() { if (soloLectura) { avisoSoloLectura(); return; } if (!pilaRedo.length) { toast('No hay nada para rehacer'); return; } pilaUndo.push(snapActual); aplicarFoto(pilaRedo.pop()); toast('Rehecho', 'ok'); }
+  function deshacer() { if (soloLectura) { avisoSoloLectura(); return; } if (!pilaUndo.length) { toast('No hay nada para deshacer'); return; } const f = pilaUndo.pop(); mudarMarcas(f, snapActual, true); pilaRedo.push(snapActual); aplicarFoto(f); if (usaArchivoCortes()) programarCortes(); toast('Deshecho', 'ok'); }
+  function rehacer() { if (soloLectura) { avisoSoloLectura(); return; } if (!pilaRedo.length) { toast('No hay nada para rehacer'); return; } const f = pilaRedo.pop(); mudarMarcas(snapActual, f, false); pilaUndo.push(snapActual); aplicarFoto(f); if (usaArchivoCortes()) programarCortes(); toast('Rehecho', 'ok'); }
 
   function setVal(tk, i, k, v) {
     if (soloLectura) { avisoSoloLectura(); render(); return; }
@@ -5296,12 +5460,13 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
   const enSel = (ctx) => !!modoSel[ctx];
   const nSel = (ctx) => itemsSel(ctx).filter(it => sel.has(it.id)).length;
-  function btnSel(ctx, cls) { return '<button class="' + (cls || 'sec mini') + ' no-print" data-acc="sel-modo" data-ctx="' + esc(ctx) + '" title="Elegir varios para borrarlos juntos">' + (enSel(ctx) ? 'Salir de selección' : '☑ Seleccionar') + '</button>'; }
+  function btnSel(ctx, cls) { return '<button class="' + (cls || 'sec mini') + ' no-print" data-acc="sel-modo" data-ctx="' + esc(ctx) + '" title="' + (ctx === 'lista-mod' ? 'Elegir varios para moverlos o borrarlos juntos' : 'Elegir varios para borrarlos juntos') + '">' + (enSel(ctx) ? 'Salir de selección' : '☑ Seleccionar') + '</button>'; }
   function chkSel(ctx, k, id) { return enSel(ctx) ? '<input type="checkbox" class="chk-sel" data-selk="' + esc(k) + '" aria-label="Elegir"' + (sel.has(id) ? ' checked' : '') + '>' : ''; }
   function barraSel(ctx) {
     const total = itemsSel(ctx).length, n = nSel(ctx);
     return '<div class="barra-sel no-print"><label class="sel-todas"><input type="checkbox" data-selall="' + esc(ctx) + '"' + (total && n === total ? ' checked' : '') + '> Todas</label>' +
       '<span class="sel-n">' + n + ' seleccionada' + (n === 1 ? '' : 's') + '</span><span style="flex:1"></span>' +
+      (ctx === 'lista-mod' ? '<button class="sec mini" data-acc="sel-mover"' + (n ? '' : ' disabled') + '>Mover…</button>' : '') +
       '<button class="peligro mini" data-acc="sel-borrar" data-ctx="' + esc(ctx) + '"' + (n ? '' : ' disabled') + '>Borrar' + (n ? ' (' + n + ')' : '') + '</button></div>';
   }
   async function borrarSeleccion(ctx) {
@@ -5335,6 +5500,16 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
 
   /* ------------------------------------------------------------------ eventos */
   function eventos() {
+    document.addEventListener('pointerdown', arrastreInicio);
+    document.addEventListener('pointermove', arrastreMover, { passive: false });
+    document.addEventListener('pointerup', (e) => { if (arrastre && e.pointerId === arrastre.id) arrastreFin(true); });
+    document.addEventListener('pointercancel', (e) => { if (arrastre && e.pointerId === arrastre.id) arrastreFin(false); });
+    document.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('.f-asa')) e.preventDefault(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && arrastre) { e.preventDefault(); arrastreFin(false); return; }
+      const asa = e.target.closest && e.target.closest('.f-asa');
+      if (asa && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); moverConTeclado(asa.closest('.f-mod').dataset.ficha, e.key === 'ArrowUp' ? -1 : 1); }
+    });
     document.addEventListener('change', async (e) => {
       const el = e.target;
       if (soloLectura && !permitidoLectura(el)) { avisoSoloLectura(); render(); return; }
@@ -5408,7 +5583,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       if (!e.target.closest('.sugerencias') && !(e.target.classList && e.target.classList.contains('cat'))) cerrarSugerencias();
       const ir = e.target.closest('[data-ir-tab]'); if (ir) { e.preventDefault(); irA(ir.dataset.irTab, ir.dataset.irId, ir.dataset.irSec); return; }
       const t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab === 'manual' ? ultimoManual : t.dataset.tab; render(); window.scrollTo(0, 0); return; }
-      if (e.target.closest('.chk-sel, .sel-todas')) return;
+      if (e.target.closest('.chk-sel, .sel-todas, .f-asa')) return;
       const ft = e.target.closest('[data-ftab]'); if (ft) { mostrarFichaTab(ft.dataset.ftab); return; }
       const fm = e.target.closest('[data-ficha]');
       if (fm) {
@@ -5521,6 +5696,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (a === 'f-aplicar-copias') { dialogoAplicarCopias(); return; }
     if (a === 'sel-modo') { const ctx = btn.dataset.ctx; if (modoSel[ctx]) { delete modoSel[ctx]; itemsSel(ctx).forEach(it => sel.delete(it.id)); } else modoSel[ctx] = true; render(); return; }
     if (a === 'sel-borrar') { await borrarSeleccion(btn.dataset.ctx); return; }
+    if (a === 'sel-mover') { dialogoMover(); return; }
     if (a === 'f-duplicar') {
       const n = await pedirTexto('¿Cuántas copias de ' + fichaSel + '? (con todas sus puertas, cajones y piezas)', '1', 'Duplicar');
       const c = Math.floor(num(n)); if (!n) return;
