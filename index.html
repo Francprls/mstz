@@ -693,6 +693,25 @@ nav.tabs a .nl svg { stroke-width: 2; }
 :root[data-tema="claro"] .tag-push { color:#7e22ce }
 .tag-cs { line-height:1.5; display:inline-block; font-size:10px; font-weight:700; letter-spacing:.02em; padding:1px 7px; border-radius:99px; background:color-mix(in srgb, #3b82f6 18%, transparent); color:#93c5fd; border:1px solid color-mix(in srgb, #3b82f6 40%, transparent); vertical-align:middle; white-space:nowrap }
 :root[data-tema="claro"] .tag-cs { color:#1d4ed8 }
+/* Push y C. suave como casillas-globo (mismos colores que en la lista de Taller) */
+.pillchk, .pillbtn { display:inline-flex; align-items:center; gap:7px; min-height:36px; padding:4px 14px; border-radius:99px; border:1px solid var(--linea-pill, rgba(128,128,128,.55)); font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; background:transparent; color:var(--mute) }
+.pillchk input { width:16px; height:16px; margin:0; flex:none }
+.pillchk.push { --pc:#a855f7; --pt:#d8b4fe } .pillchk.cs { --pc:#3b82f6; --pt:#93c5fd }
+.pillbtn.push { --pc:#a855f7; --pt:#d8b4fe } .pillbtn.cs { --pc:#3b82f6; --pt:#93c5fd }
+:root[data-tema="claro"] .pillchk.push, :root[data-tema="claro"] .pillbtn.push { --pt:#7e22ce }
+:root[data-tema="claro"] .pillchk.cs, :root[data-tema="claro"] .pillbtn.cs { --pt:#1d4ed8 }
+.pillchk:has(input:checked), .pillbtn.on { background:color-mix(in srgb, var(--pc) 18%, transparent); color:var(--pt); border-color:color-mix(in srgb, var(--pc) 70%, transparent) }
+.pillchk input:checked { accent-color:var(--pc) }
+.pillbtn { color:var(--pt) } .pillbtn.on { box-shadow:0 0 0 2px var(--pc) }
+.herrajes { display:flex; gap:8px; flex-wrap:wrap; margin-top:2px }
+table.t-cards td.chk.pill::before { content:none }
+/* celular: Push y C. suave quedan uno al lado del otro */
+@media (max-width:600px) {
+  table.t-cards tr:has(td.pill) td.selc { order:-4 }
+  table.t-cards tr:has(td.pill) td[data-l="Apertura"] { order:-3 }
+  table.t-cards tr:has(td.pill) td[data-l="Cant."] { order:-2 }
+  table.t-cards tr:has(td.pill) td.pill { order:-1 }
+}
 .chips-sel { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip-sel { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--borde); border-radius: 999px; font-size: 13px; cursor: pointer; color: var(--txt2); }
 .chip-sel input { width: auto; margin: 0; }
@@ -768,6 +787,8 @@ nav.tabs a .n.ctl-b.err { color: var(--err); }
 .f-tabs button.f-tab { min-width: 0; height: 52px; padding: 0 2px; border: 0; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; line-height: 1.1; background: color-mix(in srgb, var(--s) 12%, var(--card)); color: var(--s); filter: none; opacity: 1; cursor: pointer; }
 .f-tabs button.f-tab.on { background: var(--s); color: var(--on-s); }
 .f-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f-tabs button.f-tab { position: relative; }
+.f-tab-av { position: absolute; top: 3px; right: 3px; font-style: normal; font-size: 10px; font-weight: 700; line-height: 1; padding: 3px 5px; border-radius: 999px; background: var(--warn); color: var(--card); white-space: nowrap; }
 .f-p[hidden] { display: none; }
 .f-cuerpo.con-lado { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 12px; align-items: start; }
 .f-lado .tabla-wrap { overflow-x: auto; }
@@ -1179,6 +1200,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const calc = calcPuertaManual_(h, p.cortePuerta, p.anchoPuerta, p.largoManual, p.modalidad, anchoModulo, p.cantidad);
     calc.tipoApertura = p.tipoApertura || '';
     calc.cierreSuave = p.cierreSuave === true;
+    calc.push = p.push === true;
     calc.cantidad = p.cantidad || 1;
     return calc;
   }
@@ -1225,6 +1247,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       cortePuerta: calc.cortePuerta || '',
       tipoApertura: calc.tipoApertura || '',
       cierreSuave: calc.cierreSuave === true,
+      push: calc.push === true,
       categoria: '',
       cantidad: calc.cantidad || calc._cant || 1,
       largo: calc.largo,
@@ -1327,7 +1350,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const p = {
         cortePuerta: corte,
         modalidad: modalidad,
-        tipoApertura: /^cierr[ae]\s*suave$/i.test(str(r.tipo).trim()) ? '' : (r.tipo || ''),
+        tipoApertura: /^(cierr[ae]\s*suave|push)$/i.test(str(r.tipo).trim()) ? '' : (r.tipo || ''),
+        push: r.push === true || /^push$/i.test(str(r.tipo).trim()),   // herraje: no es una apertura
         cierreSuave: r.cierreSuave === true || /^cierr[ae]\s*suave$/i.test(str(r.tipo).trim()),   // dato de taller (bisagras): no cambia el corte
         // Modalidad Simétrica = siempre un par de puertas; Completa = siempre una sola hoja: la cantidad cargada no cuenta.
         cantidad: (modalidad === 'Simetrica' && esCorteConOffsetFijo_(corte)) ? 2 : (modalidad === 'Completa' && esCorteConOffsetFijo_(corte)) ? 1 : (num(r.cant) || 1),
@@ -1386,6 +1410,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       idModulo: p.idModulo || '-', tipo: p.categoria, pieza: p.pieza, cortePuerta: '', tipoApertura: '',
       categoria: p.categoria, cantidad: p.cantidad, largo: p.largo, ancho: p.ancho, espesor: p.espesor,
       material: p.material || proy.materialProyecto || '', tapacanto: p.tapacanto, observaciones: p.observaciones,
+      _suelta: true,
     };
   }
   function parseIdCatalogo_(valor) {
@@ -1428,7 +1453,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
   function agruparParaCorte_(piezas) { return agruparGenerico_(piezas, claveParaCorte_); }
   function claveParaTaller_(f) {
-    return [f.idModulo, f.pieza, f.cortePuerta || '', f.tipoApertura || '', f.cierreSuave ? 'CS' : '', f.categoria || '',
+    return [f.idModulo, f.pieza, f.cortePuerta || '', f.tipoApertura || '', f.push ? 'PU' : '', f.cierreSuave ? 'CS' : '', f.categoria || '',
             f.material, f.largo, f.ancho, f.espesor, f.tapacanto].join('||');
   }
   function agruparParaTaller_(piezas) { return agruparGenerico_(piezas, claveParaTaller_); }
@@ -1562,12 +1587,12 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       filas.forEach(r => { const k = clave(r); if (k === null) return; vistas.set(k, (vistas.get(k) || []).concat([r])); });
       vistas.forEach(lista => { if (lista.length > 1) av(texto(lista[0], lista.length), meta(lista[0])); });
     };
-    repetidas(d.puertas || [], r => (str(r.idModulo).trim() && str(r.corte)) ? [str(r.idModulo).trim(), r.corte, r.modalidad || '', r.tipo || '', num(r.cant), num(r.largo), num(r.ancho)].join('|') : null,
+    repetidas(d.puertas || [], r => (str(r.idModulo).trim() && str(r.corte)) ? [str(r.idModulo).trim(), r.corte, r.modalidad || '', r.tipo || '', r.push === true, r.cierreSuave === true, num(r.cant), num(r.largo), num(r.ancho)].join('|') : null,
       (r, n) => 'Módulo ' + str(r.idModulo).trim() + ': hay ' + n + ' filas de Puertas idénticas (' + r.corte + '). Si querés varias puertas iguales, usá “Cant.” en una sola fila.',
       r => ({ codigo: 'puerta-repetida', idModulo: str(r.idModulo).trim(), tabla: 'puertas' }));
     repetidas(d.sueltas || [], r => str(r.categoria).trim() ? [str(r.idModulo).trim(), str(r.categoria).trim().toLowerCase(), str(r.descripcion).trim(), num(r.l), num(r.a), num(r.e), str(r.material), num(r.tcl), num(r.tca)].join('|') : null,
       (r, n) => 'La pieza suelta "' + str(r.categoria).trim() + '"' + (str(r.idModulo).trim() ? ' del módulo ' + str(r.idModulo).trim() : '') + ' está cargada ' + n + ' veces idéntica (' + (num(r.l) || '—') + ' × ' + (num(r.a) || '—') + '). Si hacen falta varias, usá “Cant.” en una sola fila.',
-      r => ({ codigo: 'suelta-repetida', idModulo: str(r.idModulo).trim(), tabla: 'sueltas' }));
+      r => ({ codigo: 'suelta-repetida', idModulo: str(r.idModulo).trim(), tabla: 'sueltas', pieza: str(r.categoria).trim() }));
 
     const porCategoria = new Map();
     piezasSueltas.sueltas.forEach(p => {
@@ -1608,6 +1633,24 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       });
       av('Hay ' + lista.length + ' cajón(es) cargado(s) con ID Módulo "' + idMostrado +
                    '", que no corresponde a ningún módulo tipo Cajonera. Se despiezaron igual, en una sección aparte.', { codigo: 'cajon-sin-cajonera', idModulo: idMostrado, tabla: 'cajones' });
+    });
+
+    // Piezas que salen sin color: ni override, ni material del módulo, ni material del proyecto.
+    const sinColor = new Map();
+    piezasCrudas.forEach(f => {
+      if (!(num(f.cantidad) > 0) || str(f.material).trim()) return;
+      const id = f.idModulo && f.idModulo !== '-' ? f.idModulo : '', suelta = f._suelta === true;
+      const k = id + '|' + (suelta ? 's' : 'm');
+      if (!sinColor.has(k)) sinColor.set(k, { id, suelta, piezas: new Map() });
+      const n = nombreParaCorte_(f); sinColor.get(k).piezas.set(n, true);
+    });
+    sinColor.forEach(g => {
+      const nombres = Array.from(g.piezas.keys()), lista = nombres.slice(0, 4).join(', ') + (nombres.length > 4 ? '…' : '');
+      const quien = g.id ? 'Módulo ' + g.id + ': ' : '';
+      if (g.suelta) av(quien + 'falta el color (material) de ' + (nombres.length === 1 ? 'la pieza suelta ' : 'las piezas sueltas ') + lista + '. Elegilo en la pieza o cargá el material general del proyecto.',
+        { codigo: 'sin-color', idModulo: g.id, tabla: 'sueltas', pieza: nombres.every(n => /^(perfil l|pisos?( aplicados?)?)( ·|$)/i.test(n)) ? nombres[0] : '' });
+      else av(quien + 'falta elegir el color (material): salen sin color ' + lista + '. Elegilo en Medidas → Material, o cargá el material general del proyecto.',
+        { codigo: 'sin-color', idModulo: g.id, tabla: 'modulos' });
     });
 
     const tapacantosPorClave = leerTapacantos_(d);
@@ -1679,7 +1722,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     // Salidas ya estructuradas
     const taller = agruparParaTaller_(piezasCrudas).map(f => {
       const tap = parseTapacanto_(f.tapacanto);
-      return { pieza: f.pieza, cortePuerta: f.cortePuerta || '', tipoPuerta: f.tipoApertura || '', cierreSuave: f.cierreSuave === true, material: f.material,
+      return { pieza: f.pieza, cortePuerta: f.cortePuerta || '', tipoPuerta: f.tipoApertura || '', cierreSuave: f.cierreSuave === true, push: f.push === true, material: f.material,
                cantidad: f.cantidad, largo: f.largo, ancho: f.ancho, espesor: f.espesor,
                tapLargo: tap.largo || 0, tapAncho: tap.ancho || 0, modulos: f.idModulo, categoria: f.categoria || '' };
     });
@@ -1715,14 +1758,15 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   // Una fila de Orden de Fabricación: nombre + (xN), medidas, material sólo si difiere.
   function ordenPiezas_(filas, materialDefecto) {
     return filas.map(f => {
+      // “Push” sigue al final del nombre interno para no perder las marcas de corte ya hechas
       const nombreBase = f.cortePuerta
-        ? (f.tipoApertura ? f.cortePuerta + ' ' + f.tipoApertura : f.cortePuerta)
+        ? [f.cortePuerta, f.tipoApertura, f.push ? 'Push' : ''].filter(Boolean).join(' ')
         : nombrePiezaSuelta_(f);
       const tap = parseTapacanto_(f.tapacanto);
       return {
         nombre: nombreBase + (f.cantidad > 1 ? ' x' + f.cantidad : ''),
         nombreBase: nombreBase,
-        cierreSuave: f.cierreSuave === true,   // solo informativo: no entra en el nombre ni en la clave de corte
+        cierreSuave: f.cierreSuave === true, push: f.push === true,   // herrajes de la puerta: no cambian el corte
         piezaRaw: f.pieza, categoria: f.categoria || '', cortePuerta: f.cortePuerta || '', tipoApertura: f.tipoApertura || '',   // para los filtros de Taller
         observaciones: f.observaciones || '',   // nota de la pieza (Piezas Sueltas, “Cubre también…”): se muestra en Taller, ficha y etiquetas
         tapLargo: tap.largo || '-', tapAncho: tap.ancho || '-',
@@ -1880,7 +1924,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       { nombre: 'Home Office/Estudio', codigo: 'HO' }, { nombre: 'Baño Principal', codigo: 'BñoP' },
     ],
     materiales: [],
-    tiposPuerta: ['Push', 'Perfil L', 'Con manija', 'Piso aplicado', 'Abatible', 'c·Buña'],
+    tiposPuerta: ['Perfil L', 'Con manija', 'Piso aplicado', 'Abatible', 'c·Buña'],
     categoriasSueltas: ['Perfil L', 'Aplicados', 'Ajustes', 'Otros', 'Pisos'],
     // Módulos tipo: plantillas de carga. Los de acá son ejemplos editables; los propios se agregan con “Guardar como tipo”.
     // cajones: dl / dlPlaca = diferencia respecto del L del módulo, para que escalen cuando cambia el ancho.
@@ -1910,7 +1954,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   function nuevoProyecto(nombre) {
     return {
       version: VERSION_DATOS,
-      meta: { id: uid(), creado: new Date().toISOString(), modificado: new Date().toISOString(), archivo: '', sha: '' },
+      meta: { id: uid(), creado: new Date().toISOString(), modificado: new Date().toISOString(), archivo: '', sha: '', cantoPisos: true },
       listas: listasPorDefecto(),
       proyecto: { nombre: nombre || '', cliente: '', fecha: hoyISO(), fechaEntrega: '', modoMaterial: 'Uniforme', materialProyecto: '',
                   materialInteriores: '', materialFrentesBajos: '', materialFrentesAlacenas: '', observaciones: '' },
@@ -1926,6 +1970,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const base = nuevoProyecto();
     const out = Object.assign({}, base, d);
     out.meta = Object.assign({}, base.meta, d.meta || {});
+    const faltaCantoPisos = !(d.meta && d.meta.cantoPisos);
     out.listas = Object.assign({}, base.listas, d.listas || {});
     out.proyecto = Object.assign({}, base.proyecto, d.proyecto);
     ['modulos', 'puertas', 'cajones', 'overrides', 'sueltas', 'tapacantos'].forEach(k => { if (!Array.isArray(out[k])) out[k] = []; });
@@ -1943,10 +1988,13 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     });
     // Perfil L: el ancho es siempre 110 mm y lleva 2 tapacantos en el largo.
     out.sueltas = out.sueltas.map(r => (r && /^perfil l$/i.test(String(r.categoria || '').trim()) && (Number(r.a) !== 110 || Number(r.tcl) !== 2 || Number(r.tca) !== 0)) ? Object.assign({}, r, { a: 110, tcl: 2, tca: 0 }) : r);
-    // Cierre suave: antes era una “Apertura”; ahora es una marca aparte (la apertura queda vacía, el corte no cambia).
-    out.puertas = out.puertas.map(r => (r && esCierreSuave(r.tipo)) ? Object.assign({}, r, { tipo: '', cierreSuave: true }) : r);
+    // Push y cierre suave: antes eran una “Apertura”; ahora son casillas (la apertura queda vacía, el corte no cambia).
+    out.puertas = out.puertas.map(normPuerta);
     // Aplicados: llevan 2 tapacantos en largo y 2 en ancho (solo si la fila no tenía ninguno cargado).
     out.sueltas = out.sueltas.map(r => (r && /^aplicados?$/i.test(String(r.categoria || '').trim()) && !Number(r.tcl) && !Number(r.tca)) ? Object.assign({}, r, { tcl: 2, tca: 2 }) : r);
+    // Pisos ya cargados sin tapacantos: 2 en largo y 2 en ancho. Se hace una sola vez por proyecto, así lo que se cambie después se respeta.
+    if (faltaCantoPisos) out.sueltas = out.sueltas.map(r => (r && /^pisos?(\s+aplicados?)?$/i.test(String(r.categoria || '').trim()) && !Number(r.tcl) && !Number(r.tca)) ? Object.assign({}, r, { tcl: 2, tca: 2 }) : r);
+    out.meta.cantoPisos = true;
     // Puertas: la modalidad Simétrica siempre son 2 puertas (la cantidad ya no se carga).
     out.puertas = out.puertas.map(r => (r && /^sim[eé]trica$/i.test(String(r.modalidad || '').trim()) && Number(r.cant) !== 2) ? Object.assign({}, r, { cant: 2 }) : r);
     // Modalidad Completa = una sola hoja de ancho completo (L − 3 mm).
@@ -2304,9 +2352,16 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     return v;
   }
   // Tipos de apertura que definen el corte de la puerta: siempre disponibles, estén o no en la lista compartida
-  const TIPOS_APERTURA = ['Perfil L', 'Push', 'Con manija', 'Piso aplicado'];
+  const TIPOS_APERTURA = ['Perfil L', 'Con manija', 'Piso aplicado'];
   const esCierreSuave = (t) => /^cierr[ae]\s*suave$/i.test(String(t || '').trim());   // ya no es una apertura: es un dato aparte de la puerta
-  function unirTiposPuerta(lista) { return limpiarLista((lista || []).concat(LISTAS_BASE.tiposPuerta)).filter(t => !esCierreSuave(t)); }
+  const esPush = (t) => /^push$/i.test(String(t || '').trim());
+  const esHerraje = (t) => esCierreSuave(t) || esPush(t);   // se marcan con casilla, no van en la lista de Apertura
+  // Puerta guardada con el formato anterior (Push o cierre suave en “Apertura”) → casilla
+  function normPuerta(r) {
+    if (!r || !esHerraje(r.tipo)) return r;
+    return Object.assign({}, r, { tipo: '' }, esPush(r.tipo) ? { push: true } : { cierreSuave: true });
+  }
+  function unirTiposPuerta(lista) { return limpiarLista((lista || []).concat(LISTAS_BASE.tiposPuerta)).filter(t => !esHerraje(t)); }
   // Tipo de apertura → corte de puerta: perfil L = Puerta32 · push / cierre suave / con manija = Puerta2 · alacena con piso aplicado = Puerta18
   function corteDeApertura(tipo) {
     const t = String(tipo || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -2318,7 +2373,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   function compGuardar(c) { lsSet(K_COMP, JSON.stringify(c)); }
   function materialesCompartidos() { return compLeer().materiales; }
   function tiposCompartidos() { return compLeer().modulosTipo; }
-  function listaCompartida(clave) { const l = compLeer()[clave]; return clave === 'tiposPuerta' ? l.filter(t => !esCierreSuave(t)) : l; }
+  function listaCompartida(clave) { const l = compLeer()[clave]; return clave === 'tiposPuerta' ? l.filter(t => !esHerraje(t)) : l; }
   function compEstado() { const c = compLeer(); return { pendiente: !!c.pendiente, origen: c.origen || '', materiales: c.materiales.length, tipos: c.modulosTipo.length }; }
   function materialesEstado() { return compEstado(); }
   function listaGuardarLocal(clave, lista) { const c = compLeer(); c[clave] = LISTAS_COMP[clave].limpiar(lista); c.pendiente = true; c.origen = 'local'; compGuardar(c); return c; }
@@ -2627,7 +2682,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     guardarListasPorDefecto, slug, serializar, descargar,
     catalogoGuardar, catalogoCargarLocal, normalizarCatalogo, catalogoBuscar, catalogoSugerir, etiquetaCatalogo,
     get catalogo() { return catalogo; },
-    ghConfig, ghGuardarConfig, ghListo, ghEmbebida, configAEnlace, configDeHash, catalogoAutomatico, ghListar, ghLeer, ghGuardar, ghHistorial, ghVersiones, ghGuardarVersion, ghLeerVersion, ghBorrarVersion, ghBorrar, ghTraerCatalogo, ghProbar, materialesCompartidos, materialesEstado, materialesGuardarLocal, tiposCompartidos, tiposGuardarLocal, listaCompartida, corteDeApertura, TIPOS_APERTURA, esCierreSuave, listaGuardarLocal, limpiarAmbientes, compEstado, compRestaurar, ghTraerListas, ghGuardarListas, limpiarLista,
+    ghConfig, ghGuardarConfig, ghListo, ghEmbebida, configAEnlace, configDeHash, catalogoAutomatico, ghListar, ghLeer, ghGuardar, ghHistorial, ghVersiones, ghGuardarVersion, ghLeerVersion, ghBorrarVersion, ghBorrar, ghTraerCatalogo, ghProbar, materialesCompartidos, materialesEstado, materialesGuardarLocal, tiposCompartidos, tiposGuardarLocal, listaCompartida, corteDeApertura, TIPOS_APERTURA, esCierreSuave, esHerraje, normPuerta, listaGuardarLocal, limpiarAmbientes, compEstado, compRestaurar, ghTraerListas, ghGuardarListas, limpiarLista,
     ghRespaldo, ghRespaldos, ghLeerBlob, ghLeerBlobProyecto, ghNombres, ghExistente, respaldoDelDiaHecho, marcarRespaldoDelDia, autoMinutos, setAutoMinutos,
     nombreUsuario, setNombreUsuario, ghCondicional, parseCortes, ghLeerCortes, ghCambiarCortes, parseBloqueo, bloqueoVigente, ghLeerBloqueo, ghTomarEdicion, ghLatido, ghSoltarEdicion, rutaProyecto: rutaArchivo,
   };
@@ -3035,7 +3090,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   let timerAuto = null, autoPausado = false, modulosSubidos = 0;
   let ultimoManual = 'modulos';  // última tabla abierta dentro de “Control manual”
   let busq = { largo: '', ancho: '', espesor: '' };
-  let filt = { pieza: '', material: '', tipoPuerta: '', cortePuerta: '', ambiente: '', modulo: '' };   // filtros de Taller: se combinan (y)
+  let filt = { pieza: '', material: '', tipoPuerta: '', cortePuerta: '', ambiente: '', modulo: '', herraje: '' };   // filtros de Taller: se combinan (y)
     let sucioRemoto = false;
   let estado = { txt: '', cls: '' };
   let timerGuardado = null;
@@ -3113,7 +3168,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   // Ambientes, tipos de puerta y tipos de pieza: listas compartidas (GitHub). Además de la lista, se ofrece lo que ya usa el proyecto abierto.
   function unicos(arr) { const v = new Set(), out = []; arr.forEach(x => { const s = String(x === undefined || x === null ? '' : x).trim(), k = s.toLowerCase(); if (s && !v.has(k)) { v.add(k); out.push(s); } }); return out; }
   function nombresAmbiente() { return unicos(St.listaCompartida('ambientes').map(a => a.nombre).concat(D.modulos.map(m => m.ambiente))); }
-  function opcionesTipoPuerta() { return unicos(St.TIPOS_APERTURA.concat(St.listaCompartida('tiposPuerta'), D.puertas.map(r => r.tipo))).filter(t => !St.esCierreSuave(t)); }
+  function opcionesTipoPuerta() { return unicos(St.TIPOS_APERTURA.concat(St.listaCompartida('tiposPuerta'), D.puertas.map(r => r.tipo))).filter(t => !St.esHerraje(t)); }
   function opcionesTipoPieza() { return unicos(St.listaCompartida('categoriasSueltas').concat(D.sueltas.map(r => r.categoria))); }
   function codigoAmbiente(nombre) { const a = St.listaCompartida('ambientes').find(x => x.nombre === nombre) || (D.listas.ambientes || []).find(x => x.nombre === nombre); return a ? a.codigo : ''; }
 
@@ -3334,22 +3389,30 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     },
     puertas: {
       titulo: 'Puertas', arr: 'puertas',
-      ayuda: 'Una fila por tipo de puerta (con “Cant.”). Cortes fijos: Puerta2 (H−2), Puerta18 (H+18), Puerta32 (H−32). Al elegir la Apertura (Perfil L, Push, Con manija o Piso aplicado) el corte se completa solo. “C. suave” (cierre suave) no cambia el corte: es un dato para el taller (elegir las bisagras) y puede ir con cualquier apertura. Modalidad “Simétrica”: siempre 2 puertas, el ancho se calcula solo, (L del módulo − 6 mm) ÷ 2. Modalidad “Completa”: 1 sola puerta de ancho completo, el ancho es L del módulo − 3 mm. “Personalizada”: largo y ancho a mano.',
+      ayuda: 'Una fila por tipo de puerta (con “Cant.”). Cortes fijos: Puerta2 (H−2), Puerta18 (H+18), Puerta32 (H−32). Al elegir la Apertura (Perfil L, Con manija o Piso aplicado) el corte se completa solo. “Push” y “C. suave” no cambian el corte: son los herrajes que hay que llevar. Push completa Puerta2 solo si no hay Apertura, y destilda C. suave. Con Perfil L, Con manija, Buña o Piso aplicado, C. suave se tilda solo (se puede destildar). Modalidad “Simétrica”: siempre 2 puertas, el ancho se calcula solo, (L del módulo − 6 mm) ÷ 2. Modalidad “Completa”: 1 sola puerta de ancho completo, el ancho es L del módulo − 3 mm. “Personalizada”: largo y ancho a mano.',
       cols: [
         { k: 'idModulo', t: 'ID Módulo', tipo: 'sel', opts: optsModulos, vacio: '—', rr: true },
         { k: 'tipo', t: 'Apertura', tipo: 'sel', opts: () => opcionesTipoPuerta(), vacio: '—', rr: true },
-        { k: 'cierreSuave', t: 'C. suave', tipo: 'chk', def: false },
+        { k: 'push', t: 'Push', tipo: 'chk', def: false, pill: 'push' },
+        { k: 'cierreSuave', t: 'C. suave', tipo: 'chk', def: false, pill: 'cs' },
         { k: 'cant', t: 'Cant.', tipo: 'num', rr: true, ocultar: (r) => esSimetrica(r) || esCompleta(r) },
         { k: 'corte', t: 'Corte', tipo: 'sel', opts: () => CORTES, vacio: '—', rr: true },
         { k: 'modalidad', t: 'Modalidad', tipo: 'sel', opts: () => [{ v: 'Manual', l: 'Manual' }, { v: 'Simetrica', l: 'Simétrica (2 puertas)' }, { v: 'Completa', l: 'Completa (1 puerta)' }], dis: (r) => !(r.corte in M.PUERTA_OFFSETS), rr: true },
         { k: 'largo', t: 'Largo', tipo: 'num', dis: (r) => r.corte !== 'Personalizada' && r.corte !== 'Manual', ph: (r) => { const m = moduloPorId(String(r.idModulo).trim()); return (m && r.corte in M.PUERTA_OFFSETS) ? String(Math.round(num(m.h) + M.PUERTA_OFFSETS[r.corte])) : ''; } },
         { k: 'ancho', t: 'Ancho', tipo: 'num', dis: (r) => anchoAuto(r), ph: (r) => { const m = moduloPorId(String(r.idModulo).trim()); return (m && anchoAuto(r) && num(m.l) > 0) ? String(anchoAutoValor(r, m)) : ''; } },
       ],
-      nuevo() { const u = D.puertas[D.puertas.length - 1]; return { idModulo: u ? u.idModulo : '', cant: 1, corte: u ? u.corte : 'Puerta18', modalidad: u ? u.modalidad : 'Manual', largo: '', ancho: '', tipo: u ? u.tipo : '', cierreSuave: u ? u.cierreSuave === true : false }; },
+      nuevo() { const u = D.puertas[D.puertas.length - 1]; return { idModulo: u ? u.idModulo : '', cant: 1, corte: u ? u.corte : 'Puerta18', modalidad: u ? u.modalidad : 'Manual', largo: '', ancho: '', tipo: u ? u.tipo : '', push: u ? u.push === true : false, cierreSuave: u ? u.cierreSuave === true : false }; },
       alCambiar(row, k) {
-        if (k === 'tipo') { const c = St.corteDeApertura(row.tipo); if (c && row.corte !== 'Personalizada') { row.corte = c; if (!row.modalidad) row.modalidad = 'Manual'; } }
+        // La Apertura manda sobre el corte; Push solo lo completa (Puerta2) si no hay Apertura.
+        const ponerCorte = (c) => { if (c && row.corte !== 'Personalizada') { row.corte = c; if (!row.modalidad) row.modalidad = 'Manual'; } };
+        if (k === 'tipo') {
+          ponerCorte(St.corteDeApertura(row.tipo) || (row.push ? 'Puerta2' : ''));
+          if (!row.push && /perfil\s*l\b|manija|bu[nñ]a|piso/i.test(String(row.tipo || ''))) row.cierreSuave = true;
+        }
+        if (k === 'push' && row.push) { row.cierreSuave = false; if (!row.tipo) ponerCorte('Puerta2'); }
+        if (k === 'push' && !row.tipo && (row.corte in M.PUERTA_OFFSETS) && !row.modalidad) row.modalidad = 'Manual';
         if (k === 'corte') { if (!(row.corte in M.PUERTA_OFFSETS)) row.modalidad = ''; else if (!row.modalidad) row.modalidad = 'Manual'; }
-        if (k === 'modalidad' || k === 'corte') { if (esSimetrica(row)) row.cant = 2; else if (esCompleta(row)) row.cant = 1; }
+        if (k === 'modalidad' || k === 'corte' || k === 'tipo' || k === 'push') { if (esSimetrica(row)) row.cant = 2; else if (esCompleta(row)) row.cant = 1; }
       },
     },
     cajones: {
@@ -3376,7 +3439,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     },
     sueltas: {
       titulo: 'Piezas Sueltas', arr: 'sueltas',
-      ayuda: 'Aplicados, ajustes, pisos, perfiles L… El motor no las calcula: las transporta. Perfil L: ancho siempre 110 mm y 2 tapacantos en el largo (se completan solos). Aplicados: 2 tapacantos en largo y 2 en ancho (se completan solos al elegir el tipo, y se pueden cambiar); desde la Ficha del módulo se carga más fácil. Apenas elegís el Tipo de Pieza ya figura en el despiece. Con ID Módulo sale dentro de ese módulo; sin módulo, en una sección propia por tipo de pieza. TC L / TC A = cantos en largo / en ancho (0, 1 o 2).',
+      ayuda: 'Aplicados, ajustes, pisos, perfiles L… El motor no las calcula: las transporta. Perfil L: ancho siempre 110 mm y 2 tapacantos en el largo (se completan solos). Aplicados y Pisos: 2 tapacantos en largo y 2 en ancho (se completan solos al elegir el tipo, y se pueden cambiar); desde la Ficha del módulo se carga más fácil. Apenas elegís el Tipo de Pieza ya figura en el despiece. Con ID Módulo sale dentro de ese módulo; sin módulo, en una sección propia por tipo de pieza. TC L / TC A = cantos en largo / en ancho (0, 1 o 2).',
       cols: [
         { k: 'categoria', t: 'Tipo de Pieza', tipo: 'sel', opts: () => opcionesTipoPieza(), vacio: '—' },
         { k: 'idModulo', t: 'ID Módulo', tipo: 'sel', opts: optsModulos, vacio: '(sin módulo)' },
@@ -3385,8 +3448,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         { k: 'tcl', t: 'TC L', tipo: 'sel', opts: () => TC, dis: (r) => M.esPerfilL_(r.categoria) }, { k: 'tca', t: 'TC A', tipo: 'sel', opts: () => TC, dis: (r) => M.esPerfilL_(r.categoria) },
         { k: 'observaciones', t: 'Observaciones', tipo: 'text' },
       ],
-      nuevo() { const u = D.sueltas[D.sueltas.length - 1]; return { categoria: u ? u.categoria : '', idModulo: '', cant: 1, l: '', a: (u && M.esPerfilL_(u.categoria)) ? M.PERFIL_L_ANCHO : '', e: 18, material: '', tcl: (u && M.esPerfilL_(u.categoria)) ? M.PERFIL_L_TC_LARGO : (u && /^aplicados?$/i.test(String(u.categoria || '').trim())) ? 2 : 0, tca: (u && /^aplicados?$/i.test(String(u.categoria || '').trim())) ? 2 : 0, observaciones: '' }; },
-      alCambiar(row, k) { if (k === 'categoria' && M.esPerfilL_(row.categoria)) { row.a = M.PERFIL_L_ANCHO; row.tcl = M.PERFIL_L_TC_LARGO; row.tca = 0; } if (k === 'categoria' && /^aplicados?$/i.test(String(row.categoria || '').trim()) && !Number(row.tcl) && !Number(row.tca)) { row.tcl = 2; row.tca = 2; } },
+      nuevo() { const u = D.sueltas[D.sueltas.length - 1]; return { categoria: u ? u.categoria : '', idModulo: '', cant: 1, l: '', a: (u && M.esPerfilL_(u.categoria)) ? M.PERFIL_L_ANCHO : '', e: 18, material: '', tcl: (u && M.esPerfilL_(u.categoria)) ? M.PERFIL_L_TC_LARGO : (u && lleva4Cantos(u.categoria)) ? 2 : 0, tca: (u && lleva4Cantos(u.categoria)) ? 2 : 0, observaciones: '' }; },
+      alCambiar(row, k) { if (k === 'categoria' && M.esPerfilL_(row.categoria)) { row.a = M.PERFIL_L_ANCHO; row.tcl = M.PERFIL_L_TC_LARGO; row.tca = 0; } if (k === 'categoria' && /^aplicados?$/i.test(String(row.categoria || '').trim()) && !Number(row.tcl) && !Number(row.tca)) { row.tcl = 2; row.tca = 2; } if (k === 'categoria' && M.esPisoAplicado_(row.categoria)) { row.tcl = 2; row.tca = 2; } },
     },
     tapacantos: {
       titulo: 'Tapacantos', arr: 'tapacantos',
@@ -3431,6 +3494,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       lista.map(m => '<option value="' + esc(m) + '"' + (m === actual ? ' selected' : '') + '>' + esc(m) + '</option>').join('') +
       '<option value="' + OTRO_MATERIAL + '">✎ Otro (escribir)…</option></select>';
   }
+  const lleva4Cantos = (cat) => /^aplicados?$/i.test(String(cat || '').trim()) || M.esPisoAplicado_(cat);
   function celdaHtml(tk, i, c, row) {
     const key = tk + ':' + i + ':' + c.k;
     const val = row[c.k];
@@ -3442,7 +3506,10 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       case 'idro': return '<td class="idro">' + lnkMod(val, '<span class="id-pill">' + esc(val || '(sin ID)') + '</span>') + '</td>';
       case 'text': return '<td><input data-k="' + key + '" value="' + esc(val) + '"' + dis + (c.ancho ? ' style="width:' + c.ancho + 'px"' : '') + '></td>';
       case 'num': return '<td class="num"><input type="number" inputmode="decimal" step="any" data-k="' + key + '" value="' + esc(val) + '" placeholder="' + esc(ph) + '"' + dis + '></td>';
-      case 'chk': return '<td class="chk"><input type="checkbox" data-k="' + key + '"' + ((c.def === false ? val === true : val !== false) ? ' checked' : '') + '></td>';
+      case 'chk': {
+        const caja = '<input type="checkbox" data-k="' + key + '"' + ((c.def === false ? val === true : val !== false) ? ' checked' : '') + '>';
+        return c.pill ? '<td class="chk pill"><label class="pillchk ' + c.pill + '">' + caja + '<span>' + esc(c.t) + '</span></label></td>' : '<td class="chk">' + caja + '</td>';
+      }
       case 'dl': return '<td>' + selMaterial(key, val, ph, dis, 'min-width:130px') + '</td>';
       case 'cat': return '<td><input class="cat" data-cat="' + c.cat + '" data-k="' + key + '" value="' + esc(val) + '" placeholder="buscar…" autocomplete="off"' + w + '></td>';
       case 'aviso': { const a = avisoTapacanto(row); return '<td title="' + esc(a) + '" style="color:var(--warn);cursor:help;width:24px">' + (a ? '⚠' : '') + '</td>'; }
@@ -3541,10 +3608,10 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     return x && moduloPorId(x) ? '<a href="#" class="ir-mod" data-ir-tab="ficha" data-ir-id="' + esc(x) + '"' + (sec ? ' data-ir-sec="' + esc(sec) + '"' : '') + ' title="Abrir la ficha de ' + esc(x) + '">' + inner + '</a>' : inner;
   }
   const lnkMods = (txt) => String(txt || '').split(/\s*[,;]\s*/).filter(Boolean).map(i => lnkMod(i, esc(i))).join(', ');
-  const nombreVis = (p) => /^push$/i.test(String(p.tipoApertura || '').trim()) ? String(p.nombreBase).replace(/\s+Push$/i, '') : p.nombreBase;
+  const nombreVis = (p) => p.push ? String(p.nombreBase).replace(/\s+Push$/i, '') : p.nombreBase;
   // Mecanismos de la puerta que no cambian el corte (sirven para elegir bisagras): globos aparte, no parte del nombre.
   function chipsMec(p) {
-    return (/^push$/i.test(String(p.tipoApertura || '').trim()) ? '<span class="tag-push" title="Push: lleva otras bisagras. No cambia el corte.">Push</span>' : '') +
+    return (p.push ? '<span class="tag-push" title="Push: lleva otras bisagras. No cambia el corte.">Push</span>' : '') +
       (p.cierreSuave ? '<span class="tag-cs" title="Cierre suave: no cambia el corte, sirve para elegir las bisagras">C. suave</span>' : '');
   }
   function filaPiezaTaller(p, idMod) {
@@ -3571,25 +3638,27 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   const nBusq = (v) => { if (v === '' || v === undefined || v === null) return null; const n = Number(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
   const limpiaMedida = (v) => String(v).replace(/[^0-9.,]/g, '');
   /* ---- Filtros de Taller: se pueden usar varios a la vez (tipo de pieza + material + …) y además la medida ---- */
-  const FILTROS = [['pieza', 'Tipo de pieza'], ['material', 'Material'], ['tipoPuerta', 'Tipo de puerta'], ['cortePuerta', 'Corte de puerta'], ['ambiente', 'Ambiente'], ['modulo', 'Módulo']];
+  const FILTROS = [['pieza', 'Tipo de pieza'], ['material', 'Material'], ['tipoPuerta', 'Tipo de puerta'], ['cortePuerta', 'Corte de puerta'], ['ambiente', 'Ambiente'], ['modulo', 'Módulo'], ['herraje', 'Herrajes de puertas']];
+  const HERRAJES = [['push', 'Push', 'push'], ['cs', 'C. suave', 'cs']];
+  const herrajesDe = (p) => (p.cortePuerta ? [p.push ? 'push' : '', p.cierreSuave ? 'cs' : ''] : []).filter(Boolean);
   function hayFiltro() { return FILTROS.some(([k]) => filt[k] !== ''); }
   function hayFiltrado() { return hayFiltro() || hayBusqueda(); }
   const ambDeModulo = (id) => { const m = D.modulos.find(x => String(x.id).trim() === String(id).trim()); return m ? (m.ambiente || '') : ''; };
-  const regTaller = (p) => ({ pieza: categoriaPieza(p), material: p.material || '', tipoPuerta: p.tipoPuerta || '', cortePuerta: p.cortePuerta || '', ambiente: ambDeModulo(p.modulos), modulo: (!p.modulos || p.modulos === '-') ? '' : String(p.modulos).trim() });
-  const regOrden = (p, m) => ({ pieza: p.categoria || p.piezaRaw || '', material: p.material || (m ? m.material : '') || '', tipoPuerta: p.tipoApertura || '', cortePuerta: p.cortePuerta || '', ambiente: m ? (m.ambiente || '') : '', modulo: m ? m.idModulo : '' });
-  function pasaFiltro(r) { return FILTROS.every(([k]) => filt[k] === '' || String(r[k] || '') === filt[k]); }
+  const regTaller = (p) => ({ pieza: categoriaPieza(p), material: p.material || '', tipoPuerta: p.tipoPuerta || '', cortePuerta: p.cortePuerta || '', ambiente: ambDeModulo(p.modulos), modulo: (!p.modulos || p.modulos === '-') ? '' : String(p.modulos).trim(), herraje: herrajesDe(p) });
+  const regOrden = (p, m) => ({ pieza: p.categoria || p.piezaRaw || '', material: p.material || (m ? m.material : '') || '', tipoPuerta: p.tipoApertura || '', cortePuerta: p.cortePuerta || '', ambiente: m ? (m.ambiente || '') : '', modulo: m ? m.idModulo : '', herraje: herrajesDe(p) });
+  function pasaFiltro(r, sin) { return FILTROS.every(([k]) => k === sin || filt[k] === '' || (k === 'herraje' ? r[k].indexOf(filt[k]) >= 0 : String(r[k] || '') === filt[k])); }
   function opcionesFiltro() {
     const T = R.taller, un = (a) => Array.from(new Set(a.filter(Boolean))).sort((x, y) => String(x).localeCompare(String(y), 'es'));
-    return { pieza: un(T.map(categoriaPieza)), material: un(T.map(p => p.material)), tipoPuerta: un(T.map(p => p.tipoPuerta)), cortePuerta: un(T.map(p => p.cortePuerta)), ambiente: un(D.modulos.map(m => m.ambiente)), modulo: D.modulos.map(m => String(m.id).trim()).filter(Boolean) };
+    return { pieza: un(T.map(categoriaPieza)), material: un(T.map(p => p.material)), tipoPuerta: un(T.map(p => p.tipoPuerta)), cortePuerta: un(T.map(p => p.cortePuerta)), ambiente: un(D.modulos.map(m => m.ambiente)), modulo: D.modulos.map(m => String(m.id).trim()).filter(Boolean), herraje: HERRAJES.map(x => x[0]).filter(h => T.some(p => herrajesDe(p).indexOf(h) >= 0)) };
   }
   // piezas que pasan los filtros en la vista activa (por módulo o agrupada), con el formato de la búsqueda por medida
   function planasTaller() {
     const med = (p) => [p.largo, p.ancho, p.espesor].filter(Boolean).join(' × '), out = [];
     if (agruparPor === 'modulo') {
-      R.orden.modulos.forEach(m => m.piezas.forEach(p => { if (pasaFiltro(regOrden(p, m))) out.push({ mod: m.idModulo, titulo: m.idModulo + ' · ' + nombreVis(p) + (/^push$/i.test(String(p.tipoApertura || '').trim()) ? ' · Push' : '') + (p.cierreSuave ? ' · C. suave' : ''), detalle: [p.material || m.material, med(p)].filter(Boolean).join(' · '), cantidad: p.cantidad, largo: p.largo, ancho: p.ancho, espesor: p.espesor }); }));
+      R.orden.modulos.forEach(m => m.piezas.forEach(p => { if (pasaFiltro(regOrden(p, m))) out.push({ mod: m.idModulo, titulo: m.idModulo + ' · ' + nombreVis(p) + (p.push ? ' · Push' : '') + (p.cierreSuave ? ' · C. suave' : ''), detalle: [p.material || m.material, med(p)].filter(Boolean).join(' · '), cantidad: p.cantidad, largo: p.largo, ancho: p.ancho, espesor: p.espesor }); }));
       R.orden.secciones.forEach(s => s.piezas.forEach(p => { if (pasaFiltro(regOrden(p, null))) out.push({ titulo: s.categoria + ' · ' + p.nombreBase, detalle: [p.material, med(p)].filter(Boolean).join(' · '), cantidad: p.cantidad, largo: p.largo, ancho: p.ancho, espesor: p.espesor }); }));
     } else {
-      R.taller.forEach(p => { if (pasaFiltro(regTaller(p))) out.push({ mods: p.modulos, titulo: [p.pieza, p.cortePuerta, p.tipoPuerta, p.cierreSuave ? 'C. suave' : ''].filter(Boolean).join(' · '), detalle: [p.material, med(p)].filter(Boolean).join(' · '), cantidad: p.cantidad, largo: p.largo, ancho: p.ancho, espesor: p.espesor }); });
+      R.taller.forEach(p => { if (pasaFiltro(regTaller(p))) out.push({ mods: p.modulos, titulo: [p.pieza, p.cortePuerta, p.tipoPuerta, p.push ? 'Push' : '', p.cierreSuave ? 'C. suave' : ''].filter(Boolean).join(' · '), detalle: [p.material, med(p)].filter(Boolean).join(' · '), cantidad: p.cantidad, largo: p.largo, ancho: p.ancho, espesor: p.espesor }); });
     }
     return out;
   }
@@ -3599,11 +3668,20 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (hayBusqueda()) { const r = clasificar(pl); lineas = r.ex.length + r.ap.length; piezas = suma(r.ex) + suma(r.ap); extra = ' · exactas: ' + r.ex.length + ' · aproximadas (±1 mm): ' + r.ap.length; }
     return '<span class="chip ctl-chip" style="font-weight:700">Encontró ' + piezas + ' pieza' + (piezas === 1 ? '' : 's') + ' en ' + lineas + ' línea' + (lineas === 1 ? '' : 's') + extra + '</span>';
   }
+  // Cuántas puertas llevan cada herraje (respetando los demás filtros): tocar el globo filtra la lista
+  function botonesHerraje(opts) {
+    if (!opts.herraje.length) return '';
+    const cuenta = (h) => R.taller.filter(p => herrajesDe(p).indexOf(h) >= 0 && pasaFiltro(regTaller(p), 'herraje')).reduce((s, p) => s + num(p.cantidad), 0);
+    return '<label class="l" style="margin-top:10px">Herrajes de puertas</label><div class="herrajes">' + HERRAJES.filter(x => opts.herraje.indexOf(x[0]) >= 0).map(([h, t, cls]) => {
+      const n = cuenta(h), on = filt.herraje === h;
+      return '<button type="button" class="pillbtn ' + cls + (on ? ' on' : '') + '" data-acc="f-herraje" data-h="' + h + '" aria-pressed="' + on + '">' + t + ' <strong>' + n + '</strong> ' + (n === 1 ? 'puerta' : 'puertas') + '</button>';
+    }).join('') + '</div>';
+  }
   function cajaFiltros(opts) {
     const sel = ([k, t]) => opts[k].length ? '<div class="campo"><label class="l">' + t + '</label><select data-filtro="' + k + '"><option value="">Todos</option>' + opts[k].map(o => '<option value="' + esc(o) + '"' + (filt[k] === o ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select></div>' : '';
     const inp = (k, ph) => '<input type="text" inputmode="decimal" autocomplete="off" data-busq="' + k + '" placeholder="' + ph + '" value="' + esc(busq[k]) + '">';
     return '<div class="card no-print"><div class="barra" style="margin-bottom:6px"><label class="l" style="margin:0">Filtrar (los filtros se combinan entre sí)</label><a href="#" data-acc="limpiar-busq" style="font-size:12px;color:var(--accion);font-weight:600;text-decoration:none">Limpiar todo</a></div>' +
-      '<div class="filtros-g">' + FILTROS.map(sel).join('') + '</div>' +
+      '<div class="filtros-g">' + FILTROS.filter(f => f[0] !== 'herraje').map(sel).join('') + '</div>' + botonesHerraje(opts) +
       '<label class="l" style="margin-top:10px">Medida (mm)</label><div class="row3">' + inp('largo', 'Largo') + inp('ancho', 'Ancho') + inp('espesor', 'Espesor') + '</div>' +
       '<p class="hint">Dejá en blanco lo que no quieras filtrar. Con una medida, además de la coincidencia exacta se arma una sección aparte con lo que está a ±1 mm.</p>' +
       (hayFiltrado() ? '<div style="margin-top:6px">' + resumenFiltrado() + '</div>' : '') + '</div>';
@@ -3728,10 +3806,20 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (!R || !R.ok) return [];
     return detallesAvisos().filter(d => d.idModulo === id);
   }
-  const RESUMEN_AVISO = { 'medida-invalida': 'medida en cero', 'puerta-repetida': 'puerta repetida', 'suelta-repetida': 'pieza repetida', 'perfil-l-sin-largo': 'falta perfil L', 'piso-aplicado-sin-pieza': 'falta piso aplicado', 'sin-puertas': 'falta puerta', 'cajonera-sin-cajones': 'faltan cajones', 'id-repetido': 'ID repetido', 'cajon-bajo': 'cajón muy bajo', 'frente-sin-regla': 'frente sin regla',
+  const RESUMEN_AVISO = { 'sin-color': 'falta color', 'medida-invalida': 'medida en cero', 'puerta-repetida': 'puerta repetida', 'suelta-repetida': 'pieza repetida', 'perfil-l-sin-largo': 'falta perfil L', 'piso-aplicado-sin-pieza': 'falta piso aplicado', 'sin-puertas': 'falta puerta', 'cajonera-sin-cajones': 'faltan cajones', 'id-repetido': 'ID repetido', 'cajon-bajo': 'cajón muy bajo', 'frente-sin-regla': 'frente sin regla',
     'suelta-duplicada': 'pieza duplicada', 'tapacanto-cantidad': 'revisar tapacantos', 'tapacanto-filas-abiertas': 'revisar tapacantos',
     'taller-cantidad': 'revisar corte en taller', 'puertas-hechas-con-filas': 'puertas sin usar', 'error-puerta': 'revisar puerta', 'error-cajon': 'revisar cajón' };
   function resumenAviso(d) { return RESUMEN_AVISO[d && d.codigo] || 'revisar aviso'; }
+  // En qué pestaña de la ficha se arregla cada aviso (para marcarla).
+  const SUELTA_EN_PUERTAS = /^(perfil l|pisos?( aplicados?)?)( ·|$)/i;   // el perfil L y el piso se cargan en Puertas
+  function pestanaDeAviso(d) {
+    const c = String(d.codigo || '');
+    if (c === 'sin-puertas' || c === 'perfil-l-sin-largo' || c === 'piso-aplicado-sin-pieza' || c === 'puertas-hechas-con-filas') return 'puertas';
+    if (c === 'cajonera-sin-cajones') return 'cajones';
+    if (d.tabla === 'tapacantos' || /^taller-/.test(c)) return 'envios';
+    if (d.tabla === 'sueltas' && d.pieza && SUELTA_EN_PUERTAS.test(d.pieza)) return 'puertas';
+    return ({ puertas: 'puertas', cajones: 'cajones', overrides: 'material', sueltas: 'sueltas' })[d.tabla] || 'med';
+  }
   // Modalidad Simétrica = siempre 2 puertas (la cantidad no se carga).
   function esSimetrica(r) { return r.modalidad === 'Simetrica' && (r.corte in M.PUERTA_OFFSETS); }
   function esCompleta(r) { return r.modalidad === 'Completa' && (r.corte in M.PUERTA_OFFSETS); }
@@ -3883,7 +3971,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const falta = !row || !(num(row.l) > 0);
     const m0 = moduloPorId(id) || {};
     return '<div class="fsec" data-sec="piso" id="f-piso"><h4>' + encSec('piso', 'Piso aplicado', falta ? ' <span class="chip ctl-chip">falta cargar el piso</span>' : '') + '</h4>' +
-      '<p class="hint" style="margin:0 0 8px">Se guarda como pieza suelta “Pisos” vinculada a <strong>' + esc(id) + '</strong>. Si un solo piso cubre varios módulos juntos, marcalos en “Cubre también”: así no avisa uno por uno.</p>' +
+      '<p class="hint" style="margin:0 0 8px">Se guarda como pieza suelta “Pisos” vinculada a <strong>' + esc(id) + '</strong>. Si un solo piso cubre varios módulos juntos, marcalos en “Cubre también”: así no avisa uno por uno. Lleva 2 tapacantos en largo y 2 en ancho.</p>' +
       '<div class="f-fila2"><div class="campo"><label class="l">Largo (mm)</label><input type="number" inputmode="decimal" data-piso="largo" value="' + esc(row ? row.l : '') + '" placeholder="mm"></div>' +
       '<div class="campo"><label class="l">Ancho (mm)</label><input type="number" inputmode="decimal" data-piso="ancho" value="' + esc(row ? row.a : '') + '" placeholder="' + esc(num(m0.p) > 0 ? String(num(m0.p)) : 'mm') + '"></div>' +
       '<div class="campo"><label class="l">Cantidad</label><input type="number" inputmode="numeric" min="1" step="1" data-piso="cant" value="' + esc(row ? (row.cant || 1) : 1) + '"></div></div>' +
@@ -3895,7 +3983,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (soloLectura) { avisoSoloLectura(); render(); return; }
     const id = fichaSel; if (!moduloPorId(id)) return;
     let i = indicePiso(id), row = i >= 0 ? D.sueltas[i] : null;
-    const crear = () => { row = { categoria: 'Pisos', idModulo: id, cant: 1, l: '', a: '', e: 18, material: '', tcl: 0, tca: 0, observaciones: '', cubre: [] }; D.sueltas.push(row); };
+    const crear = () => { row = { categoria: 'Pisos', idModulo: id, cant: 1, l: '', a: '', e: 18, material: '', tcl: 2, tca: 2, observaciones: '', cubre: [] }; D.sueltas.push(row); };
     if (el.dataset.piso === 'largo') { if (!row) { if (el.value === '') return; crear(); } row.l = el.value === '' ? '' : Number(el.value); }
     else if (el.dataset.piso === 'ancho') { if (!row) { if (el.value === '') return; crear(); } row.a = el.value === '' ? '' : Number(el.value); }
     else if (el.dataset.piso === 'cant') { if (!row) crear(); const n = Math.floor(Number(el.value)); row.cant = n > 0 ? n : 1; }
@@ -3952,6 +4040,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         else if (/buna/.test(tn)) poner('bu'); else if (/abatible/.test(tn)) poner('ab');
         else poner('ap_' + tn, 0, '', t, t.slice(0, 2), 'var(--s-puertas)');
       }
+      if (r.push === true) poner('pu');
       if (r.cierreSuave === true) poner('cs');
     });
     D.sueltas.filter(r => String(r.idModulo || '').trim() === id).forEach(r => {
@@ -4049,7 +4138,10 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       tabs.push(['material', 'Material', 'material', 'material', sOver], ['sueltas', 'Sueltas', 'sueltas', 'sueltas', sSueltas], ['envios', 'Envíos', 'taller', 'taller', sTap]);
       if (!ancho) tabs.push(['salida', 'Resultado', 'salida', 'neutro', sVivo]);
       const act = tabs.some(t => t[0] === fichaTab) ? fichaTab : 'med';
-      const barra = '<div class="f-tabs no-print" role="tablist">' + tabs.map(([k, t, ic, c]) => '<button type="button" role="tab" class="f-tab' + (k === act ? ' on' : '') + '" aria-selected="' + (k === act) + '" data-ftab="' + k + '" data-sec="' + c + '">' + secIco(ic, 18) + '<span>' + t + '</span></button>').join('') + '</div>';
+      const porTab = {};
+      av.forEach(a => { let k = pestanaDeAviso(a); if (!tabs.some(t => t[0] === k)) k = 'med'; (porTab[k] = porTab[k] || []).push(a.texto); });
+      const marca = (k) => porTab[k] ? '<i class="f-tab-av" title="' + esc(porTab[k].join('\n')) + '">⚠ ' + porTab[k].length + '</i>' : '';
+      const barra = '<div class="f-tabs no-print" role="tablist">' + tabs.map(([k, t, ic, c]) => '<button type="button" role="tab" class="f-tab' + (k === act ? ' on' : '') + '" aria-selected="' + (k === act) + '" data-ftab="' + k + '" data-sec="' + c + '"' + (porTab[k] ? ' aria-label="' + t + ': ' + porTab[k].length + ' aviso' + (porTab[k].length > 1 ? 's' : '') + '"' : '') + '>' + secIco(ic, 18) + '<span>' + t + '</span>' + marca(k) + '</button>').join('') + '</div>';
       const paneles = tabs.map(([k, , , , html]) => '<div class="f-p" data-p="' + k + '"' + (k === act ? '' : ' hidden') + '>' + html + '</div>').join('');
       return ancho ? '<div class="f-cuerpo con-lado"><div style="min-width:0">' + barra + paneles + '</div><div class="f-lado" style="min-width:0">' + sVivo + '</div></div>' : '<div class="f-cuerpo">' + barra + paneles + '</div>';
     }
@@ -4142,7 +4234,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const ambPorId = {}; D.modulos.forEach(m => ambPorId[String(m.id).trim()] = m.ambiente);
     let h = titlebar('PIEZAS · ' + (VISTAS_TALLER.find(v => v[0] === agruparPor) || [0, ''])[1]);
     if (!TODAS.length) return h + '<div class="card vacio">' + (hayFiltro() ? 'Ninguna pieza coincide con los filtros.' : 'Todavía no hay piezas.') + '</div>';
-    const etiqueta = (p) => [p.pieza, p.cortePuerta, p.tipoPuerta, p.cierreSuave ? 'C. suave' : ''].filter(Boolean).join(' · ');
+    const etiqueta = (p) => [p.pieza, p.cortePuerta, p.tipoPuerta, p.push ? 'Push' : '', p.cierreSuave ? 'C. suave' : ''].filter(Boolean).join(' · ');
     if (hayBusqueda()) {
       return h + bloqueBusqueda(TODAS.map(p => ({ titulo: etiqueta(p), mods: p.modulos, detalle: [p.material, [p.largo, p.ancho, p.espesor].filter(Boolean).join(' × ')].filter(Boolean).join(' · '), cantidad: p.cantidad, largo: p.largo, ancho: p.ancho, espesor: p.espesor })));
     }
@@ -4154,13 +4246,13 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     }
     let items = TODAS;
     if (agruparPor === 'pieza' && subPieza) items = TODAS.filter(p => categoriaPieza(p) === subPieza);
-    if (agruparPor === 'tipoPuerta') items = TODAS.filter(p => p.tipoPuerta);
+    if (agruparPor === 'tipoPuerta') items = TODAS.filter(p => p.tipoPuerta || p.push);
     if (agruparPor === 'cortePuerta') items = TODAS.filter(p => p.cortePuerta);
     if (agruparPor === 'cajonFondo') items = TODAS.filter(p => p.pieza === 'Fondo de cajón');
     if (!items.length) return h + '<div class="card vacio">Ninguna pieza cargada tiene este dato todavía.</div>';
     const claves = (p) => {
       if (agruparPor === 'material') return [p.material || 'Sin material'];
-      if (agruparPor === 'tipoPuerta') return [p.tipoPuerta];
+      if (agruparPor === 'tipoPuerta') return [p.tipoPuerta || 'Push (sin apertura)'];
       if (agruparPor === 'cortePuerta') return [p.cortePuerta];
       if (agruparPor === 'cajonFondo') return [p.espesor ? 'Fondo ' + p.espesor + ' mm' : 'Sin espesor'];
       if (agruparPor === 'ambiente') { const id = String(p.modulos || '').trim(); return [(!id || id === '-') ? 'Sin módulo' : (ambPorId[id] || 'Sin ambiente')]; }
@@ -4257,7 +4349,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   /* ---- Listas ---- */
   function vistaListas() {
     return tarjetaAmbientes() + tarjetaMateriales() + tarjetaTipos() + '<div class="grid2">' +
-      tarjetaListaSimple('tiposPuerta', 'Tipos de puerta (apertura)', 'Push, Abatible, c/Buña…', 'Nuevo tipo de puerta') +
+      tarjetaListaSimple('tiposPuerta', 'Tipos de puerta (apertura)', 'Abatible, c/Buña…', 'Nuevo tipo de puerta') +
       tarjetaListaSimple('categoriasSueltas', 'Tipos de pieza (piezas sueltas)', 'Perfil L, Aplicados, Ajustes…', 'Nuevo tipo de pieza') + '</div>';
   }
   function tarjetaAmbientes() {
@@ -5740,7 +5832,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (a === 'print-cortes') { if (await controlAntes('imprimir', 'cortes')) imprimirCortes(btn.dataset.modo); return; }
     if (a === 'print-sec') { if (await controlAntes('imprimir', destinoControl())) imprimirSeccion(document.getElementById(btn.dataset.target)); return; }
     if (a === 'etiquetas-pdf') { if (await controlAntes('imprimir', 'taller')) await imprimirEtiquetas(); return; }
-    if (a === 'limpiar-busq') { busq = { largo: '', ancho: '', espesor: '' }; filt = { pieza: '', material: '', tipoPuerta: '', cortePuerta: '', ambiente: '', modulo: '' }; render(); return; }
+    if (a === 'limpiar-busq') { busq = { largo: '', ancho: '', espesor: '' }; filt = { pieza: '', material: '', tipoPuerta: '', cortePuerta: '', ambiente: '', modulo: '', herraje: '' }; render(); return; }
+    if (a === 'f-herraje') { filt.herraje = filt.herraje === btn.dataset.h ? '' : btn.dataset.h; render(); return; }
     if (a === 'amb-add') {
       const n = (document.getElementById('ambNuevo') || {}).value, c = (document.getElementById('ambCod') || {}).value;
       const nombre = String(n || '').trim(), codigo = String(c || '').trim();
@@ -6107,7 +6200,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
           const m = Object.assign({}, JSON.parse(JSON.stringify(t.modulo)), { ambiente: amb, h: H === '' ? '' : Number(H), l: Number(L), p: P === '' ? '' : Number(P) });
           m.id = M.siguienteId(D.modulos, amb, codigoAmbiente(amb), null);
           D.modulos.push(m); creados.push(m.id);
-          (t.puertas || []).forEach(pu => D.puertas.push(Object.assign({}, pu, { idModulo: m.id })));
+          (t.puertas || []).forEach(pu => D.puertas.push(Object.assign({}, St.normPuerta(pu), { idModulo: m.id })));
           (t.cajones || []).forEach(c => D.cajones.push({ idModulo: m.id, h: c.h, l: (c.dl === '' || c.dl === undefined) ? '' : Number(L) + Number(c.dl), p: c.p, fondo: c.fondo,
             lPlaca: (c.dlPlaca === '' || c.dlPlaca === undefined) ? '' : Number(L) + Number(c.dlPlaca), aPlaca: c.aPlaca, corte: c.corte || '' }));
         }
@@ -6602,7 +6695,12 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     } else { indice = -1; }
   }
   if (main) {
+    // Con mouse o dedo, la fila se activa recién al soltar (en el clic): si se activaba al apretar, se movía y el primer tilde se perdía
+    var apretado = false;
+    document.addEventListener('mousedown', function () { apretado = true; }, true);
+    document.addEventListener('mouseup', function () { setTimeout(function () { apretado = false; }, 0); }, true);
     document.addEventListener('focusin', function (e) {
+      if (apretado) return;
       if (e.target.closest && e.target.closest('a.ir-mod')) return;   // el enlace a la ficha no activa la fila (si la fila se agranda, el clic se pierde)
       var r = e.target.closest && e.target.closest(SEL);
       if (r && main.contains(r)) marcar(r);
