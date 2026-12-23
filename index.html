@@ -167,6 +167,11 @@ dialog button.eq-o { grid-template-columns: 52px 1fr; border-top: 1px solid var(
 dialog button.eq-o:first-child { border-top: 0; }
 @media (hover: hover) { dialog button.eq-o:hover { background: var(--card2); } }
 .eq-av { font-size: 13px; color: var(--warn); margin: 8px 0 0; }
+.av-x { background: none; border: 1px solid var(--borde2); border-radius: 999px; color: var(--mute); font-size: 12.5px; font-weight: 600; padding: 5px 11px; min-height: 32px; margin: 3px 0 3px 6px; cursor: pointer; white-space: nowrap; } .av-x:hover { color: var(--txt); background: var(--soft2); }
+.av-n { background: var(--warn); color: #fff; border-radius: 999px; font-size: 12px; font-weight: 700; padding: 1px 7px; margin-left: 4px; } #btnAvisos small { color: var(--mute); font-weight: 500; margin-left: 4px; }
+.av-dlg { max-height: 62vh; overflow: auto; } .av-dlg h4 { margin: 14px 0 6px; font-size: 15px; } .av-dlg h4:first-child { margin-top: 4px; }
+.av-g { border: 1px solid var(--borde); border-radius: 12px; padding: 8px 12px; margin: 8px 0; } .av-t { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.av-i { padding: 8px 0; border-top: 1px solid var(--borde); font-size: 14px; line-height: 1.45; } .av-i p { margin: 0; overflow-wrap: anywhere; } .av-i small { color: var(--mute); font-size: 12.5px; } .av-b { display: flex; align-items: center; justify-content: flex-end; gap: 6px; } .av-b a.ir { color: var(--madera); font-weight: 600; text-decoration: none; padding: 7px 4px; }
 .cambios { margin: 10px 0; padding-left: 20px; font-size: 14.5px; line-height: 1.5; } .cambios li { margin: 6px 0; }
 .dibujo .d-vistas { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end; } .dibujo figure { margin: 0; } .dibujo svg { max-width: 100%; height: auto; display: block; }
 .dibujo figcaption { font-size: 12.5px; color: var(--mute); text-align: center; } .dibujo text { font-size: 10px; fill: var(--txt); }
@@ -904,7 +909,8 @@ nav.tabs a[data-tab].activa .n, nav.tabs a[data-tab].activa .n.ctl-b, nav.tabs a
         <button id="btnHist" class="sec" style="display:none">Historial</button>
         <button id="btnNombre" class="sec" title="Tu nombre: se ve cuando editás un proyecto y queda en el historial">Mi nombre</button>
         <button id="btnCfg" class="sec" title="Conectar GitHub">GitHub</button>
-        <div class="ver-app" title="Versión de la app">v15 · 23/12/26</div>
+        <button id="btnAvisos" class="sec" title="Avisos del proyecto: vigentes y descartados">Avisos</button>
+        <div class="ver-app" title="Versión de la app">v17 · 23/12/26</div>
       </div>
     </div>
   </header>
@@ -1504,6 +1510,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const m = texto.match(/^(\d+)/);
     return m ? { id: Number(m[1]), etiqueta: texto } : null;
   }
+  // Identidad de una pieza dentro de su módulo: medida, canto y color. Dos “Ajustes” de distinto largo son dos piezas distintas.
+  function medidaDe(v) { return [num(v.largo) || 0, num(v.ancho) || 0, num(v.espesor) || 0].join('×') + '|' + (num(v.tapLargo) || 0) + '/' + (num(v.tapAncho) || 0) + '|' + str(v.material).trim().toLowerCase().replace(/\s+/g, ' '); }
+  function medidaDeFila_(f) { const t = parseTapacanto_(f.tapacanto); return medidaDe({ largo: f.largo, ancho: f.ancho, espesor: f.espesor, tapLargo: t.largo, tapAncho: t.ancho, material: f.material }); }
   function leerTapacantos_(d) {
     const mapa = new Map();
     (d.tapacantos || []).forEach(row => {
@@ -1513,6 +1522,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const clave = idModulo + '|' + pieza.toLowerCase();
       if (!mapa.has(clave)) mapa.set(clave, []);
       mapa.get(clave).push({
+        medida: str(row.medida), pieza, idModulo, usada: false,
         cantidad: num(row.cantidad) || 0,
         arr: num(row.arr) || 0, ab: num(row.ab) || 0, izq: num(row.izq) || 0, der: num(row.der) || 0,
         materialPlaca: parseIdCatalogo_(row.materialPlaca),
@@ -1777,11 +1787,11 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       m.cortesTaller.forEach(e => { const k = e.pieza.toLowerCase(); if (!mp.has(k)) mp.set(k, { pieza: e.pieza, pedidas: e.cantidad, resto: e.cantidad > 0 ? e.cantidad : Infinity, tomadas: 0 }); });
       tallerPorModulo.set(m.idModulo, mp);
     });
-    const filasTaller = []; let cantTaller = 0; const avisadoTaller = new Set();
+    const filasTaller = []; let cantTaller = 0; const avisadoTaller = new Set(), avisadoRep = new Set(), mezclas = new Map();
     agruparParaCorte_(piezasCrudas).forEach(f0 => {
       let f = f0;
       const nombreParaMatch = nombreParaCorte_(f);
-      const clave = f.idModulo + '|' + nombreParaMatch.toLowerCase();
+      const clave = (f.idModulo === '-' ? '' : f.idModulo) + '|' + nombreParaMatch.toLowerCase();
       const contexto = (f.idModulo || '(sin módulo)') + ' / ' + nombreParaMatch;
       const ent = (tallerPorModulo.get(f.idModulo) || new Map()).get(String(f.pieza).trim().toLowerCase());
       if (ent && ent.resto > 0) {
@@ -1796,10 +1806,14 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       }
       filasCorteCompleta.push(filaCorte_(f)); // la lista completa no se ve afectada por Tapacantos
 
-      if (tapacantosPorClave.has(clave)) {
-        const configs = tapacantosPorClave.get(clave);
-        const explicitas = configs.filter(c => c.cantidad > 0);
-        const abiertas = configs.filter(c => !(c.cantidad > 0));
+      const todasCfg = tapacantosPorClave.get(clave) || [], claveMed = medidaDeFila_(f);
+      const propias = todasCfg.filter(c => c.medida && c.medida === claveMed), generales = todasCfg.filter(c => !c.medida);
+      propias.forEach(c => { c.usada = true; });
+      if (propias.length || generales.length) {
+        // Primero la fila de esta medida; la que no tiene medida vale para lo que quede.
+        const explicitas = propias.concat(generales).filter(c => c.cantidad > 0);
+        const abPropias = propias.filter(c => !(c.cantidad > 0)), abiertas = abPropias.length ? abPropias : generales.filter(c => !(c.cantidad > 0));
+        if (!abPropias.length && abiertas.length) { const t = parseTapacanto_(f.tapacanto), k = (t.largo || 0) + '/' + (t.ancho || 0); if (!mezclas.has(clave)) mezclas.set(clave, { f, cantos: new Set() }); mezclas.get(clave).cantos.add(k); }
         let restante = f.cantidad;
 
         explicitas.forEach(c => {
@@ -1814,9 +1828,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
                          disponibleAntes + ' disponible(s) en ese momento -- se cubrió lo que había, revisá esa fila.', { codigo: 'tapacanto-cantidad', idModulo: f.idModulo, tabla: 'tapacantos' });
           }
         });
-        if (abiertas.length > 1) {
-          av('En Tapacantos, "' + contexto + '" tiene ' + abiertas.length + ' filas sin Cantidad puesta ("todo lo que quede") -- ' +
-                       'sólo se usó la primera, poné una cantidad puntual en las demás.', { codigo: 'tapacanto-filas-abiertas', idModulo: f.idModulo, tabla: 'tapacantos' });
+        if (abiertas.length > 1 && !avisadoRep.has(clave + abiertas[0].medida)) {
+          avisadoRep.add(clave + abiertas[0].medida);
+          av('“' + nombreParaMatch + '” de ' + (f.idModulo && f.idModulo !== '-' ? f.idModulo : '(sin módulo)') + ' está cargada ' + abiertas.length + ' veces para Dilegno. Vale la primera fila: borrá la que sobra o poné cuántas van en cada una.', { codigo: 'tapacanto-filas-abiertas', idModulo: f.idModulo, tabla: 'tapacantos' });
         }
         if (abiertas.length > 0 && restante > 0) {
           filasProveedor.push(Object.assign({}, f, { cantidad: restante, nombreMostrado: nombreParaProveedor_(f), canto: abiertas[0] }));
@@ -1827,6 +1841,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         filasCorte.push(filaCorte_(f));
       }
     });
+
+    mezclas.forEach(({ f, cantos }) => { if (cantos.size > 1) av('“' + nombreParaCorte_(f) + '” de ' + (f.idModulo && f.idModulo !== '-' ? f.idModulo : '(sin módulo)') + ': hay medidas que llevan cantos distintos y una sola fila para Dilegno. Saldrían todas con el mismo canto.', { codigo: 'tapacanto-mezcla', idModulo: f.idModulo, tabla: 'tapacantos', pieza: nombreParaCorte_(f) }); });
+    tapacantosPorClave.forEach(l => l.forEach(c => { if (c.medida && !c.usada && !((tallerPorModulo.get(c.idModulo) || new Map()).has(c.pieza.toLowerCase()))) av('Dilegno: la fila de “' + c.pieza + '” de ' + (c.idModulo || '(sin módulo)') + ' es para ' + c.medida.split('|')[0].split('×').slice(0, 2).join('×') + ', una medida que ya no existe. Elegí otra vez la pieza o borrá la fila.', { codigo: 'tapacanto-sin-pieza', idModulo: c.idModulo, tabla: 'tapacantos' }); }));
 
     tallerPorModulo.forEach((mp, idMod) => mp.forEach(e => {
       if (e.pedidas > 0 && e.tomadas > 0 && e.tomadas < e.pedidas) av('Módulo ' + idMod + ': “Corte en taller” pide ' + e.pedidas + ' de “' + e.pieza + '”, pero el módulo solo tiene ' + e.tomadas + '.', { codigo: 'taller-cantidad', idModulo: idMod, tabla: 'modulos' });
@@ -1840,7 +1857,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
                tapLargo: tap.largo || 0, tapAncho: tap.ancho || 0, modulos: f.idModulo, categoria: f.categoria || '' };
     });
     const proveedor = filasProveedor.map(f => ({
-      idModulo: f.idModulo, pieza: f.nombreMostrado, material: f.material,
+      idModulo: f.idModulo === '-' ? '' : f.idModulo, pieza: f.nombreMostrado, material: f.material,
       materialPlaca: f.canto.materialPlaca ? f.canto.materialPlaca.etiqueta : '',
       tapacantoPrincipal: f.canto.tapacantoPrincipal ? f.canto.tapacantoPrincipal.etiqueta : '',
       tapacantoSecundario: f.canto.tapacantoSecundario ? f.canto.tapacantoSecundario.etiqueta : '',
@@ -1992,7 +2009,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     generar, variantesPiezaDeModulo, variantesParaTapacantos, nombresPiezasDeModulo, siguienteId, validarTapacanto,
     calcularAnchoSimetrico_, parseTapacanto_, PERFIL_L_ANCHO, PERFIL_L_TC_LARGO, esPerfilL_, esPisoAplicado_, esAperturaPiso_,
     CORREDERAS, sugerirCajon, altoLateralCajon, largoCorredera, bisagrasDe, herrajes, ALTO_COLUMNA_2P, LARGO_MAX_PISO,
-    setLaqueado: (fn) => { esLaqueado_ = fn; },
+    medidaDe, setLaqueado: (fn) => { esLaqueado_ = fn; },
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Motor = api;
@@ -2070,6 +2087,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       proyecto: { nombre: nombre || '', cliente: '', fecha: hoyISO(), fechaEntrega: '', modoMaterial: 'Uniforme', materialProyecto: '',
                   materialInteriores: '', materialFrentesBajos: '', materialFrentesAlacenas: '', corredera: '', zocalo: 100, mesada: 20, observaciones: '' },
       modulos: [], puertas: [], cajones: [], overrides: [], sueltas: [], tapacantos: [],
+      descartados: {},   // avisos que alguien decidió ignorar: { 'codigo|texto': { por, fecha } }
       cortadas: {},   // piezas marcadas como cortadas en la vista Taller: { clave: true }
     };
   }
@@ -2128,6 +2146,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       out.meta.reglas = 15;
       Object.defineProperty(out, '_cambios', { value: C, enumerable: false, configurable: true });
     }
+    if (!out.descartados || typeof out.descartados !== 'object' || Array.isArray(out.descartados)) out.descartados = {};
     if (!out.cortadas || typeof out.cortadas !== 'object' || Array.isArray(out.cortadas)) out.cortadas = {};
     if (!Array.isArray(out.listas.modulosTipo)) out.listas.modulosTipo = JSON.parse(JSON.stringify(LISTAS_BASE.modulosTipo));
     out.version = VERSION_DATOS;
@@ -3331,7 +3350,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
 
   /* ------------------------------------------------------------------ datos derivados */
-  function recalcular() { try { R = M.generar(D); } catch (e) { R = { ok: false, mensaje: 'Error inesperado: ' + e.message, avisos: [] }; } }
+  function recalcular() {
+    seguirMedidas();
+    try { R = M.generar(D); } catch (e) { R = { ok: false, mensaje: 'Error inesperado: ' + e.message, avisos: [] }; } }
   function idsModulos() { return D.modulos.map(m => String(m.id || '').trim()).filter(Boolean); }
   function moduloPorId(id) { return D.modulos.find(m => String(m.id).trim() === id); }
   function materialesConocidos() {
@@ -3355,6 +3376,10 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     return n;
   }
   // Al abrir un proyecto armado con reglas anteriores, se muestra una vez qué cambió.
+  function mostrarReparadas(L) {
+    if (!L || !L.length) return;
+    dialogo('<h3>Corregí filas de Dilegno</h3><p class="hint">Había piezas con el mismo nombre y distinta medida, y la app no las distinguía.</p><ul class="cambios">' + L.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p class="hint">Revisalas y guardá el proyecto. Si ya mandaste el pedido a Dilegno, comparalo con esto.</p><div class="pie-d"><button onclick="this.closest(\'dialog\').close()">Entendido</button></div>');
+  }
   function mostrarCambios(d, nColores) {
     const L = (d._cambios || []).slice(); d._cambios && (d._cambios.length = 0);
     if (!L.length) { if (nColores) setTimeout(() => toast(nColores === 1 ? 'Un color quedó escrito como en la lista.' : nColores + ' colores quedaron escritos como en la lista.', 'ok'), 300); return; }
@@ -3378,6 +3403,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (filt.modulo === viejo) filt.modulo = nuevo;
     ['puertas', 'cajones', 'overrides', 'sueltas', 'tapacantos'].forEach(k => D[k].forEach(r => { if (String(r.idModulo).trim() === viejo) r.idModulo = nuevo; }));
     D.sueltas.forEach(r => { if (Array.isArray(r.cubre)) r.cubre = r.cubre.map(x => String(x).trim() === viejo ? nuevo : x); });
+    // los avisos descartados nombran al módulo: siguen valiendo con el número nuevo
+    if (D.descartados && Object.keys(D.descartados).length) { const re = new RegExp('(^|[^\\p{L}\\p{N}])' + String(viejo).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}\\p{N}])', 'gu'), n = {}; Object.keys(D.descartados).forEach(k => { n[k.replace(re, (x, a) => a + nuevo)] = D.descartados[k]; }); D.descartados = n; }
     // las marcas de “cortada” van por ID de módulo: se mudan con él
     if (D.cortadas) Object.keys(D.cortadas).forEach(k => { if (k.indexOf(viejo + '|') === 0) { D.cortadas[nuevo + k.slice(viejo.length)] = D.cortadas[k]; delete D.cortadas[k]; } });
   }
@@ -3559,6 +3586,89 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
   const TC = [{ v: 0, l: '0' }, { v: 1, l: '1' }, { v: 2, l: '2' }];
 
+  /* ---- Piezas que se repiten en un módulo con el mismo nombre (dos Ajustes, cajones de distinto alto) ----
+     Cada fila de Dilegno guarda a qué medida corresponde (campo “medida”). Sin medida, vale para todas las de ese nombre. */
+  const SEP_MED = '¦';
+  function variantesDe(id, d) {
+    const m = new Map(); M.variantesParaTapacantos(d || D, String(id || '').trim()).forEach(v => { const med = M.medidaDe(v), k = v.nombre + SEP_MED + med; if (m.has(k)) m.get(k).cantidad += num(v.cantidad) || 1; else m.set(k, Object.assign({}, v, { med, cantidad: num(v.cantidad) || 1 })); });
+    return Array.from(m.values());
+  }
+  const mismas = (L, nombre) => L.filter(v => v.nombre === nombre);
+  function varianteDeFila(row, L) { const V = mismas(L || variantesDe(row.idModulo), row.pieza); return row.medida ? V.find(v => v.med === row.medida) : V[0]; }
+  const cubre = (row, v) => row.pieza === v.nombre && (!row.medida || row.medida === v.med);
+  const ladosDe = (v) => ({ arr: v.tapLargo >= 1 ? 1 : 0, ab: v.tapLargo >= 2 ? 1 : 0, izq: v.tapAncho >= 1 ? 1 : 0, der: v.tapAncho >= 2 ? 1 : 0 });
+  const ladosIgual = (row, v) => { const l = ladosDe(v); return Object.keys(l).every(k => (num(row[k]) > 0) === (l[k] > 0)); };
+  const ponerMedida = (row, v, L) => { if (mismas(L, v.nombre).length > 1) row.medida = v.med; else delete row.medida; };
+  const txtMed = (v) => v.largo + '×' + v.ancho;
+  function opcionesPieza(row) {
+    const L = variantesDe(row.idModulo), out = [], hechas = new Set();
+    L.forEach(v => {
+      if (hechas.has(v.nombre)) return; hechas.add(v.nombre);
+      const V = mismas(L, v.nombre), cant = (x) => x.cantidad > 1 ? ' (x' + x.cantidad + ')' : '';
+      if (V.length === 1) { out.push({ v: v.nombre, l: v.nombre + ' · ' + txtMed(v) + cant(v) }); return; }
+      V.forEach(x => { const igual = V.filter(y => txtMed(y) === txtMed(x)); out.push({ v: x.nombre + SEP_MED + x.med, l: x.nombre + ' · ' + txtMed(x) + (igual.length > 1 ? ' · ' + x.espesor + ' mm · canto ' + x.tapLargo + '/' + x.tapAncho + (x.material ? ' · ' + x.material : '') : '') + cant(x) }); });
+      out.push({ v: v.nombre, l: v.nombre + ' · las ' + V.length + ' medidas' });
+    });
+    return out;
+  }
+  function valorPieza(row) { if (!row.medida) return row.pieza; const V = mismas(variantesDe(row.idModulo), row.pieza); return V.length === 1 && V[0].med === row.medida ? row.pieza : row.pieza + SEP_MED + row.medida; }
+  // Una fila para cada medida, con el canto de cada una. Conserva la placa y el tapacanto elegidos.
+  function separarFilas(d, id, nombre) {
+    const L = variantesDe(id, d), V = mismas(L, nombre), i = d.tapacantos.findIndex(r => String(r.idModulo || '').trim() === id && r.pieza === nombre && !r.medida); if (i < 0 || V.length < 2) return false;
+    const base = d.tapacantos[i], hay = new Set(d.tapacantos.filter(r => String(r.idModulo || '').trim() === id && r.pieza === nombre && r.medida).map(r => r.medida));
+    d.tapacantos.splice(i, 1, ...V.filter(v => !hay.has(v.med)).map(v => { const f = Object.assign({}, base, ladosDe(v), { medida: v.med, cantidad: '' }); Equiv.completar(f, v, true); return f; }));
+    return true;
+  }
+  // Al abrir: a las filas de antes, que solo guardaban el nombre, les pone la medida que les toca. Devuelve qué cambió, en palabras.
+  function repararMedidas(d) {
+    const out = [], ids = Array.from(new Set(d.tapacantos.map(r => String((r && r.idModulo) || '').trim())));
+    ids.forEach(id => {
+      const L = variantesDe(id, d);
+      Array.from(new Set(d.tapacantos.filter(r => String(r.idModulo || '').trim() === id && r.pieza).map(r => r.pieza))).forEach(nombre => {
+        const V = mismas(L, nombre), todas = d.tapacantos.filter(r => String(r.idModulo || '').trim() === id && r.pieza === nombre), F = todas.filter(r => !r.medida);
+        if (!V.length || !F.length || F.length !== todas.length || F.some(r => num(r.cantidad) > 0)) return;
+        const quien = '“' + nombre + '” de ' + (id || 'piezas sin módulo');
+        const sacarIguales = (lista) => { const vistas = new Set(); let n = 0; lista.forEach(r => { const k = JSON.stringify(['arr', 'ab', 'izq', 'der', 'materialPlaca', 'tapPrincipal', 'tapSecundario'].map(x => String(r[x] || ''))); if (vistas.has(k)) { d.tapacantos.splice(d.tapacantos.indexOf(r), 1); n++; } else vistas.add(k); }); return n; };
+        if (V.length === 1) { if (F.length > 1 && sacarIguales(F)) out.push(quien + ' estaba cargada dos veces: quedó una sola fila.'); return; }
+        if (F.length === 1) {   // una fila para varias medidas: se separa solo si llevan cantos distintos y la fila copió los de una de ellas
+          if (new Set(V.map(v => v.tapLargo + '/' + v.tapAncho)).size > 1 && V.some(v => ladosIgual(F[0], v))) { separarFilas(d, id, nombre); out.push(quien + ': cada medida quedó en su fila y con su canto (' + V.map(txtMed).join(' y ') + ').'); }
+          return;
+        }
+        const libres = V.slice(), resto = [], poner = (row, v) => {
+          libres.splice(libres.indexOf(v), 1);
+          if (!ladosIgual(row, v) && V.some(x => x !== v && ladosIgual(row, x))) Object.assign(row, ladosDe(v));   // traía los lados de la otra medida
+          row.medida = v.med; Equiv.completar(row, v, true);
+        };
+        F.forEach(row => { const v = libres.find(x => ladosIgual(row, x)); if (v) poner(row, v); else resto.push(row); });
+        const sobran = []; resto.forEach(row => { if (libres.length) poner(row, libres[0]); else sobran.push(row); });
+        sobran.forEach(row => d.tapacantos.splice(d.tapacantos.indexOf(row), 1));
+        libres.slice().forEach(v => { const f = Object.assign({}, F[0], ladosDe(v), { medida: v.med }); Equiv.completar(f, v, true); d.tapacantos.splice(d.tapacantos.indexOf(F[0]) + 1, 0, f); });
+        // la fila que quedó sin placa o sin canto toma los de otra del mismo color y espesor
+        const de = (r) => V.find(v => v.med === r.medida), hermanas = d.tapacantos.filter(r => String(r.idModulo || '').trim() === id && r.pieza === nombre && de(r));
+        hermanas.forEach(r => ['materialPlaca', 'tapPrincipal'].forEach(k => { if (String(r[k] || '').trim()) return; const h = hermanas.find(x => String(x[k] || '').trim() && de(x).material === de(r).material && de(x).espesor === de(r).espesor); if (h) r[k] = h[k]; }));
+        const con = d.tapacantos.filter(r => String(r.idModulo || '').trim() === id && r.pieza === nombre), placas = new Set(con.map(r => { const v = V.find(x => x.med === r.medida); return (v ? v.material + '|' + v.espesor : '') + '|' + r.materialPlaca; })), grupos = new Set(V.map(v => v.material + '|' + v.espesor));
+        out.push(quien + ': cada fila quedó con su medida (' + V.map(txtMed).join(', ') + ').' + (placas.size > grupos.size ? ' Ojo, tienen placas distintas: ' + con.map(r => String(r.medida).split('|')[0].split('×').slice(0, 2).join('×') + ' con ' + String(r.materialPlaca || 'ninguna').replace(/^\d+ — /, '')).join('; ') + '. Revisá si es así.' : ''));
+      });
+    });
+    return out;
+  }
+  // Si cambia la medida, el canto o el color de una pieza, su fila de Dilegno la sigue (se compara con cómo estaba antes del cambio).
+  let fotoVar = { de: null, m: new Map() };
+  function seguirMedidas() {
+    const con = D.tapacantos.filter(r => r.medida), ids = new Set(con.map(r => String(r.idModulo || '').trim())), foto = new Map(), antes = fotoVar.de === D ? fotoVar.m : new Map();
+    ids.forEach(id => foto.set(id, variantesDe(id)));
+    con.forEach(r => {
+      const id = String(r.idModulo || '').trim(), V = mismas(foto.get(id), r.pieza); if (V.some(v => v.med === r.medida)) return;
+      const A = mismas(antes.get(id) || [], r.pieza), j = A.findIndex(v => v.med === r.medida);
+      let v = j >= 0 && A.length === V.length ? V[j] : null;
+      if (!v) { const p = r.medida.split('|')[0], c = V.filter(x => x.med.split('|')[0] === p); if (c.length === 1) v = c[0]; }
+      if (!v || con.some(x => x !== r && x.idModulo === r.idModulo && x.pieza === r.pieza && x.medida === v.med)) return;
+      if (j >= 0 && ladosIgual(r, A[j]) && !ladosIgual(r, v)) Object.assign(r, ladosDe(v));
+      r.medida = v.med;
+    });
+    fotoVar = { de: D, m: foto };
+  }
+
   function optsModulos() { return D.modulos.filter(m => m.id).map(m => ({ v: String(m.id).trim(), l: m.id + ' · ' + (m.tipo || '?') })); }
 
   const TABLAS = {
@@ -3676,7 +3786,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       ayuda: 'Piezas que se mandan al proveedor externo (Dilegno): salen de la Lista de Corte y van a “Cortes” (lista de Dilegno). Elegí módulo y pieza (se completan solos los lados, la placa y el tapacanto según el color). “Cant. a enviar” = cuántas piezas de ese tipo van al proveedor; vacío = todas las que haya (si el módulo tiene 2 laterales, se mandan los 2). Ponelo sólo si mandás una parte y el resto se corta en el taller.',
       cols: [
         { k: 'idModulo', t: 'ID Módulo', tipo: 'sel', opts: optsModulos, vacio: '(sin módulo)', rr: true },
-        { k: 'pieza', t: 'Pieza', tipo: 'sel', opts: (r) => M.variantesParaTapacantos(D, String(r.idModulo).trim()).map(v => ({ v: v.nombre, l: v.nombre + ' · ' + v.largo + '×' + v.ancho + (v.cantidad > 1 ? ' (x' + v.cantidad + ')' : '') })), vacio: '—', rr: true, ancho: 260 },
+        { k: 'pieza', t: 'Pieza', tipo: 'sel', opts: opcionesPieza, valor: valorPieza, txtFalta: (r) => r.pieza + (r.medida ? ' · ' + r.medida.split('|')[0].split('×').slice(0, 2).join('×') : ''), vacio: '—', rr: true, ancho: 260 },
         { k: 'arr', t: 'Arr.', tipo: 'sel', opts: () => LADO }, { k: 'ab', t: 'Ab.', tipo: 'sel', opts: () => LADO },
         { k: 'izq', t: 'Izq.', tipo: 'sel', opts: () => LADO }, { k: 'der', t: 'Der.', tipo: 'sel', opts: () => LADO },
         { k: 'materialPlaca', t: 'Material placa', tipo: 'cat', cat: 0, ancho: 200 },
@@ -3687,9 +3797,10 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       ],
       nuevo() { return { idModulo: '', pieza: '', arr: 0, ab: 0, izq: 0, der: 0, materialPlaca: '', tapPrincipal: '', tapSecundario: '', cantidad: '' }; },
       alCambiar(row, k) {
-        if (k === 'idModulo') row.pieza = '';
+        if (k === 'idModulo') { row.pieza = ''; delete row.medida; }
+        if (k === 'pieza') { const p = String(row.pieza).split(SEP_MED); row.pieza = p[0]; if (p[1]) row.medida = p[1]; else delete row.medida; }
         if (k === 'pieza' || k === 'idModulo') {
-          const v = M.variantesParaTapacantos(D, String(row.idModulo).trim()).find(x => x.nombre === row.pieza);
+          const v = varianteDeFila(row);
           if (v) { row.arr = v.tapLargo >= 1 ? 1 : 0; row.ab = v.tapLargo >= 2 ? 1 : 0; row.izq = v.tapAncho >= 1 ? 1 : 0; row.der = v.tapAncho >= 2 ? 1 : 0; Equiv.completar(row, v); if (Equiv.noVa(v.material)) toast('“' + v.material + '” no va a Dilegno, según la tabla de equivalencias.', 'err'); }
         }
       },
@@ -3839,8 +3950,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
 
   function avisoTapacanto(row) {
     if (!row.pieza) return '';
-    const v = M.variantesParaTapacantos(D, String(row.idModulo).trim()).find(x => x.nombre === row.pieza);
-    return M.validarTapacanto(v, row);
+    const L = variantesDe(row.idModulo), V = mismas(L, row.pieza);
+    if (!row.medida && V.length > 1) return new Set(V.map(v => v.tapLargo + '/' + v.tapAncho)).size > 1 ? 'Esta fila vale para ' + V.length + ' medidas que llevan cantos distintos. Elegí una medida, o tocá “Separar por medida” en el aviso de arriba.' : M.validarTapacanto(V[0], row);
+    return M.validarTapacanto(varianteDeFila(row, L), row);
   }
 
   /* ------------------------------------------------------------------ render de tablas editables */
@@ -3858,7 +3970,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   const lleva4Cantos = (cat) => /^(aplicados?|tapas?|panel(es)? fijos?)$/i.test(String(cat || '').trim()) || M.esPisoAplicado_(cat);
   function celdaHtml(tk, i, c, row) {
     const key = tk + ':' + i + ':' + c.k;
-    const val = row[c.k];
+    const val = c.valor ? c.valor(row) : row[c.k];
     const dis = c.dis && c.dis(row) ? ' disabled' : '';
     const ph = c.ph ? c.ph(row) : '';
     if (c.fuera && c.fuera(row)) return '<td style="display:none"></td>';
@@ -3880,7 +3992,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         const actual = (val === undefined || val === null) ? '' : val;
         const hay = opts.some(o => String(o.v) === String(actual));
         let html = '<option value="">' + esc((typeof c.vacio === 'function' ? c.vacio() : c.vacio) || '') + '</option>';
-        if (actual !== '' && !hay) html += '<option value="' + esc(actual) + '" selected>' + esc(actual) + ' (no existe)</option>';
+        if (actual !== '' && !hay) html += '<option value="' + esc(actual) + '" selected>' + esc(c.txtFalta ? c.txtFalta(row) : actual) + ' (no existe)</option>';
         html += opts.map(o => '<option value="' + esc(o.v) + '"' + (String(o.v) === String(actual) ? ' selected' : '') + '>' + esc(o.l) + '</option>').join('');
         const irF = c.k === 'idModulo' && moduloPorId(String(actual).trim()) ? '<a href="#" class="ir-mod ir-flecha" data-ir-tab="ficha" data-ir-id="' + esc(String(actual).trim()) + '" title="Abrir la ficha de ' + esc(String(actual).trim()) + '">↗ ficha</a>' : '';
         return '<td><select data-k="' + key + '"' + dis + w + '>' + html + '</select>' + irF + '</td>';
@@ -4207,15 +4319,25 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
 
   /* ---- Fichas: lista de módulos + todo lo de un módulo en una sola pantalla ---- */
   // Cada aviso del motor trae su tipo, su módulo y su tabla (R.detalles): no hace falta adivinarlos leyendo el texto.
-  function detallesAvisos() {
+  function avisosDelMotor() {
     if (!R) return [];
     return R.detalles || (R.avisos || []).map(t => ({ texto: t, codigo: 'otro', idModulo: '', tabla: 'modulos' }));
   }
+  // Un aviso descartado no cuenta en ningún lado, pero queda en ⋯ → Avisos. Se reconoce por su texto: si cambia la medida que nombra, vuelve a aparecer.
+  // Los que indican una pieza que no sale o sale sin medida no se pueden descartar.
+  const AV_FIJOS = new Set(['medida-invalida', 'id-repetido', 'modulo-invalido', 'error-puerta', 'error-cajon', 'datos-invalidos', 'suelta-sin-tipo', 'suelta-modulo-inexistente', 'prov-sin-placa', 'prov-sin-canto', 'tapacanto-sin-pieza', 'a-confirmar']);
+  const claveAviso = (d) => d.codigo + '|' + d.texto;
+  const avDescartable = (d) => !AV_FIJOS.has(d.codigo);
+  const avDescartado = (d) => avDescartable(d) && !!(D.descartados && D.descartados[claveAviso(d)]);
+  const btnDescartar = (d) => avDescartable(d) && !soloLectura ? ' <button class="av-x" data-acc="av-desc" data-av="' + esc(claveAviso(d)) + '">Descartar</button>' : '';
+  function detallesAvisos() { return avisosDelMotor().filter(d => !avDescartado(d)); }
+  function descartarAvisos(claves) { if (!D.descartados) D.descartados = {}; claves.forEach(k => { D.descartados[k] = { por: St.nombreUsuario() || '', fecha: new Date().toISOString() }; }); tocado(true); render(); }
+  function recuperarAvisos(claves) { claves.forEach(k => { if (D.descartados) delete D.descartados[k]; }); tocado(true); render(); }
   function avisosDeModulo(id) {
     if (!R || !R.ok) return [];
     return detallesAvisos().filter(d => d.idModulo === id);
   }
-  const RESUMEN_AVISO = { 'a-confirmar': 'medida a confirmar', 'puerta-tipo': 'revisar puerta', 'columna-parante': 'segundo parante', 'corredera-larga': 'revisar corredera', 'piso-largo': 'piso muy largo', 'medida-cruzada': 'medidas cruzadas', 'suelta-sin-tipo': 'pieza sin tipo', 'sin-color': 'falta color', 'medida-invalida': 'medida en cero', 'puerta-repetida': 'puerta repetida', 'suelta-repetida': 'pieza repetida', 'perfil-l-sin-largo': 'falta perfil L', 'piso-aplicado-sin-pieza': 'falta piso aplicado', 'sin-puertas': 'falta puerta', 'cajonera-sin-cajones': 'faltan cajones', 'id-repetido': 'ID repetido', 'cajon-bajo': 'cajón muy bajo', 'frente-sin-regla': 'frente sin regla',
+  const RESUMEN_AVISO = { 'a-confirmar': 'medida a confirmar', 'puerta-tipo': 'revisar puerta', 'columna-parante': 'segundo parante', 'tapacanto-mezcla': 'cantos distintos', 'tapacanto-sin-pieza': 'revisar tapacantos', 'corredera-larga': 'revisar corredera', 'piso-largo': 'piso muy largo', 'medida-cruzada': 'medidas cruzadas', 'color-general': 'módulos sin color propio', 'sin-corredera': 'falta elegir corredera', 'cajon-sin-cajonera': 'cajón sin cajonera', 'suelta-modulo-inexistente': 'pieza de un módulo que no existe', 'modulo-invalido': 'revisar módulo', 'datos-invalidos': 'revisar datos', 'taller-ignora-tapacanto': 'corte en taller y Dilegno a la vez', 'prov-sin-placa': 'falta la placa para Dilegno', 'prov-sin-canto': 'falta el tapacanto para Dilegno', 'prov-no-va': 'color que no va a Dilegno', 'prov-espesor': 'espesor de la placa', 'suelta-sin-tipo': 'pieza sin tipo', 'sin-color': 'falta color', 'medida-invalida': 'medida en cero', 'puerta-repetida': 'puerta repetida', 'suelta-repetida': 'pieza repetida', 'perfil-l-sin-largo': 'falta perfil L', 'piso-aplicado-sin-pieza': 'falta piso aplicado', 'sin-puertas': 'falta puerta', 'cajonera-sin-cajones': 'faltan cajones', 'id-repetido': 'ID repetido', 'cajon-bajo': 'cajón muy bajo', 'frente-sin-regla': 'frente sin regla',
     'suelta-duplicada': 'pieza duplicada', 'tapacanto-cantidad': 'revisar tapacantos', 'tapacanto-filas-abiertas': 'revisar tapacantos',
     'taller-cantidad': 'revisar corte en taller', 'puertas-hechas-con-filas': 'puertas sin usar', 'error-puerta': 'revisar puerta', 'error-cajon': 'revisar cajón' };
   function resumenAviso(d) { return RESUMEN_AVISO[d && d.codigo] || 'revisar aviso'; }
@@ -4507,7 +4629,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const col = (k) => camposMod.find(c => c.k === k);
     const campo = (k) => campoFicha('modulos', idx, col(k), m);
     const av = avisosDeModulo(id);
-    const avHtml = av.length ? '<div class="avisos" style="margin:0 0 10px"><ul style="margin:0">' + av.map(a => '<li>' + esc(a.texto) + (a.codigo === 'columna-parante' && !soloLectura ? ' <button class="sec mini" data-acc="f-parante">Sumar el segundo parante</button>' : '') + '</li>').join('') + '</ul></div>' : '';
+    const avHtml = av.length ? '<div class="avisos" style="margin:0 0 10px"><ul style="margin:0">' + av.map(a => '<li>' + esc(a.texto) + (a.codigo === 'columna-parante' && !soloLectura ? ' <button class="sec mini" data-acc="f-parante">Sumar el segundo parante</button>' : '') + (a.codigo === 'tapacanto-mezcla' && !soloLectura ? ' <button class="sec mini" data-acc="f-separar" data-pieza="' + esc(a.pieza) + '">Separar por medida</button>' : '') + btnDescartar(a) + '</li>').join('') + '</ul></div>' : '';
 
     const cabecera = '<div class="f-cab"><span class="id-pill id-grande" data-tipo="' + tipoKey(m.tipo) + '">' + esc(id) + '</span><span class="chip">' + esc(m.ambiente || '—') + '</span><span class="chip chip-tipo" data-tipo="' + tipoKey(m.tipo) + '">' + esc(m.tipo || '—') + '</span>' +
       '<span style="flex:1"></span><button class="mini" data-acc="f-guardar" title="Guardar el proyecto con este módulo">' + ICO.save + ' Guardar módulo</button><button class="sec mini" data-acc="f-tipo-guardar" title="Guardar este módulo como plantilla">☆ Guardar como tipo</button><button class="peligro mini f-borrar" data-acc="f-borrar-mod" title="Borrar módulo" aria-label="Borrar módulo">' + ICO.trash + '</button></div>' + avHtml;
@@ -5735,20 +5857,20 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (!L.length) return '';
     return '<details class="avisos no-print"' + (avisosAbierto ? ' open' : '') + '><summary>⚠ ' + L.length + ' aviso' + (L.length > 1 ? 's' : '') + '</summary><ul>' + L.map(d => {
       const va = d.tabla && (d.idModulo || d.tabla !== 'modulos');
-      return '<li>' + esc(d.texto) + (va ? ' <a href="#" class="ir" data-ir-tab="' + esc(d.tabla) + '" data-ir-id="' + esc(d.idModulo) + (d.codigo === 'taller-cantidad' ? '" data-ir-sec="f-sec-taller' : '') + '">Ir →</a>' : '') + '</li>';
+      return '<li>' + esc(d.texto) + (va ? ' <a href="#" class="ir" data-ir-tab="' + esc(d.tabla) + '" data-ir-id="' + esc(d.idModulo) + (d.codigo === 'taller-cantidad' ? '" data-ir-sec="f-sec-taller' : '') + '">Ir →</a>' : '') + btnDescartar(d) + '</li>';
     }).join('') + '</ul></details>';
   }
 
   /* ---- Control antes de producir: reúne los avisos del motor + chequeos de lo que va a Dilegno. No bloquea nada: avisa. ---- */
-  let CTL = [], ctlAbierto = false;
+  let CTL = [], AVISOS = [], ctlAbierto = false;   // AVISOS: todos, con los descartados
   const ctlAck = new Set();   // listas de control que ya se vieron en esta sesión y se decidió "seguir igual"
-  const CTL_ERR = new Set(['a-confirmar', 'medida-invalida', 'id-repetido', 'modulo-invalido', 'error-puerta', 'error-cajon', 'datos-invalidos', 'prov-sin-placa', 'prov-sin-canto', 'prov-espesor']);
+  const CTL_ERR = new Set(['a-confirmar', 'tapacanto-mezcla', 'tapacanto-sin-pieza', 'medida-invalida', 'id-repetido', 'modulo-invalido', 'error-puerta', 'error-cajon', 'datos-invalidos', 'prov-sin-placa', 'prov-sin-canto', 'prov-espesor']);
   function ctlDestinoDe(c) { return /^taller-/.test(c) ? 'taller' : /^(tapacanto-|prov-)/.test(c) ? 'cortes' : 'ambos'; }
   function idCat(v) { const m = String(v === undefined || v === null ? '' : v).trim().match(/^(\d+)/); return m ? Number(m[1]) : null; }
   function calcularControl() {
-    CTL = [];
+    CTL = []; AVISOS = [];
     if (!R || !R.ok) return;
-    detallesAvisos().forEach(d => CTL.push(Object.assign({}, d, { nivel: CTL_ERR.has(d.codigo) ? 'error' : 'aviso', destino: ctlDestinoDe(d.codigo) })));
+    avisosDelMotor().forEach(d => CTL.push(Object.assign({}, d, { nivel: CTL_ERR.has(d.codigo) ? 'error' : 'aviso', destino: ctlDestinoDe(d.codigo) })));
     const cat = new Map((St.catalogo || []).map(x => [Number(x.id), x]));
     (R.proveedor || []).forEach(f => {
       const quien = '“' + f.pieza + '”' + (f.idModulo ? ' de ' + f.idModulo : '');
@@ -5760,6 +5882,39 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const placa = cat.get(pid), esp = num(f.espesor);
       if (Equiv.noVa(f.material)) CTL.push(Object.assign({ codigo: 'prov-no-va', texto: 'Dilegno: ' + quien + ' es “' + f.material + '”, un color que no va a Dilegno según la tabla de equivalencias.' }, base, { nivel: 'aviso' }));
       if (placa && !window.Dilegno.espesorOk(esp, window.Dilegno.espesorReal(placa))) CTL.push(Object.assign({ codigo: 'prov-espesor', texto: 'Dilegno: ' + quien + ' (' + esp + ' mm) tiene la placa “' + (placa.description || pid) + '” de ' + placa.espesor + ' mm.' }, base));
+    });
+    const vistos = new Set(); AVISOS = CTL.filter(d => { const k = claveAviso(d); if (vistos.has(k)) return false; vistos.add(k); return true; });
+    CTL = CTL.filter(d => !avDescartado(d));
+  }
+  function pintarMenuAvisos() {
+    const b = $('#btnAvisos'); if (!b) return; const v = AVISOS.filter(d => !avDescartado(d)).length + (R && !R.ok ? 1 : 0), x = AVISOS.length - AVISOS.filter(d => !avDescartado(d)).length;
+    b.innerHTML = 'Avisos' + (v ? ' <span class="av-n">' + v + '</span>' : '') + (x ? ' <small>' + x + (x === 1 ? ' descartado' : ' descartados') + '</small>' : '');
+  }
+  // Todos los avisos del proyecto, separados en vigentes y descartados.
+  function dialogoAvisos() {
+    calcularControl();
+    const cuerpo = () => {
+      if (R && !R.ok) return '<p class="eq-av">No se pudo generar el despiece: ' + esc(R.mensaje) + '</p>';
+      const vig = AVISOS.filter(d => !avDescartado(d)), des = AVISOS.filter(avDescartado), grupos = (L) => { const m = new Map(); L.forEach(d => { const k = resumenAviso(d); if (!m.has(k)) m.set(k, []); m.get(k).push(d); }); return Array.from(m.entries()); };
+      const ir = (d) => d.tabla && (d.idModulo || d.tabla !== 'modulos') ? '<a href="#" class="ir" data-ir-tab="' + esc(d.tabla) + '" data-ir-id="' + esc(d.idModulo) + (d.codigo === 'taller-cantidad' ? '" data-ir-sec="f-sec-taller' : '') + '">Ir →</a>' : '';
+      const bloque = (L, baja) => grupos(L).map(([t, l]) => {
+        const cl = l.filter(avDescartable).map(claveAviso), todos = !soloLectura && cl.length > 1 ? '<button class="av-x" data-todos="' + (baja ? 'r' : 'd') + '" data-g="' + esc(t) + '">' + (baja ? 'Volver a mostrar' : 'Descartar') + ' los ' + cl.length + '</button>' : '';
+        return '<div class="av-g"><div class="av-t"><strong>' + esc(t.charAt(0).toUpperCase() + t.slice(1)) + '</strong>' + todos + '</div>' + l.map(d => {
+          const i = baja ? D.descartados[claveAviso(d)] || {} : null, f = i && i.fecha ? new Date(i.fecha) : null;
+          return '<div class="av-i"><p>' + esc(d.texto) + '</p>' + (baja ? '<small>Descartado' + (i.por ? ' por ' + esc(i.por) : '') + (f && !isNaN(f) ? ' el ' + esc(f.toLocaleDateString('es-AR', { day: 'numeric', month: 'short' }).replace(/\./g, '')) : '') + '</small>' : '') + '<div class="av-b">' + ir(d) +
+            (!avDescartable(d) ? '<small>No se puede descartar: hay que corregirlo.</small>' : soloLectura ? '' : '<button class="av-x" data-' + (baja ? 'r' : 'd') + '="' + esc(claveAviso(d)) + '">' + (baja ? 'Volver a mostrar' : 'Descartar') + '</button>') + '</div></div>';
+        }).join('') + '</div>';
+      }).join('');
+      return '<h4>Vigentes (' + vig.length + ')</h4>' + (vig.length ? bloque(vig, false) : '<p class="hint">No hay avisos vigentes.</p>') + '<h4>Descartados (' + des.length + ')</h4>' + (des.length ? bloque(des, true) : '<p class="hint">Todavía no descartaste ninguno.</p>') +
+        (soloLectura ? '<p class="hint">Estás en solo lectura: para descartar avisos hace falta editar el proyecto.</p>' : '<p class="hint">Se guardan con el proyecto y valen para todos. Si cambia lo que dice un aviso, vuelve a aparecer.</p>');
+    };
+    const dlg = dialogo('<h3>Avisos' + (D.proyecto.nombre ? ' de ' + esc(D.proyecto.nombre) : '') + '</h3><div class="av-dlg"></div><div class="pie-d"><button data-c="1">Cerrar</button></div>'), caja = $('.av-dlg', dlg); caja.innerHTML = cuerpo();
+    dlg.addEventListener('click', (e) => {
+      if (e.target.closest('a.ir') || e.target.closest('[data-c]')) { dlg.close(); return; }
+      const b = e.target.closest('.av-x'); if (!b) return; const q = b.dataset;
+      if (q.d) descartarAvisos([q.d]); else if (q.r) recuperarAvisos([q.r]);
+      else { const baja = q.todos === 'r', cl = AVISOS.filter(d => avDescartable(d) && avDescartado(d) === baja && resumenAviso(d) === q.g).map(claveAviso); if (baja) recuperarAvisos(cl); else descartarAvisos(cl); }
+      caja.innerHTML = cuerpo();
     });
   }
   function ctlPara(destino) { return CTL.filter(x => x.destino === 'ambos' || x.destino === destino); }
@@ -5781,15 +5936,15 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const L = CTL.filter(x => x.destino === 'cortes' && x.pieza === f.pieza && x.idModulo === (f.idModulo || ''));
     return L.length ? ' class="ctl-fila" title="' + esc(L.map(x => x.texto).join(' · ')) + '"' : '';
   }
-  function itemControlHtml(d) {
+  function itemControlHtml(d, conBoton) {
     const va = d.tabla && (d.idModulo || d.tabla !== 'modulos');
-    return '<li class="' + d.nivel + '">' + esc(d.texto) + (va ? ' <a href="#" class="ir" data-ir-tab="' + esc(d.tabla) + '" data-ir-id="' + esc(d.idModulo) + (d.codigo === 'taller-cantidad' ? '" data-ir-sec="f-sec-taller' : '') + '">Ir →</a>' : '') + '</li>';
+    return '<li class="' + d.nivel + '">' + esc(d.texto) + (va ? ' <a href="#" class="ir" data-ir-tab="' + esc(d.tabla) + '" data-ir-id="' + esc(d.idModulo) + (d.codigo === 'taller-cantidad' ? '" data-ir-sec="f-sec-taller' : '') + '">Ir →</a>' : '') + (conBoton ? btnDescartar(d) : '') + '</li>';
   }
   function panelControl(destino) {
     if (!R || !R.ok) return '';
     const L = ctlPara(destino); if (!L.length) return '';
     const err = L.filter(x => x.nivel === 'error').length;
-    return '<details class="avisos ctl-panel no-print' + (err ? ' error' : '') + '"' + (ctlAbierto ? ' open' : '') + '><summary>Control antes de producir: ' + L.length + ' cosa' + (L.length > 1 ? 's' : '') + ' para revisar' + (err ? ' · ' + err + ' seria' + (err > 1 ? 's' : '') : '') + '</summary><ul>' + L.map(itemControlHtml).join('') + '</ul></details>';
+    return '<details class="avisos ctl-panel no-print' + (err ? ' error' : '') + '"' + (ctlAbierto ? ' open' : '') + '><summary>Control antes de producir: ' + L.length + ' cosa' + (L.length > 1 ? 's' : '') + ' para revisar' + (err ? ' · ' + err + ' seria' + (err > 1 ? 's' : '') : '') + '</summary><ul>' + L.map(d => itemControlHtml(d, true)).join('') + '</ul></details>';
   }
   function destinoControl() { return tab === 'taller' ? 'taller' : tab === 'proveedores' ? 'cortes' : 'ambos'; }
   // Resumen que aparece antes de imprimir o exportar. No bloquea: se puede seguir igual (y no vuelve a preguntar por la misma lista).
@@ -5803,7 +5958,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     return new Promise((res) => {
       const dlg = dialogo('<h3>Antes de ' + verbo + ': ' + L.length + ' cosa' + (L.length > 1 ? 's' : '') + ' para revisar</h3>' +
         '<p class="hint" style="margin:0 0 8px">' + (err ? 'Hay ' + err + ' que pueden dar piezas mal cortadas o que no entran a Dilegno. ' : '') + 'No te lo impido: podés seguir igual.</p>' +
-        '<ul class="ctl-lista">' + L.slice(0, 10).map(itemControlHtml).join('') + '</ul>' + (L.length > 10 ? '<p class="hint">…y ' + (L.length - 10) + ' más (están en el panel “Control antes de producir”).</p>' : '') +
+        '<ul class="ctl-lista">' + L.slice(0, 10).map(d => itemControlHtml(d, false)).join('') + '</ul>' + (L.length > 10 ? '<p class="hint">…y ' + (L.length - 10) + ' más (están en el panel “Control antes de producir”).</p>' : '') +
         '<div class="pie-d"><button class="sec" data-r="rev">Revisar</button><button data-r="igual">' + V + ' igual</button></div>');
       let v = false;
       dlg.addEventListener('click', (e) => {
@@ -5817,7 +5972,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
 
   function render() {
-    calcularControl();
+    calcularControl(); pintarMenuAvisos();
     const act = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
     const actFresco = !!(document.activeElement && document.activeElement.dataset && document.activeElement.dataset.sel === '1');
     const nav = PESTANAS.map(([k, t]) => { const n = contador(k); const act = k === tab || (k === 'manual' && esManual(tab)); return '<a data-tab="' + k + '" class="' + (act ? 'activa' : '') + '"><span class="nl">' + (NAVICO[k] || '') + '<span>' + t + '</span></span>' + (n ? '<span class="n">' + n + '</span>' : '') + ctlBadge(k) + '</a>'; }).join('') +
@@ -5945,7 +6100,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const col = T.cols.find(c => c.k === k);
     if (tk === 'overrides' && k === 'idModulo') row.pieza = '';
     if (tab === 'ficha' || (col && col.rr) || T.alCambiar || tk === 'puertas' || tk === 'tapacantos') setTimeout(render, 0);
-    else setTimeout(() => { $('#avisos').innerHTML = avisosHtml(); }, 0);
+    else setTimeout(() => { calcularControl(); pintarMenuAvisos(); $('#avisos').innerHTML = avisosHtml(); }, 0);
   }
 
   function valorDeEl(el, c) {
@@ -5963,10 +6118,10 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const id = i >= 0 ? String((base && base.idModulo) || '').trim() : fichaSel;
     if (!id) { toast('Elegí primero el módulo en la fila.', 'err'); return; }
     if (!base) { for (let j = arr.length - 1; j >= 0; j--) { const r = arr[j]; if (String(r.idModulo || '').trim() === id && (r.materialPlaca || r.tapPrincipal || r.tapSecundario)) { base = r; break; } } }
-    const variantes = M.variantesParaTapacantos(D, id);
+    const variantes = variantesDe(id);
     const conBase = !!(base && (base.materialPlaca || base.tapPrincipal || base.tapSecundario)), ref = Object.assign({}, base);
     if (!conBase && !variantes.some(v => Equiv.para(v))) { if (variantes.some(v => Equiv.noVa(v.material))) { toast('El color de ' + id + ' no va a Dilegno, según la tabla de equivalencias. No agregué piezas.', 'err'); return; } toast('El color de este módulo no está en la tabla de equivalencias. Elegí el material de la placa y de los tapacantos en una fila y volvé a tocar el botón.', 'err'); return; }
-    const varBase = base ? variantes.find(v => v.nombre === base.pieza) : null;
+    const varBase = base ? varianteDeFila(base, variantes) : null;
     // Lo elegido a mano en la fila de referencia manda para las piezas del mismo color y espesor; el resto sale de la tabla de equivalencias.
     const materiales = (row, v) => {
       const e = Equiv.para(v), igual = conBase && (varBase ? (Equiv.clave(varBase.material) === Equiv.clave(v.material) && Equiv.rol(num(varBase.espesor)) === Equiv.rol(num(v.espesor))) : Equiv.rol(num(v.espesor)) === 'placa');
@@ -5974,11 +6129,11 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       row.materialPlaca = (deBase && ref.materialPlaca) || (e ? e.placa : ''); row.tapPrincipal = (deBase && ref.tapPrincipal) || (e ? e.canto : ''); row.tapSecundario = conBase ? ref.tapSecundario || '' : '';
     };
     let comp = 0;
-    arr.forEach(r => { if (String(r.idModulo || '').trim() === id && r.pieza) { const v = variantes.find(x => x.nombre === r.pieza); if (v && Equiv.para(v)) comp += Equiv.completar(r, v, true); } });
-    const hechas = new Set(arr.filter(r => r !== base && String(r.idModulo || '').trim() === id && r.pieza).map(r => r.pieza));
-    const noVan = conBase ? [] : variantes.filter(v => Equiv.noVa(v.material) && !hechas.has(v.nombre));
-    const faltan = variantes.filter(v => !hechas.has(v.nombre) && !(base && v.nombre === base.pieza) && noVan.indexOf(v) < 0).filter((v, j, l) => l.findIndex(x => x.nombre === v.nombre) === j);
-    const aplicar = (row, v) => { row.idModulo = id; row.pieza = v.nombre; row.arr = v.tapLargo >= 1 ? 1 : 0; row.ab = v.tapLargo >= 2 ? 1 : 0; row.izq = v.tapAncho >= 1 ? 1 : 0; row.der = v.tapAncho >= 2 ? 1 : 0; };
+    arr.forEach(r => { if (String(r.idModulo || '').trim() === id && r.pieza) { const v = varianteDeFila(r, variantes); if (v && Equiv.para(v)) comp += Equiv.completar(r, v, true); } });
+    const filasMod = arr.filter(r => String(r.idModulo || '').trim() === id && r.pieza), hecha = (v) => filasMod.some(r => cubre(r, v));
+    const noVan = conBase ? [] : variantes.filter(v => Equiv.noVa(v.material) && !hecha(v));
+    const faltan = variantes.filter(v => !hecha(v) && noVan.indexOf(v) < 0);
+    const aplicar = (row, v) => { row.idModulo = id; row.pieza = v.nombre; ponerMedida(row, v, variantes); Object.assign(row, ladosDe(v)); };
     let n = 0, lista = faltan.slice();
     if (base && !base.pieza && lista.length) { const v = lista.shift(); aplicar(base, v); materiales(base, v); n++; }      // la fila vacía con los materiales se usa para la primera pieza
     const nuevas = lista.map(v => { const r = TT.nuevo(); aplicar(r, v); materiales(r, v); r.cantidad = ''; return r; });
@@ -6000,16 +6155,15 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   async function cargarTodoDilegno() {
     const ids = D.modulos.map(m => String(m.id).trim()).filter(Boolean).concat(['']), nuevas = [], noVa = new Map(), sinEq = new Map(), mods = new Set(); let taller = 0;
     ids.forEach(id => {
-      const ya = new Set(D.tapacantos.filter(r => String(r.idModulo || '').trim() === id && r.pieza).map(r => r.pieza)), m = id && moduloPorId(id), ct = new Map((m ? cortesTallerDe(m) : []).map(x => [x.pieza, x.cantidad]));
-      M.variantesParaTapacantos(D, id).forEach(v => {
-        if (ya.has(v.nombre)) return;
+      const L0 = variantesDe(id), ya = D.tapacantos.filter(r => String(r.idModulo || '').trim() === id && r.pieza), m = id && moduloPorId(id), ct = new Map((m ? cortesTallerDe(m) : []).map(x => [x.pieza, x.cantidad]));
+      L0.forEach(v => {
+        if (ya.some(r => cubre(r, v))) return;
         const c = num(v.cantidad) || 1, col = v.material || '(sin color)';
         if (Equiv.noVa(v.material)) { noVa.set(col, (noVa.get(col) || 0) + c); return; }
         const e = Equiv.para(v); if (!e) { sinEq.set(col, (sinEq.get(col) || 0) + c); return; }
         if (ct.has(v.nombre)) { const q = ct.get(v.nombre); taller += q === '' ? c : Math.min(c, num(q)); if (q === '' || c <= num(q)) return; }
-        ya.add(v.nombre);      // una fila por nombre de pieza: cubre todas sus medidas (por ejemplo, los laterales de todos los cajones)
-        nuevas.push(Object.assign(TABLAS.tapacantos.nuevo(), { idModulo: id, pieza: v.nombre, cantidad: '', arr: v.tapLargo >= 1 ? 1 : 0, ab: v.tapLargo >= 2 ? 1 : 0, izq: v.tapAncho >= 1 ? 1 : 0, der: v.tapAncho >= 2 ? 1 : 0, materialPlaca: e.placa, tapPrincipal: e.canto, tapSecundario: '' }));
-        mods.add(id);
+        const nf = Object.assign(TABLAS.tapacantos.nuevo(), { idModulo: id, pieza: v.nombre, cantidad: '', arr: v.tapLargo >= 1 ? 1 : 0, ab: v.tapLargo >= 2 ? 1 : 0, izq: v.tapAncho >= 1 ? 1 : 0, der: v.tapAncho >= 2 ? 1 : 0, materialPlaca: e.placa, tapPrincipal: e.canto, tapSecundario: '' });
+        ponerMedida(nf, v, L0); nuevas.push(nf); mods.add(id);      // una fila por medida
       });
     });
     const det = (mp) => Array.from(mp).map(([k, n]) => k + ' (' + n + ')').join(', '), L = [];
@@ -6071,11 +6225,13 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     ids.forEach(id => {
       const hay = D.tapacantos.some(r => String(r.idModulo || '').trim() === id);
       if (hay && !reemplazar) { sinTocar.push(id); return; }
-      const nombres = new Set(M.variantesParaTapacantos(D, id).map(v => v.nombre));
+      const LD = variantesDe(id), nombres = new Set(LD.map(v => v.nombre)), LO = variantesDe(src);
       const nuevas = [];
       filasOrigen.forEach(r => {
         if (r.pieza && !nombres.has(r.pieza)) { salteadas.push(id + ': ' + r.pieza); return; }
-        const c = JSON.parse(JSON.stringify(r)); c.idModulo = id; nuevas.push(c);
+        const c = JSON.parse(JSON.stringify(r)); c.idModulo = id;
+        if (c.medida) { const A = mismas(LO, r.pieza), B = mismas(LD, r.pieza); if (!B.some(v => v.med === c.medida)) { const j = A.findIndex(v => v.med === c.medida); if (j >= 0 && B[j]) { const seguia = ladosIgual(c, A[j]); c.medida = B[j].med; if (seguia) Object.assign(c, ladosDe(B[j])); } else { salteadas.push(id + ': ' + r.pieza); return; } } if (B.length === 1) delete c.medida; }
+        nuevas.push(c);
       });
       if (hay) D.tapacantos = D.tapacantos.filter(r => String(r.idModulo || '').trim() !== id);
       D.tapacantos.push(...nuevas); aplicados++; filas += nuevas.length;
@@ -6332,6 +6488,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     }
     if (a === 'tipo-nuevo') { dialogoTipo(); return; }
     if (a === 'guardar') { await guardar(false); return; }
+    if (a === 'av-desc') { descartarAvisos([btn.dataset.av]); toast('Aviso descartado. Lo encontrás en ⋯ → Avisos.', 'ok'); return; }
+    if (a === 'f-separar') { if (separarFilas(D, fichaSel, btn.dataset.pieza)) { tocado(true); render(); toast('Cada medida quedó en su fila, con su canto.', 'ok'); } return; }
     if (a === 'f-parante') { const im = D.modulos.findIndex(x => String(x.id).trim() === (btn.dataset.id || fichaSel)); if (im >= 0) { setVal('modulos', im, 'pteExtra', 1); toast('Sumé el segundo parante. Va abajo, sobre la base.', 'ok'); } return; }
     if (a === 'prov-todo') { await cargarTodoDilegno(); return; }
     if (a === 'f-armado') { const im = D.modulos.findIndex(x => String(x.id).trim() === fichaSel), mm = D.modulos[im]; if (mm) setVal('modulos', im, 'latSobreBase', mm.latSobreBase !== true); return; }
@@ -6500,12 +6658,12 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (!conservar) liberar(false);
     if (!conservar) { cortesRemoto = null; cortesSha = ''; }
     fichaCerrada = false;
-    const nColores = unificarColores(datos);
+    const nColores = unificarColores(datos), reparadas = repararMedidas(datos);
     D = datos;
     if (!conservar) { avisoBloqueo = ''; bloqueoInfo = null; modo = 'libre'; soloLectura = false; if (puedeBloquear()) { modo = 'verificando'; soloLectura = true; } } sucioRemoto = false; recalcular(); tab = D.proyecto.nombre ? tab : 'proyecto'; busq = { largo: '', ancho: '', espesor: '' };
     St.guardarLocal(D); reiniciarDeshacer(); autoPausado = false; clearTimeout(timerAuto); timerAuto = null; modulosSubidos = D.meta.sha ? D.modulos.length : 0; setEstado('Proyecto abierto', ''); render();
     if (conservar) cargarCortes(); else iniciarModo();
-    mostrarCambios(D, nColores);
+    mostrarCambios(D, nColores); mostrarReparadas(reparadas);
   }
 
   // Autoguardado en GitHub: cada N minutos (3 por defecto) si hay cambios sin subir. Se configura en el botón GitHub.
@@ -6623,9 +6781,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         try {
           if (D.meta.archivo === f) { salt.push(nom + ' (es el que tenés abierto)'); continue; }
           const bq = await St.ghLeerBloqueo(f), bd = bq && bq.dato; if (bd && St.bloqueoVigente(bd)) { salt.push(nom + ' (lo está editando ' + (bd.por || 'otra persona') + ')'); continue; }
-          const x = await St.ghLeer(f), d = x.datos, viejo = !!d._cambios, col = unificarColores(d); if (!viejo && !col) { igual++; continue; }
+          const x = await St.ghLeer(f), d = x.datos, viejo = !!d._cambios, col = unificarColores(d), rep = repararMedidas(d); if (!viejo && !col && !rep.length) { igual++; continue; }
           d.meta.archivo = f; d.meta.sha = x.sha; await St.ghGuardar(d, 'Poner al día: ' + nom);
-          listo.push({ nom, c: (d._cambios || []).concat(col ? [col === 1 ? 'Un color quedó escrito como en la lista.' : col + ' colores quedaron escritos como en la lista.'] : []) });
+          listo.push({ nom, c: (d._cambios || []).concat(rep, col ? [col === 1 ? 'Un color quedó escrito como en la lista.' : col + ' colores quedaron escritos como en la lista.'] : []) });
         } catch (e) { mal.push(nom + ': ' + e.message); }
       }
     } catch (e) { mal.push(e.message); }
@@ -7135,6 +7293,7 @@ lPlaca: vacio(c.lPlaca) ? (vacio(c.dlPlaca) ? '' : num(t.modulo.l) + Number(c.dl
       if (e.target.closest('#menuMas button') && !e.target.closest('#btnUndoMenu, #btnRedoMenu')) acc.classList.remove('mas-abierto');
     }, true);
     $('#btnUndo').onclick = deshacer; $('#btnRedo').onclick = rehacer; $('#btnUndoMenu').onclick = deshacer; $('#btnRedoMenu').onclick = rehacer;
+    $('#btnAvisos').onclick = dialogoAvisos;
     $('#btnProy').onclick = dialogoProyectos;
     $('#btnGuardar').onclick = guardar;
     $('#btnJson').onclick = () => St.descargar(St.slug(D.proyecto.nombre) + '.json', St.serializar(D));
@@ -7145,7 +7304,7 @@ lPlaca: vacio(c.lPlaca) ? (vacio(c.dlPlaca) ? '' : num(t.modulo.l) + Number(c.dl
     const ult = St.ultimoId();
     if (ult) { try { d = St.cargarLocal(ult); } catch (e) { d = null; } }
     if (!d) d = St.nuevoProyecto('');
-    const nCol0 = unificarColores(d); setTimeout(() => mostrarCambios(d, nCol0), 400);
+    const nCol0 = unificarColores(d), rep0 = repararMedidas(d); setTimeout(() => { mostrarCambios(d, nCol0); mostrarReparadas(rep0); }, 400);
     D = d; recalcular(); reiniciarDeshacer(); if (puedeBloquear()) { modo = 'verificando'; soloLectura = true; } render(); iniciarModo();
     if (!St.localDisponible()) setEstado('Este navegador no permite guardar localmente: descargá el .json seguido', 'warn');
     else setEstado(D.proyecto.nombre ? 'Proyecto abierto' : 'Proyecto nuevo', '');
