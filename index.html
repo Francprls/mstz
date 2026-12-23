@@ -150,6 +150,35 @@ dialog::backdrop { background: rgba(0,0,0,.6); }
 dialog h3 { margin: 0 0 10px; color: var(--crema); font-size: 16px; }
 dialog .fila { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--card2); border-radius: 12px; padding: 9px 12px; margin-bottom: 6px; font-size: 13px; }
 dialog .fila small { color: var(--mute2); display: block; }
+.mat-f { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid var(--borde); }
+.mat-f > span { flex: 1; min-width: 0; }
+.mat-f strong, .mat-f small { display: block; }
+.mat-f small { font-size: 12.5px; color: var(--mute2); line-height: 1.4; overflow-wrap: anywhere; }
+.mat-f small.falta { color: var(--warn); }
+.eq-f { border-top: 1px solid var(--borde); margin-top: 0; }
+#eqC { margin-top: 12px; }
+dialog button.eq-t, dialog button.eq-o { display: grid; grid-template-columns: 112px 1fr; gap: 2px 12px; width: 100%; text-align: left; background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--txt); padding: 12px 2px; min-height: 46px; align-items: center; font-weight: 400; white-space: normal; }
+.eq-t span { color: var(--mute2); font-size: 13px; }
+.eq-t b { font-weight: 600; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.eq-t b.v { color: var(--madera); }
+.eq-b { padding: 0 0 10px; }
+.eq-b #eqR { max-height: 38vh; overflow-y: auto; margin: 6px 0; }
+dialog button.eq-o { grid-template-columns: 52px 1fr; border-top: 1px solid var(--borde); padding: 10px 2px; font-size: 13.5px; line-height: 1.35; }
+dialog button.eq-o:first-child { border-top: 0; }
+@media (hover: hover) { dialog button.eq-o:hover { background: var(--card2); } }
+.eq-av { font-size: 13px; color: var(--warn); margin: 8px 0 0; }
+.cambios { margin: 10px 0; padding-left: 20px; font-size: 14.5px; line-height: 1.5; } .cambios li { margin: 6px 0; }
+.dibujo .d-vistas { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end; } .dibujo figure { margin: 0; } .dibujo svg { max-width: 100%; height: auto; display: block; }
+.dibujo figcaption { font-size: 12.5px; color: var(--mute); text-align: center; } .dibujo text { font-size: 10px; fill: var(--txt); }
+.d-fondo { fill: transparent; stroke: var(--borde2); stroke-width: .6; } .d-lat { fill: var(--soft2); stroke: var(--borde2); stroke-width: .6; } .d-p { fill: #B98F57; } .d-pte { fill: #7F9A6B; } .d-est { fill: #7A5430; }
+.d-caj { fill: rgba(74,122,176,.28); stroke: #4A7AB0; stroke-width: 1; } .d-pta { fill: rgba(185,143,87,.35); stroke: #B98F57; stroke-width: 1; } .d-dud { stroke-dasharray: 3 2; stroke: var(--err); } .d-zoc { fill: var(--borde2); } .d-mes { fill: var(--mute); }
+.d-ref { margin: 8px 0 0; } .d-k { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin: 0 4px 0 8px; vertical-align: -1px; } .d-k:first-child { margin-left: 0; } .d-k.pte { background: #7F9A6B; } .d-k.est { background: #7A5430; } .d-k.caj { background: rgba(74,122,176,.5); }
+.falta-f { color: var(--warn); font-size: 12.5px; }
+.ag-venc { border: 1px solid var(--err); border-radius: 10px; padding: 10px 12px; margin: 8px 0; display: grid; gap: 6px; font-size: 14px; } .ag-venc strong { color: var(--err); } .ag-venc div { display: flex; flex-wrap: wrap; gap: 8px; } .ag-venc input { width: auto; flex: 1 1 140px; }
+.ag-pend { margin: 8px 0; padding-left: 18px; font-size: 14.5px; line-height: 1.5; } .ag-pend li { margin: 5px 0; } .ag-pend li.rojo::marker, .ag-pend li.rojo strong { color: var(--err); }
+.ag-com { margin: 12px 0; } .ag-com1 { border-bottom: 1px solid var(--borde); padding: 7px 0; } .ag-com1 p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; } .ag-com1 small { color: var(--mute); }
+.ag-comn { display: flex; gap: 8px; align-items: flex-end; margin-top: 8px; } .ag-comn textarea { flex: 1; min-height: 44px; }
+.eq-no { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--borde); padding: 12px 2px 0; min-height: 44px; font-size: 14px; cursor: pointer; }
 dialog .pie-d { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #2a2823; border: 1px solid var(--borde2); color: var(--txt2); padding: 10px 18px; border-radius: 999px; font-size: 13px; z-index: 100; max-width: 90vw; width: max-content; text-align: center; line-height: 1.35; }
 .toast.ok { border-color: var(--ok); } .toast.err { border-color: var(--err); color: var(--err); }
@@ -371,6 +400,10 @@ table.t-cards td.idro { grid-column: 1 / -1; order: -1; }
 .f-fila2 select, .f-fila2 input:not([type=checkbox]) { min-width: 0; }
 .f-mat { margin-bottom: 8px; }
 .f-checks { align-items: start; }
+.f-armado { grid-column: 1 / -1; }
+.f-armado button { display: flex; width: 100%; white-space: normal; align-items: center; gap: 10px; min-height: 44px; text-align: left; }
+.f-armado svg { flex: none; }
+.f-armado button[aria-pressed="true"] { border-color: var(--madera); }
 .f-taller { display: flex; flex-direction: column; gap: 10px; max-width: 520px; }
 .f-taller-fila { display: grid; grid-template-columns: minmax(0, 1fr) 96px auto; gap: 8px 10px; align-items: end; }
 .f-taller-fila:not(:has(.f-taller-cant)) { grid-template-columns: minmax(0, 1fr); }
@@ -871,7 +904,7 @@ nav.tabs a[data-tab].activa .n, nav.tabs a[data-tab].activa .n.ctl-b, nav.tabs a
         <button id="btnHist" class="sec" style="display:none">Historial</button>
         <button id="btnNombre" class="sec" title="Tu nombre: se ve cuando editás un proyecto y queda en el historial">Mi nombre</button>
         <button id="btnCfg" class="sec" title="Conectar GitHub">GitHub</button>
-        <div class="ver-app" title="Versión de la app">v11 · 11/11/26 16:25</div>
+        <div class="ver-app" title="Versión de la app">v15 · 23/12/26</div>
       </div>
     </div>
   </header>
@@ -1108,6 +1141,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
 </style>
 <script id="cfg-embebida" type="application/json">null</script>
 <script id="catalogo-embebido" type="application/json">null</script>
+<script id="equivalencias-dilegno" type="application/json">{"tipo":"equivalencias-materiales-dilegno","version":2,"generado":"2026-12-23T13:41:41.761Z","completadoPor":"Seba","materiales":[{"material":"Blanco","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Blanco Tundra · Faplac · MDF","predeterminada":true,"placa18":{"id":243177,"codigo":"P319","descripcion":"001 Mel Trupan MDF 18mm 137 BLANCO TUNDRA 275x183","espesor":18},"fondoModulo":{"id":242946,"codigo":"P88","descripcion":"Fibroplus Faplac MDF 5.5mm 135-BLANCO 275x183","espesor":5.5},"fondoCajon5":{"id":242946,"codigo":"P88","descripcion":"Fibroplus Faplac MDF 5.5mm 135-BLANCO 275x183","espesor":5.5},"fondoCajon15":{"id":243174,"codigo":"P316","descripcion":"Melamina Trupan MDF 15mm 135-BLANCO 275 x 183","espesor":15},"tapacanto":{"id":242751,"codigo":"T240","descripcion":"Blanco 22x0.45 Rehau","espesor":null}}]},{"material":"Sahara","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Sahara · Faplac · MDF","predeterminada":true,"placa18":{"id":243238,"codigo":"P380","descripcion":"Melamina Trupan MDF 18mm 111 SAHARA 275 x 183","espesor":18},"fondoModulo":{"id":242996,"codigo":"P138","descripcion":"Fibroplus Faplac MDF 5.5mm 111 SAHARA 275 x 183","espesor":5.5},"fondoCajon5":{"id":242996,"codigo":"P138","descripcion":"Fibroplus Faplac MDF 5.5mm 111 SAHARA 275 x 183","espesor":5.5},"fondoCajon15":null,"tapacanto":{"id":242807,"codigo":"T296","descripcion":"Sahara 22x0.45 (*) Rehau","espesor":null}}]},{"material":"Roble Americano","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Roble Americano Nat. · Faplac · MDF","predeterminada":true,"placa18":{"id":243226,"codigo":"P368","descripcion":"Melamina Trupan MDF 18 R. AMERICANO NAT. 275x183","espesor":18},"fondoModulo":{"id":242960,"codigo":"P102","descripcion":"Fibroplus Faplac MDF 5.5 R.AMERICANO NAT.275x183","espesor":5.5},"fondoCajon5":{"id":242960,"codigo":"P102","descripcion":"Fibroplus Faplac MDF 5.5 R.AMERICANO NAT.275x183","espesor":5.5},"fondoCajon15":null,"tapacanto":{"id":242542,"codigo":"T31","descripcion":"R.Amer Nat.22x0.4","espesor":null}}]},{"material":"Kendal Nat.","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Roble Kendal Nat. H3170 ST12 · Egger · MDF","predeterminada":true,"placa18":{"id":243275,"codigo":"P417","descripcion":"Melamina Egger Mdf 18mm R. Kendal Nat. H3170 ST12","espesor":18},"fondoModulo":{"id":243286,"codigo":"P428","descripcion":"Fibroplus Egger Aglo 6mm R. Kendal Nat. H3170 ST12","espesor":6},"fondoCajon5":{"id":243286,"codigo":"P428","descripcion":"Fibroplus Egger Aglo 6mm R. Kendal Nat. H3170 ST12","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242611,"codigo":"T100","descripcion":"R.Kendal Nat.22x045 H3170 ST12","espesor":null}}]},{"material":"Gris arcilla","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Gris Arcilla U727 ST9 · Egger · MDF","predeterminada":true,"placa18":{"id":243266,"codigo":"P408","descripcion":"Melamina Egger Mdf 18mm Gris Arcilla U727 ST9","espesor":18},"fondoModulo":{"id":243277,"codigo":"P419","descripcion":"Fibroplus Egger Aglo 6mm Gris Arcilla U727 ST9","espesor":6},"fondoCajon5":{"id":243277,"codigo":"P419","descripcion":"Fibroplus Egger Aglo 6mm Gris Arcilla U727 ST9","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242602,"codigo":"T91","descripcion":"GrisArcilla 22x0.45 U727 ST9","espesor":null}}]},{"material":"Blanco W954","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Blanco W954 SM Blanco Laca · Egger · MDF","predeterminada":true,"placa18":{"id":243263,"codigo":"P405","descripcion":"Melamina Egger Mdf 18mm Blanco W954 SM Blanco Laca","espesor":18},"fondoModulo":{"id":243265,"codigo":"P407","descripcion":"Fibroplus Egger Aglo 6mm Blanco W954SM Blanco Laca","espesor":6},"fondoCajon5":{"id":243265,"codigo":"P407","descripcion":"Fibroplus Egger Aglo 6mm Blanco W954SM Blanco Laca","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242599,"codigo":"T88","descripcion":"Blanco W954 22x0.45 SM LACA","espesor":null}}]},{"material":"Warnia Marrón","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Nogal Warmia Marrón H1307 ST19 · Egger · MDF","predeterminada":true,"placa18":{"id":243520,"codigo":"P557","descripcion":"Mel Eg. Mdf 18 Nogal Warmia Marrón H1307 ST19","espesor":18},"fondoModulo":{"id":264714,"codigo":"P621","descripcion":"Fibroplus Egger Mdf 5.5mm Nogal Warmia H1307","espesor":5.5},"fondoCajon5":{"id":264714,"codigo":"P621","descripcion":"Fibroplus Egger Mdf 5.5mm Nogal Warmia H1307","espesor":5.5},"fondoCajon15":null,"tapacanto":{"id":242631,"codigo":"T120","descripcion":"N.War. Marron22x045 H1307 ST19","espesor":null}}]},{"material":"Beige Caramelo","estado":"no-va-a-dilegno","noVaADilegno":true,"nota":"","opciones":[]},{"material":"Laca Blanca SM","estado":"no-va-a-dilegno","noVaADilegno":true,"nota":"","opciones":[]},{"material":"Gris Macadán","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Gris Macadán U732 ST9 · Egger · MDF","predeterminada":true,"placa18":{"id":243267,"codigo":"P409","descripcion":"Melamina Egger Mdf 18mm Gris Macadán U732 ST9","espesor":18},"fondoModulo":{"id":243278,"codigo":"P420","descripcion":"Fibroplus Egger Aglo 6mm Gris Macadan U732 ST9","espesor":6},"fondoCajon5":{"id":243278,"codigo":"P420","descripcion":"Fibroplus Egger Aglo 6mm Gris Macadan U732 ST9","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242603,"codigo":"T92","descripcion":"G. Macadan 22x0.45 U732 ST9","espesor":null}}]},{"material":"Roble Kendal Encerado","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Roble Kendal Encerado H3171 ST12 · Egger · MDF","predeterminada":true,"placa18":{"id":243525,"codigo":"P562","descripcion":"Mel Eg. Mdf 18 R.Kendal Encerado H3171 ST12","espesor":18},"fondoModulo":{"id":243501,"codigo":"P538","descripcion":"Fplus Eg. Aglo 6 R.Kendal Encerado H3171 ST12","espesor":6},"fondoCajon5":{"id":243501,"codigo":"P538","descripcion":"Fplus Eg. Aglo 6 R.Kendal Encerado H3171 ST12","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242667,"codigo":"T156","descripcion":"R.Kendal Enc 22x045 F3171 ST12","espesor":null}}]},{"material":"Terracota","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Terracota S.Mate · Faplac · MDF","predeterminada":true,"placa18":{"id":255029,"codigo":"P602","descripcion":"Melamina Trupan MDF18mm Terracota S.Mate 275x183","espesor":18},"fondoModulo":{"id":255032,"codigo":"P605","descripcion":"Fibroplus MDF 5.5mm Terracota S.Mate 275x183","espesor":5.5},"fondoCajon5":{"id":255032,"codigo":"P605","descripcion":"Fibroplus MDF 5.5mm Terracota S.Mate 275x183","espesor":5.5},"fondoCajon15":null,"tapacanto":{"id":259869,"codigo":"T357","descripcion":"Pvc Terracota 22x0.45 mm","espesor":null}}]},{"material":"Blanco Egger","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Blanco W954 ST14 · Egger · MDF","predeterminada":true,"placa18":{"id":243262,"codigo":"P404","descripcion":"Melamina Egger Mdf 18mm Blanco W954 ST14","espesor":18},"fondoModulo":{"id":243264,"codigo":"P406","descripcion":"Fibroplus Egger Aglo 6mm Blanco W954 ST14","espesor":6},"fondoCajon5":{"id":243264,"codigo":"P406","descripcion":"Fibroplus Egger Aglo 6mm Blanco W954 ST14","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242751,"codigo":"T240","descripcion":"Blanco 22x0.45 Rehau","espesor":null}}]},{"material":"Hickory","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Hickory Natural H3730 ST10 · Egger · MDF","predeterminada":true,"placa18":{"id":243327,"codigo":"P469","descripcion":"Melamina Egger Mdf 18mm Hickory Natural H3730 ST10","espesor":18},"fondoModulo":{"id":243338,"codigo":"P480","descripcion":"Fibroplus Egger Aglo 6 Hickory Natural H3730 ST10","espesor":6},"fondoCajon5":{"id":243338,"codigo":"P480","descripcion":"Fibroplus Egger Aglo 6 Hickory Natural H3730 ST10","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242676,"codigo":"T165","descripcion":"Hickory Nat. 22x045 H3730 ST10","espesor":null}}]}]}</script>
 <script>
 /* =====================================================================
    MOTOR DE DESPIECE — port a JavaScript puro (navegador / Node)
@@ -1146,15 +1180,22 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   function fondoDe_(cat) { return cat.esNicho ? FONDO_SIN_PUERTA : FONDO_CON_PUERTA; }
 
   /* ---------- Fórmulas por pieza ---------- */
-  function calcBase(h, largoMod, prof, esNicho, fondo) {
+  // Dos formas de armar: base entre los laterales (la de siempre) o laterales apoyados sobre la base (latSobreBase, se elige por módulo).
+  // Sobre la base: la base —y el techo, si el módulo lo tiene— toman todo el ancho (L) y muestran sus puntas (llevan canto).
+  // Cada lateral pierde el espesor de la base (H − 18) o de base y techo (H − 36), y las puntas que quedan tapadas van sin canto.
+  // Los parantes y los estantes no cambian: siguen entre los laterales. (Confirmado por Fran, 23/12/26)
+  function calcBase(h, largoMod, prof, esNicho, fondo, latSobreBase) {
     const ancho = esNicho ? (prof - fondo) : (prof - E - fondo);
+    if (latSobreBase) return { pieza: 'Base', largo: r2(largoMod), ancho: r2(ancho), espesor: E, tapacanto: '1 en Largo, 2 en Ancho', _obs: 'Todo el ancho: los laterales apoyan encima' };
     return { pieza: 'Base', largo: r2(largoMod - 2 * E), ancho: r2(ancho), espesor: E, tapacanto: '1 en Largo' };
   }
-  function calcTecho(h, largoMod, prof, esNicho, fondo) {
-    return Object.assign({}, calcBase(h, largoMod, prof, esNicho, fondo), { pieza: 'Techo' });
+  function calcTecho(h, largoMod, prof, esNicho, fondo, latSobreBase) {
+    return Object.assign({}, calcBase(h, largoMod, prof, esNicho, fondo, latSobreBase), { pieza: 'Techo' }, latSobreBase ? { _obs: 'Todo el ancho: apoya sobre los laterales' } : {});
   }
-  function calcLateral(h, largoMod, prof, esNicho, fondo) {
+  function calcLateral(h, largoMod, prof, esNicho, fondo, latSobreBase, tieneTecho) {
     const ancho = esNicho ? (prof - fondo) : (prof - E - fondo);
+    if (latSobreBase && tieneTecho) return { pieza: 'Lateral', largo: r2(h - 2 * E), ancho: r2(ancho), espesor: E, tapacanto: '1 en Largo', _obs: 'Va entre la base y el techo' };
+    if (latSobreBase) return { pieza: 'Lateral', largo: r2(h - E), ancho: r2(ancho), espesor: E, tapacanto: '1 en Largo, 1 en Ancho', _obs: 'Apoya sobre la base' };
     return { pieza: 'Lateral', largo: r2(h), ancho: r2(ancho), espesor: E, tapacanto: '1 en Largo, 2 en Ancho' };
   }
   function calcFondoModulo(h, largoMod, fondo) {
@@ -1201,11 +1242,13 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     calc.tipoApertura = p.tipoApertura || '';
     calc.cierreSuave = p.cierreSuave === true;
     calc.push = p.push === true;
+    if (p.aConfirmar) calc._obs = 'MEDIDA A CONFIRMAR';
     calc.cantidad = p.cantidad || 1;
     return calc;
   }
   function explotarCajon_(c) {
     const esp = c.espesorFondo;
+    if (!esp) throw new Error('falta elegir el fondo (5 o 15).');
     if (esp !== 5 && esp !== 15) throw new Error('espesor de fondo inválido (' + c.espesorFondo + '); tiene que ser 5 o 15.');
     const restaFrenteAncho = (esp === 15) ? 30 : 20;
     const restaFondoAncho = (esp === 15) ? 2 * E : E;
@@ -1216,13 +1259,14 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const conRegla = (c.corteFrente === 'Puerta2' || c.corteFrente === 'Puerta32');
     const offFrente = conRegla ? PUERTA_OFFSETS[c.corteFrente] : 0;
     const offFrenteAncho = conRegla ? -3 : 0;
-    return [
-      { pieza: 'Lateral de cajón', largo: r2(c.profCajon), ancho: r2(c.hCajon), espesor: E, cantidad: 2, tapacanto: '2 en Ancho', _tipo: 'Cajón' },
+    const piezas = [
+      { pieza: 'Lateral de cajón', largo: r2(c.profCajon), ancho: r2(c.hCajon), espesor: E, cantidad: 2, tapacanto: '2 en Largo', _tipo: 'Cajón' },   // canto arriba y abajo (Fran, 23/12/26); antes iba en las puntas
       { pieza: 'Trasera', largo: frenteLargo, ancho: frenteAncho, espesor: E, cantidad: 2, tapacanto: '2 en Largo', _tipo: 'Cajón' },
       { pieza: 'Fondo de cajón', largo: r2(c.profCajon), ancho: r2(c.largoCajon - restaFondoAncho), espesor: esp, cantidad: 1, tapacanto: 'Ninguno', _tipo: 'Cajón' },
       { pieza: 'Frente Cajón', largo: r2(c.largoPlacaTirador + offFrente), ancho: r2(c.anchoPlacaTirador + offFrenteAncho), espesor: E, cantidad: 1,
         tapacanto: '2 en Largo, 2 en Ancho', _tipo: 'Cajón', _rol: 'Frente' },
     ];
+    return c.interno ? piezas.filter(p => p.pieza !== 'Frente Cajón') : piezas;   // el cajón interno no lleva frente a la vista
   }
 
   /* ---------- Material ---------- */
@@ -1240,7 +1284,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     return proy.materialProyecto || '';
   }
   function armarFila_(modulo, calc, overrides, proy, cat) {
-    return {
+    return laquear_({
       idModulo: modulo.idModulo,
       tipo: calc._tipo || modulo.tipo,
       pieza: calc.pieza,
@@ -1256,7 +1300,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       material: resolverMaterial_(modulo, calc, overrides, proy, cat),
       tapacanto: calc.tapacanto,
       observaciones: calc._obs || '',
-    };
+    });
   }
 
   /* ---------- Explosión de un módulo ---------- */
@@ -1270,9 +1314,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const filas = [];
     const push = (calc) => filas.push(armarFila_(modulo, calc, overrides, proy, cat));
 
-    push(calcBase(h, largo, prof, cat.esNicho, fondo));
-    if (cat.tieneTecho) push(calcTecho(h, largo, prof, cat.esNicho, fondo));
-    { const c = calcLateral(h, largo, prof, cat.esNicho, fondo); c._cant = 2; push(c); }
+    push(calcBase(h, largo, prof, cat.esNicho, fondo, modulo.latSobreBase));
+    if (cat.tieneTecho) push(calcTecho(h, largo, prof, cat.esNicho, fondo, modulo.latSobreBase));
+    { const c = calcLateral(h, largo, prof, cat.esNicho, fondo, modulo.latSobreBase, cat.tieneTecho); c._cant = 2; push(c); }
     if (modulo.conFondo) push(calcFondoModulo(h, largo, fondo));
     if (cat.paranteBase > 0) { const c = calcParante(h, largo); c._cant = cat.paranteBase; push(c); }
     if (cat.paranteOpcional && modulo.cantParantesExtras > 0) { const c = calcParante(h, largo); c._cant = modulo.cantParantesExtras; push(c); }
@@ -1318,6 +1362,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       materialPredeterminado: r.material || '',
       cantEstantesFijos: num(r.eFijo), cantEstantesMoviles: num(r.eMovil), cantParantesExtras: num(r.pteExtra),
       conFondo: r.fondo !== false,
+      latSobreBase: r.latSobreBase === true,   // los laterales apoyan sobre la base (si no, la base va entre los laterales)
       puertasHechas: r.puertasHechas === true,   // las puertas ya están hechas: no entran al despiece
       // piezas que se cortan en el taller: [{pieza, cantidad}] (cantidad 0 = todas las unidades). No van a la Lista de Corte ni al proveedor.
       cortesTaller: (Array.isArray(r.cortesTaller) ? r.cortesTaller : []).map(x => (x && typeof x === 'object') ? { pieza: str(x.pieza).trim(), cantidad: num(x.cantidad) > 0 ? num(x.cantidad) : 0 } : { pieza: str(x).trim(), cantidad: 0 }).filter(x => x.pieza),
@@ -1329,12 +1374,51 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     (d.cajones || []).filter(r => str(r.idModulo) !== '').forEach(r => {
       const id = str(r.idModulo).trim();
       const c = { hCajon: num(r.h), largoCajon: num(r.l), profCajon: num(r.p), espesorFondo: num(r.fondo),
-                  largoPlacaTirador: num(r.lPlaca), anchoPlacaTirador: num(r.aPlaca), corteFrente: str(r.corte).trim() };
+                  largoPlacaTirador: num(r.lPlaca), anchoPlacaTirador: num(r.aPlaca), corteFrente: str(r.corte).trim(),
+                  corredera: str(r.corredera), interno: r.interno === true };
       if (!map.has(id)) map.set(id, []);
       map.get(id).push(c);
     });
     return map;
   }
+  /* ---------- Reglas del taller (Seba, 23/12/26) ---------- */
+  const CORREDERAS = { telescopica: { nombre: 'Telescópica con cierre suave', corto: 'telescópica', resta: 63, libre: 20, fondo: 5 }, oculta: { nombre: 'Oculta', corto: 'oculta', resta: 49, libre: 3 } };
+  // Alto del lateral del cajón según el alto del frente (150 → 100, 200 y 250 → 150, 300 → 200, 350 → 250, 400 → 300).
+  function altoLateralCajon(frente) { const f = num(frente), t = [[400, 300], [350, 250], [300, 200], [200, 150], [150, 100]].find(x => f >= x[0]); return t ? t[1] : null; }
+  // Corredera (y largo del lateral) que entra según la profundidad del módulo, con la puerta incluida.
+  function largoCorredera(p) { const v = num(p); return v >= 600 ? 500 : v >= 500 ? 400 : v >= 400 ? 300 : null; }
+  function sugerirCajon(modulo, cajon, correderaProyecto) {
+    const c = CORREDERAS[cajon.corredera || correderaProyecto], L = num(modulo && modulo.l), out = {};
+    if (c && L > 0) out.l = L - c.resta - (cajon.interno === true ? num(cajon.reduce) : 0);
+    if (c && modulo && largoCorredera(modulo.p)) out.p = largoCorredera(modulo.p);
+    if (c && c.fondo) out.fondo = c.fondo;
+    if (cajon.interno !== true) { if (L > 0) out.aPlaca = L; const h = altoLateralCajon(cajon.lPlaca); if (h) out.h = h; }
+    return out;
+  }
+  const ALTO_COLUMNA_2P = 1500, LARGO_MAX_PISO = 2550;
+  function bisagrasDe(alto, ancho, abatible) {
+    if (abatible) return ancho > 600 ? 3 : 2;
+    return (alto <= 900 ? 2 : alto <= 1400 ? 3 : alto <= 1800 ? 4 : alto <= 2200 ? 5 : 6) + (ancho > 600 ? 1 : 0);
+  }
+  // Herrajes del proyecto: bisagras (separadas por push, cierre suave o común), pistones y correderas por tipo y largo.
+  function herrajes(d) {
+    const tot = new Map(), sumar = (nombre, n, id) => { if (!(n > 0)) return; if (!tot.has(nombre)) tot.set(nombre, { nombre, cantidad: 0, modulos: {} }); const t = tot.get(nombre); t.cantidad += n; t.modulos[id] = (t.modulos[id] || 0) + n; };
+    const puertas = leerPuertas_(d), cajones = leerCajones_(d), gral = str((d.proyecto || {}).corredera);
+    leerModulos_(d).forEach(m => {
+      if (!m.puertasHechas) (puertas.get(m.idModulo) || []).forEach(p => {
+        let c; try { c = explotarPuerta_(p, m.h, m.largo); } catch (e) { return; }
+        if (!(c.largo > 0 && c.ancho > 0)) return;
+        const ab = m.tipo === 'Alacena Abatible', n = c.cantidad || 1;
+        sumar('Bisagra ' + (p.push ? 'push' : p.cierreSuave ? 'cierre suave' : 'común'), bisagrasDe(c.largo, c.ancho, ab) * n, m.idModulo);
+        if (ab) sumar('Pistón', 2 * n, m.idModulo);
+      });
+      (cajones.get(m.idModulo) || []).forEach(c => { const k = CORREDERAS[c.corredera || gral]; sumar('Par de correderas ' + (k ? k.corto : 'sin elegir') + (c.profCajon > 0 ? ' de ' + c.profCajon : ''), 1, m.idModulo); });
+    });
+    return Array.from(tot.values()).sort((a, b) => a.nombre < b.nombre ? -1 : 1);
+  }
+  // Colores laqueados: MDF crudo, sin tapacanto. La app dice cuáles son (salen de la tabla de equivalencias).
+  let esLaqueado_ = () => false;
+  function laquear_(f) { if (f.material && esLaqueado_(f.material)) { f.tapacanto = 'Ninguno'; f.observaciones = [f.observaciones, 'MDF crudo, para laquear'].filter(Boolean).join(' · '); } return f; }
   function esCorteConOffsetFijo_(corte) { return Object.prototype.hasOwnProperty.call(PUERTA_OFFSETS, corte); }
   function normModalidad_(m) {
     const t = str(m).trim();
@@ -1357,6 +1441,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         cantidad: (modalidad === 'Simetrica' && esCorteConOffsetFijo_(corte)) ? 2 : (modalidad === 'Completa' && esCorteConOffsetFijo_(corte)) ? 1 : (num(r.cant) || 1),
         anchoPuerta: Number(r.ancho),
         largoManual: num(r.largo) || 0,
+        aConfirmar: r.aConfirmar === true,
       };
       if (!map.has(id)) map.set(id, []);
       map.get(id).push(p);
@@ -1405,13 +1490,14 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     });
     return { porModulo, sueltas, cubiertos, cubiertosPiso };
   }
-  function filaDePiezaSuelta_(p, proy) {
-    return {
+  // Sin color propio, la pieza suelta toma el de su módulo; si el módulo no tiene, el general del proyecto.
+  function filaDePiezaSuelta_(p, proy, modulo) {
+    return laquear_({
       idModulo: p.idModulo || '-', tipo: p.categoria, pieza: p.pieza, cortePuerta: '', tipoApertura: '',
       categoria: p.categoria, cantidad: p.cantidad, largo: p.largo, ancho: p.ancho, espesor: p.espesor,
-      material: p.material || proy.materialProyecto || '', tapacanto: p.tapacanto, observaciones: p.observaciones,
+      material: p.material || (modulo && modulo.materialPredeterminado) || proy.materialProyecto || '', tapacanto: p.tapacanto, observaciones: p.observaciones,
       _suelta: true,
-    };
+    });
   }
   function parseIdCatalogo_(valor) {
     const texto = str(valor).trim();
@@ -1518,16 +1604,21 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       catch (e) { av(e.message, { codigo: 'modulo-invalido', idModulo: m.idModulo, tabla: 'modulos' }); return; }
       const cat = CATALOGO[m.tipo];
 
-      if (cat.cajonera) {
-        idsCajonesVinculados.add(m.idModulo);
-        const lista = cajones.get(m.idModulo) || [];
-        if (lista.length === 0) av('Módulo ' + m.idModulo + ' (Cajonera): no tiene cajones cargados.', { codigo: 'cajonera-sin-cajones', idModulo: m.idModulo, tabla: 'modulos' });
+      {
+        if (cat.cajonera) idsCajonesVinculados.add(m.idModulo);
+        // En una cajonera entran todos; en cualquier otro módulo, los marcados como internos (los demás salen en una sección aparte, con aviso).
+        const lista = (cajones.get(m.idModulo) || []).filter(c => cat.cajonera || c.interno);
+        if (cat.cajonera && lista.length === 0) av('Módulo ' + m.idModulo + ' (Cajonera): no tiene cajones cargados.', { codigo: 'cajonera-sin-cajones', idModulo: m.idModulo, tabla: 'modulos' });
         lista.forEach((c, i) => {
           if (c.hCajon < H_MIN_CAJON) {
             av('Módulo ' + m.idModulo + ', cajón ' + (i + 1) + ': H de Cajón (' + c.hCajon +
                          'mm) está por debajo del mínimo funcional de ' + H_MIN_CAJON + 'mm.', { codigo: 'cajon-bajo', idModulo: m.idModulo, tabla: 'cajones' });
           }
-          if (c.corteFrente !== 'Puerta2' && c.corteFrente !== 'Puerta32') {
+          const largoMax = largoCorredera(m.profundidad);
+          if (c.profCajon > 0 && m.profundidad > 0 && [300, 400, 500].indexOf(c.profCajon) >= 0 && c.profCajon > (largoMax || 0)) {
+            av('Módulo ' + m.idModulo + ', cajón ' + (i + 1) + ': la corredera de ' + c.profCajon + ' necesita un módulo de ' + (c.profCajon + 100) + ' de profundidad, y este tiene ' + m.profundidad + '.', { codigo: 'corredera-larga', idModulo: m.idModulo, tabla: 'cajones' });
+          }
+          if (!c.interno && c.corteFrente !== 'Puerta2' && c.corteFrente !== 'Puerta32') {
             av('Módulo ' + m.idModulo + ', cajón ' + (i + 1) + ': el frente no tiene regla (Puerta2 o Puerta32): sale a la medida cargada, sin el juego de 2 o 32 mm en el alto ni los 3 mm en el ancho.', { codigo: 'frente-sin-regla', idModulo: m.idModulo, tabla: 'cajones' });
           }
           try { explotarCajon_(c).forEach(calc => filas.push(armarFila_(m, calc, overrides, proy, cat))); }
@@ -1550,7 +1641,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       filas.forEach(f => revisarMedidas(f, f.cortePuerta ? 'puertas' : (/cajón/i.test(String(f.pieza)) ? 'cajones' : 'modulos')));
 
       // Puerta con apertura Perfil L: tiene que haber un perfil L cargado para este módulo (propio o cubierto por el de otro módulo).
-      const cajonPerfilL = (cajones.get(m.idModulo) || []).some(c => c.corteFrente === 'Puerta32');
+      const cajonPerfilL = (cajones.get(m.idModulo) || []).some(c => !c.interno && c.corteFrente === 'Puerta32');
       if (listaPuertas.some(p => esPerfilL_(p.tipoApertura)) || cajonPerfilL) {
         const propios = (piezasSueltas.porModulo.get(m.idModulo) || []).filter(p => esPerfilL_(p.categoria));
         if (!propios.length && !piezasSueltas.cubiertos.has(m.idModulo)) {
@@ -1566,13 +1657,25 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         }
       }
 
+      const pisoPropio = (piezasSueltas.porModulo.get(m.idModulo) || []).some(p => esPisoAplicado_(p.categoria)) || piezasSueltas.cubiertosPiso.has(m.idModulo);
+      listaPuertas.forEach((p, i) => {
+        const q = 'Módulo ' + m.idModulo + ', puerta ' + (i + 1) + ': ', meta = { codigo: 'puerta-tipo', idModulo: m.idModulo, tabla: 'puertas' }, fijo = esCorteConOffsetFijo_(p.cortePuerta);
+        if (p.aConfirmar) av(q + 'tiene la medida a confirmar. No la mandes a cortar hasta sacarle esa marca.', { codigo: 'a-confirmar', idModulo: m.idModulo, tabla: 'puertas' });
+        if (!fijo) return;
+        if ((esAperturaPiso_(p.tipoApertura) || pisoPropio) && p.cortePuerta !== 'Puerta18') av(q + 'el módulo lleva piso aplicado, pero la puerta es ' + p.cortePuerta + '. Con piso va Puerta18.', meta);
+        else if (p.cortePuerta === 'Puerta18' && !esAperturaPiso_(p.tipoApertura) && !pisoPropio) av(q + 'es Puerta18, que tapa un piso aplicado, pero este módulo (' + m.tipo + ') no tiene piso.', meta);
+        else if (esPerfilL_(p.tipoApertura) && p.cortePuerta !== 'Puerta32') av(q + 'abre con Perfil L, pero es ' + p.cortePuerta + '. Con Perfil L va Puerta32.', meta);
+      });
+      if (m.tipo === 'Columna' && m.h >= ALTO_COLUMNA_2P && !(m.cantParantesExtras > 0)) av('Módulo ' + m.idModulo + ': es una columna de ' + m.h + ' de alto y tiene un solo parante. Desde ' + ALTO_COLUMNA_2P + ' lleva un segundo, abajo, sobre la base.', { codigo: 'columna-parante', idModulo: m.idModulo, tabla: 'modulos' });
+      (piezasSueltas.porModulo.get(m.idModulo) || []).filter(p => esPisoAplicado_(p.categoria) && p.largo > LARGO_MAX_PISO).forEach(p => av('Módulo ' + m.idModulo + ': el piso aplicado mide ' + p.largo + ' y el máximo de una pieza es ' + LARGO_MAX_PISO + '. Partilo donde se juntan dos módulos.', { codigo: 'piso-largo', idModulo: m.idModulo, tabla: 'sueltas', pieza: 'Pisos' }));
+
       const nombresYaGenerados = new Set(filas.map(f => String(f.pieza).trim().toLowerCase()));
       (piezasSueltas.porModulo.get(m.idModulo) || []).forEach(p => {
         if (nombresYaGenerados.has(String(p.pieza).trim().toLowerCase())) {
           av('Módulo ' + m.idModulo + ': la pieza "' + p.pieza + '" está cargada en Piezas Sueltas y además la calcula el motor, ' +
                        'así que va a salir DOS veces. Si querés reemplazar la calculada, poné en 0 su cantidad en el módulo.', { codigo: 'suelta-duplicada', idModulo: m.idModulo, tabla: 'sueltas' });
         }
-        const fs = filaDePiezaSuelta_(p, proy);
+        const fs = filaDePiezaSuelta_(p, proy, m);
         revisarMedidas(fs, 'sueltas');
         filas.push(fs);
       });
@@ -1594,6 +1697,15 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       (r, n) => 'La pieza suelta "' + str(r.categoria).trim() + '"' + (str(r.idModulo).trim() ? ' del módulo ' + str(r.idModulo).trim() : '') + ' está cargada ' + n + ' veces idéntica (' + (num(r.l) || '—') + ' × ' + (num(r.a) || '—') + '). Si hacen falta varias, usá “Cant.” en una sola fila.',
       r => ({ codigo: 'suelta-repetida', idModulo: str(r.idModulo).trim(), tabla: 'sueltas', pieza: str(r.categoria).trim() }));
 
+    { const sinTipo = (d.sueltas || []).filter(x => !str(x.categoria).trim() && (num(x.l) > 0 || num(x.a) > 0)); sinTipo.forEach(x => av('Hay una pieza suelta de ' + (num(x.l) || '?') + ' × ' + (num(x.a) || '?') + (str(x.idModulo).trim() ? ' en ' + str(x.idModulo).trim() : '') + ' sin Tipo de Pieza: hasta que lo elijas, no entra en el despiece.', { codigo: 'suelta-sin-tipo', idModulo: str(x.idModulo).trim(), tabla: 'sueltas' })); }
+    // Largo y ancho cruzados: dos piezas sueltas del mismo tipo con las medidas dadas vuelta.
+    { const V = (d.sueltas || []).filter(x => str(x.categoria).trim() && num(x.l) > 0 && num(x.a) > 0 && num(x.l) !== num(x.a) && !esPerfilL_(x.categoria)), dichas = new Set();
+      V.forEach((x, i) => { const y = V.find((z, j) => j > i && str(z.categoria).trim().toLowerCase() === str(x.categoria).trim().toLowerCase() && num(z.l) === num(x.a) && num(z.a) === num(x.l)); const k = y && [str(x.categoria).trim(), num(x.l), num(x.a)].join('|'); if (!y || dichas.has(k)) return; dichas.add(k);
+        av('Hay dos piezas “' + str(x.categoria).trim() + '” con el largo y el ancho dados vuelta: ' + num(x.l) + ' × ' + num(x.a) + (str(x.idModulo).trim() ? ' en ' + str(x.idModulo).trim() : '') + ' y ' + num(y.l) + ' × ' + num(y.a) + (str(y.idModulo).trim() ? ' en ' + str(y.idModulo).trim() : '') + '. Revisá cuál está bien.', { codigo: 'medida-cruzada', idModulo: str(y.idModulo).trim(), tabla: 'sueltas', pieza: str(x.categoria).trim() }); }); }
+    if (proy.materialProyecto && str((d.proyecto || {}).modoMaterial) !== 'Mixto') { const sin = modulos.filter(m => m.tipo && !str(m.materialPredeterminado).trim()).map(m => m.idModulo);
+      if (sin.length) av((sin.length === 1 ? 'El módulo ' + sin[0] + ' no tiene color propio y toma' : sin.length + ' módulos no tienen color propio y toman') + ' el del proyecto (' + proy.materialProyecto + ')' + (sin.length > 1 ? ': ' + sin.slice(0, 12).join(', ') + (sin.length > 12 ? '…' : '') : '') + '.', { codigo: 'color-general', tabla: 'modulos' }); }
+    if (!CORREDERAS[str((d.proyecto || {}).corredera)]) { let n = 0; cajones.forEach(l => l.forEach(c => { if (!CORREDERAS[c.corredera]) n++; })); if (n) av('Falta elegir la corredera de ' + (n === 1 ? 'un cajón' : n + ' cajones') + ' (telescópica u oculta). Se elige una vez en Proyecto, o en cada cajón.', { codigo: 'sin-corredera', tabla: 'proyecto' }); }
+
     const porCategoria = new Map();
     piezasSueltas.sueltas.forEach(p => {
       if (!porCategoria.has(p.categoria)) porCategoria.set(p.categoria, []);
@@ -1610,8 +1722,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       }
     });
 
-    cajones.forEach((lista, id) => {
+    cajones.forEach((todos, id) => {
       if (idsCajonesVinculados.has(id)) return;
+      const lista = todos.filter(c => !(c.interno && idsVistos.has(id))); if (!lista.length) return;
       const idMostrado = id || '(sin ID Módulo)';
       const categoria = 'Cajón sin vincular a una Cajonera — ' + idMostrado;
       if (!porCategoria.has(categoria)) porCategoria.set(categoria, []);
@@ -1798,7 +1911,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       if (!vistos.has(clave)) {
         const tap = parseTapacanto_(f.tapacanto);
         vistos.set(clave, { nombre, largo: f.largo, ancho: f.ancho, espesor: f.espesor,
-                            tapLargo: tap.largo, tapAncho: tap.ancho, cantidad: cant });
+                            tapLargo: tap.largo, tapAncho: tap.ancho, cantidad: cant, material: f.material || '' });
       } else vistos.get(clave).cantidad += cant;
     };
     try { explotarModulo(m, overrides, proy).forEach(agregar); } catch (e) { /* ya se avisa en generar */ }
@@ -1814,10 +1927,13 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   // Variantes + piezas sueltas (mismo criterio que variantesParaTapacantos_ del trigger)
   function variantesParaTapacantos(d, idModulo) {
     const out = idModulo ? variantesPiezaDeModulo(d, idModulo) : [];
+    const matMod = str(((d.modulos || []).find(x => str(x.id).trim() === idModulo) || {}).material).trim();
     (d.sueltas || []).filter(r => (str(r.descripcion) !== '' || str(r.categoria) !== '') && str(r.idModulo).trim() === (idModulo || '')).forEach(r => {
       const f = { categoria: str(r.categoria || 'Sin categoría').trim(), pieza: (str(r.descripcion).trim() || str(r.categoria).trim()) };
       out.push({ nombre: nombrePiezaSuelta_(f), largo: num(r.l) || 0, ancho: esPerfilL_(r.categoria) ? PERFIL_L_ANCHO : (num(r.a) || 0), espesor: num(r.e) || E,
-                 tapLargo: esPerfilL_(r.categoria) ? PERFIL_L_TC_LARGO : (num(r.tcl) || 0), tapAncho: esPerfilL_(r.categoria) ? 0 : (num(r.tca) || 0), cantidad: num(r.cant) || 1 });
+                 tapLargo: esPerfilL_(r.categoria) ? PERFIL_L_TC_LARGO : (num(r.tcl) || 0), tapAncho: esPerfilL_(r.categoria) ? 0 : (num(r.tca) || 0), cantidad: num(r.cant) || 1,
+                 material: str(r.material).trim() || (idModulo && matMod) || str((d.proyecto || {}).materialProyecto).trim() });
+      { const u = out[out.length - 1]; if (esLaqueado_(u.material)) { u.tapLargo = 0; u.tapAncho = 0; } }
     });
     return out;
   }
@@ -1875,6 +1991,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     CATALOGO, PUERTA_OFFSETS, ESPESORES_FONDO_CAJON, H_MIN_CAJON, E,
     generar, variantesPiezaDeModulo, variantesParaTapacantos, nombresPiezasDeModulo, siguienteId, validarTapacanto,
     calcularAnchoSimetrico_, parseTapacanto_, PERFIL_L_ANCHO, PERFIL_L_TC_LARGO, esPerfilL_, esPisoAplicado_, esAperturaPiso_,
+    CORREDERAS, sugerirCajon, altoLateralCajon, largoCorredera, bisagrasDe, herrajes, ALTO_COLUMNA_2P, LARGO_MAX_PISO,
+    setLaqueado: (fn) => { esLaqueado_ = fn; },
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Motor = api;
@@ -1925,19 +2043,12 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     ],
     materiales: [],
     tiposPuerta: ['Perfil L', 'Con manija', 'Piso aplicado', 'Abatible', 'c·Buña'],
-    categoriasSueltas: ['Perfil L', 'Aplicados', 'Ajustes', 'Otros', 'Pisos'],
+    categoriasSueltas: ['Perfil L', 'Aplicados', 'Ajustes', 'Panel fijo', 'Tapa', 'Otros', 'Pisos'],
     // Módulos tipo: plantillas de carga. Los de acá son ejemplos editables; los propios se agregan con “Guardar como tipo”.
     // cajones: dl / dlPlaca = diferencia respecto del L del módulo, para que escalen cuando cambia el ancho.
-    modulosTipo: [
-      { nombre: 'Bajo 2 puertas', modulo: { tipo: 'Bajos', h: 720, l: '', p: 560, material: '', eMovil: 0, eFijo: 0, pteExtra: 0, fondo: true, observaciones: '' },
-        puertas: [{ cant: 2, corte: 'Puerta32', modalidad: 'Simetrica', largo: '', ancho: '', tipo: '' }], cajones: [] },
-      { nombre: 'Bajo 1 puerta', modulo: { tipo: 'Bajos', h: 720, l: '', p: 560, material: '', eMovil: 0, eFijo: 0, pteExtra: 0, fondo: true, observaciones: '' },
-        puertas: [{ cant: 1, corte: 'Puerta32', modalidad: 'Manual', largo: '', ancho: '', tipo: '' }], cajones: [] },
-      { nombre: 'Alacena 2 puertas', modulo: { tipo: 'Alacena', h: 700, l: '', p: 320, material: '', eMovil: 0, eFijo: 0, pteExtra: 0, fondo: true, observaciones: '' },
-        puertas: [{ cant: 2, corte: 'Puerta2', modalidad: 'Simetrica', largo: '', ancho: '', tipo: '' }], cajones: [] },
-      { nombre: 'Nicho abierto', modulo: { tipo: 'Nicho Abierto', h: 720, l: '', p: 560, material: '', eMovil: 0, eFijo: 0, pteExtra: 0, fondo: true, observaciones: '' },
-        puertas: [], cajones: [] },
-    ],
+    // Medidas usuales del taller (Seba, 23/12/26). El ancho se elige al crear; lo que queda vacío cambia siempre.
+    modulosTipo: [['Bajo', 'Bajos', 780, 600], ['Cajonera', 'Cajonera', 780, 600], ['Alacena', 'Alacena', '', 400], ['Columna', 'Columna', '', ''], ['Nicho abierto', 'Nicho Abierto', '', '']].map(([nombre, tipo, h, p]) => (
+      { nombre, modulo: { tipo, h, l: '', p, material: '', eMovil: 0, eFijo: 0, pteExtra: 0, fondo: true, observaciones: '' }, puertas: [], cajones: [] })),
   };
   function listasPorDefecto() {
     const g = lsJson(K_LISTAS, null);
@@ -1954,10 +2065,10 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   function nuevoProyecto(nombre) {
     return {
       version: VERSION_DATOS,
-      meta: { id: uid(), creado: new Date().toISOString(), modificado: new Date().toISOString(), archivo: '', sha: '', cantoPisos: true },
+      meta: { id: uid(), creado: new Date().toISOString(), modificado: new Date().toISOString(), archivo: '', sha: '', cantoPisos: true, cantoCajon: true, cantoTapa: true, reglas: 15 },
       listas: listasPorDefecto(),
       proyecto: { nombre: nombre || '', cliente: '', fecha: hoyISO(), fechaEntrega: '', modoMaterial: 'Uniforme', materialProyecto: '',
-                  materialInteriores: '', materialFrentesBajos: '', materialFrentesAlacenas: '', observaciones: '' },
+                  materialInteriores: '', materialFrentesBajos: '', materialFrentesAlacenas: '', corredera: '', zocalo: 100, mesada: 20, observaciones: '' },
       modulos: [], puertas: [], cajones: [], overrides: [], sueltas: [], tapacantos: [],
       cortadas: {},   // piezas marcadas como cortadas en la vista Taller: { clave: true }
     };
@@ -1995,10 +2106,28 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     // Pisos ya cargados sin tapacantos: 2 en largo y 2 en ancho. Se hace una sola vez por proyecto, así lo que se cambie después se respeta.
     if (faltaCantoPisos) out.sueltas = out.sueltas.map(r => (r && /^pisos?(\s+aplicados?)?$/i.test(String(r.categoria || '').trim()) && !Number(r.tcl) && !Number(r.tca)) ? Object.assign({}, r, { tcl: 2, tca: 2 }) : r);
     out.meta.cantoPisos = true;
+    // Lateral de cajón: el canto va arriba y abajo, no en las puntas. Las piezas ya cargadas para Dilegno se corrigen una sola vez por proyecto.
+    if (!(d.meta && d.meta.cantoCajon)) out.tapacantos = out.tapacantos.map(r => (r && /^lateral de caj[oó]n$/i.test(String(r.pieza || '').trim()) && Number(r.izq) && Number(r.der) && !Number(r.arr) && !Number(r.ab)) ? Object.assign({}, r, { arr: r.izq, ab: r.der, izq: 0, der: 0 }) : r);
+    out.meta.cantoCajon = true;
+    // Tapa (mesada de placa): canto en los cuatro lados. Una sola vez, y solo si la fila no tenía ninguno.
+    if (!(d.meta && d.meta.cantoTapa)) out.sueltas = out.sueltas.map(r => (r && /^tapas?$/i.test(String(r.categoria || '').trim()) && !Number(r.tcl) && !Number(r.tca)) ? Object.assign({}, r, { tcl: 2, tca: 2 }) : r);
+    out.meta.cantoTapa = true;
     // Puertas: la modalidad Simétrica siempre son 2 puertas (la cantidad ya no se carga).
     out.puertas = out.puertas.map(r => (r && /^sim[eé]trica$/i.test(String(r.modalidad || '').trim()) && Number(r.cant) !== 2) ? Object.assign({}, r, { cant: 2 }) : r);
     // Modalidad Completa = una sola hoja de ancho completo (L − 3 mm).
     out.puertas = out.puertas.map(r => (r && /^completa$/i.test(String(r.modalidad || '').trim()) && Number(r.cant) !== 1) ? Object.assign({}, r, { cant: 1 }) : r);
+    // Qué cambió al pasar un proyecto viejo a las reglas de hoy (se muestra una vez al abrirlo).
+    if (!(d.meta && d.meta.reglas >= 15)) {
+      const C = [], n = (k, f) => (Array.isArray(d[k]) ? d[k] : []).filter(x => x && f(x)).length, t = (x) => String(x === undefined || x === null ? '' : x).trim(), pl = (c, a, b) => c + ' ' + (c === 1 ? a : b);
+      if (!(d.meta && d.meta.cantoCajon) && n('cajones', x => t(x.idModulo))) C.push('El lateral de los cajones lleva canto arriba y abajo, y ya no en las puntas.');
+      const mat = new Map((d.modulos || []).filter(Boolean).map(m => [t(m.id), t(m.material)])), su = n('sueltas', x => t(x.categoria) && !t(x.material) && mat.get(t(x.idModulo)) && mat.get(t(x.idModulo)) !== t(d.proyecto.materialProyecto));
+      if (su) C.push(pl(su, 'pieza suelta sin color toma', 'piezas sueltas sin color toman') + ' el de su módulo, y ya no el del proyecto.');
+      const tapas = d.meta && d.meta.cantoTapa ? 0 : n('sueltas', x => /^tapas?$/i.test(t(x.categoria)) && !Number(x.tcl) && !Number(x.tca)); if (tapas) C.push(pl(tapas, 'tapa quedó', 'tapas quedaron') + ' con canto en los cuatro lados.');
+      const pisos = faltaCantoPisos ? n('sueltas', x => /^pisos?(\s+aplicados?)?$/i.test(t(x.categoria)) && !Number(x.tcl) && !Number(x.tca)) : 0; if (pisos) C.push(pl(pisos, 'piso quedó', 'pisos quedaron') + ' con canto en los cuatro lados.');
+      const sim = n('puertas', x => /^sim[eé]trica$/i.test(t(x.modalidad)) && Number(x.cant) !== 2); if (sim) C.push(pl(sim, 'fila de puertas simétricas pasó', 'filas de puertas simétricas pasaron') + ' a 2 puertas: revisá su ancho.');
+      out.meta.reglas = 15;
+      Object.defineProperty(out, '_cambios', { value: C, enumerable: false, configurable: true });
+    }
     if (!out.cortadas || typeof out.cortadas !== 'object' || Array.isArray(out.cortadas)) out.cortadas = {};
     if (!Array.isArray(out.listas.modulosTipo)) out.listas.modulosTipo = JSON.parse(JSON.stringify(LISTAS_BASE.modulosTipo));
     out.version = VERSION_DATOS;
@@ -2330,6 +2459,25 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     (arr || []).forEach(x => { if (!x) return; const n = String(x.nombre === undefined || x.nombre === null ? '' : x.nombre).trim(), k = n.toLowerCase(); if (n && !vistos.has(k)) { vistos.add(k); out.push({ nombre: n, codigo: String(x.codigo === undefined || x.codigo === null ? '' : x.codigo).trim() }); } });
     return out;
   }
+  // Equivalencia de un color con Dilegno: { material, noVa, placa, fina, cajon15, canto, por, fecha }; cada pieza es { id, codigo, descripcion }.
+  const claveColor = (t) => String(t === undefined || t === null ? '' : t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  function limpiarEquiv(arr) {
+    const pz = (p) => p && Number(p.id) > 0 ? { id: Number(p.id), codigo: String(p.codigo || '').trim(), descripcion: String(p.descripcion || '').replace(/\s+/g, ' ').trim() } : null;
+    const m = new Map();
+    (arr || []).forEach(x => {
+      const k = x && claveColor(x.material); if (!k) return;
+      const e = { material: String(x.material).trim(), noVa: x.noVa === true, laqueado: x.noVa === true && (x.laqueado === true || (x.laqueado === undefined && /^laca\b|laquead/.test(k))), placa: pz(x.placa), fina: pz(x.fina), cajon15: pz(x.cajon15), canto: pz(x.canto), por: String(x.por || ''), fecha: String(x.fecha || '') };
+      if (e.noVa || e.placa) m.set(k, e);
+    });
+    return Array.from(m.values());
+  }
+  // Las que completó Seba viajan dentro de la app y son el punto de partida; desde ahí, manda la lista guardada en GitHub.
+  function equivBase() {
+    try {
+      const j = leerJsonEmbebido('equivalencias-dilegno') || {};
+      return limpiarEquiv((j.materiales || []).map(m => { const o = (m.opciones || []).find(x => x.predeterminada) || (m.opciones || [])[0] || {}; return { material: m.material, noVa: m.noVaADilegno === true, placa: o.placa18, fina: o.fondoModulo, cajon15: o.fondoCajon15, canto: o.tapacanto, por: j.completadoPor, fecha: j.generado }; }));
+    } catch (e) { return []; }
+  }
   // Todo lo que se puede agregar desde “Listas” se comparte por GitHub: cada clave con su forma de limpiar y de identificar un elemento.
   const LISTAS_COMP = {
     materiales: { limpiar: limpiarLista, id: x => String(x).toLowerCase() },
@@ -2337,16 +2485,25 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     ambientes: { limpiar: limpiarAmbientes, id: x => String(x.nombre).toLowerCase() },
     tiposPuerta: { limpiar: limpiarLista, id: x => String(x).toLowerCase() },
     categoriasSueltas: { limpiar: limpiarLista, id: x => String(x).toLowerCase() },
+    equivalencias: { limpiar: limpiarEquiv, id: x => claveColor(x.material), nuevo: (a, b) => String(b.fecha) > String(a.fecha) ? b : a },   // si dos personas tocaron el mismo color, vale el cambio más reciente
   };
   function compBase() {
     return { materiales: MATERIALES_BASE.slice(), modulosTipo: JSON.parse(JSON.stringify(LISTAS_BASE.modulosTipo)), ambientes: JSON.parse(JSON.stringify(LISTAS_BASE.ambientes)),
-             tiposPuerta: LISTAS_BASE.tiposPuerta.slice(), categoriasSueltas: LISTAS_BASE.categoriasSueltas.slice(), sha: '', pendiente: false, origen: 'base' };
+             tiposPuerta: LISTAS_BASE.tiposPuerta.slice(), categoriasSueltas: LISTAS_BASE.categoriasSueltas.slice(), equivalencias: equivBase(), sha: '', pendiente: false, origen: 'base', mt2: true };
   }
   function compLeer() {
     const v = lsJson(K_COMP, null);
     const base = compBase();
     if (!v || !Array.isArray(v.materiales)) return base;
     Object.keys(LISTAS_COMP).forEach(k => { if (!Array.isArray(v[k])) v[k] = base[k]; });
+    // una sola vez: los módulos tipo de fábrica (medidas supuestas) se cambian por los del taller, y “Panel fijo” entra a los tipos de pieza
+    if (!v.mt2) {
+      const viejos = { 'bajo 2 puertas': 720, 'bajo 1 puerta': 720, 'alacena 2 puertas': 700, 'nicho abierto': 720 };
+      v.modulosTipo = v.modulosTipo.filter(x => !(x && x.modulo && viejos[String(x.nombre).toLowerCase()] === Number(x.modulo.h) && [560, 320].indexOf(Number(x.modulo.p)) >= 0));
+      const hay = new Set(v.modulosTipo.map(x => String(x.nombre).toLowerCase())); v.modulosTipo = base.modulosTipo.filter(x => !hay.has(x.nombre.toLowerCase())).concat(v.modulosTipo);
+      ['Panel fijo', 'Tapa'].forEach(n => { const re = n === 'Tapa' ? /^tapas?$/ : /^panel(es)? fijos?$/; if (!v.categoriasSueltas.some(x => re.test(claveColor(x)))) v.categoriasSueltas = v.categoriasSueltas.concat([n]); });
+      v.mt2 = true; v.pendiente = true; compGuardar(v);
+    }
     // una sola vez: los tipos de apertura que definen el corte de la puerta se suman a la lista que ya había
     if (!v.tp2) { v.tiposPuerta = unirTiposPuerta(v.tiposPuerta); v.tp2 = true; v.pendiente = true; compGuardar(v); }
     return v;
@@ -2407,7 +2564,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     let faltan = false;   // si el archivo es de una versión anterior y le faltan listas, se suben las locales
     Object.keys(LISTAS_COMP).forEach(k => { if (k === 'materiales') return; if (r[k]) nuevo[k] = r[k]; else { nuevo[k] = c[k]; faltan = true; } });
     if (r.version < 2) { nuevo.tiposPuerta = unirTiposPuerta(nuevo.tiposPuerta); faltan = true; }
-    nuevo.tp2 = true;
+    nuevo.tp2 = true; nuevo.mt2 = c.mt2;
     nuevo.base = idsDeListas(Object.assign({}, r, { materiales: r.materiales }));
     nuevo.pendiente = faltan;
     compGuardar(nuevo);
@@ -2426,6 +2583,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
           const ids = l.map(LISTAS_COMP[k].id);
           const baseIds = c.base && c.base[k] ? c.base[k] : null;   // lo que ya estaba en la última sincronización y falta acá, lo borré yo: no se vuelve a agregar
           const extra = remoto[k].filter(x => { const i = LISTAS_COMP[k].id(x); return ids.indexOf(i) < 0 && !(baseIds && baseIds.indexOf(i) >= 0); });
+          const elegir = LISTAS_COMP[k].nuevo;
+          if (elegir) l = l.map(x => { const y = remoto[k].find(z => LISTAS_COMP[k].id(z) === LISTAS_COMP[k].id(x)); const g = y ? elegir(x, y) : x; if (g !== x) unido = true; return g; });
           if (extra.length) { l = l.concat(extra); unido = true; }
         }
         listas[k] = l;
@@ -2434,7 +2593,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       if (remoto) cuerpo.sha = remoto.sha;
       try {
         const j = await gh('PUT', '/contents/' + encRuta(RUTA_LISTAS), cuerpo);
-        compGuardar(Object.assign({}, listas, { sha: j.content.sha, pendiente: false, origen: 'github', tp2: true, base: idsDeListas(listas) }));
+        compGuardar(Object.assign({}, listas, { sha: j.content.sha, pendiente: false, origen: 'github', tp2: true, mt2: true, base: idsDeListas(listas) }));
         return { ok: true, unido, nuevo: !remoto };
       } catch (e) {
         if ((e.status === 409 || e.status === 422) && intento === 0) { c = compLeer(); c.sha = ''; continue; }
@@ -2514,7 +2673,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const existentes = carpetasRespaldo(items), hoy = etiquetaRespaldo(new Date()).slice(0, 10);
       if (opciones.soloSiNoHayHoy && Object.keys(existentes).some(k => k.indexOf(hoy) === 0)) return { omitido: true };
       const carpeta = (c.carpeta || 'proyectos').replace(/^\/|\/$/g, '');
-      const origen = items.filter(e => !/^respaldos\//.test(e.path) && (e.path.indexOf(carpeta + '/') === 0 || e.path.indexOf('catalogo/') === 0 || e.path.indexOf('cortes/') === 0));
+      const origen = items.filter(e => !/^respaldos\//.test(e.path) && (e.path.indexOf(carpeta + '/') === 0 || e.path.indexOf('catalogo/') === 0 || e.path.indexOf('cortes/') === 0 || e.path.indexOf('comentarios/') === 0));
       if (!origen.length) return { omitido: true, vacio: true };
       const nombre = etiquetaRespaldo(new Date());
       const entradas = origen.map(e => ({ path: 'respaldos/' + nombre + '/' + e.path, mode: '100644', type: 'blob', sha: e.sha }));
@@ -2622,6 +2781,23 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     }
   }
 
+  /* ---------- Comentarios: comentarios/<proyecto>.json. Se suman sobre lo que haya en GitHub, así no se pisan entre personas. ---------- */
+  const rutaComentarios = (n) => 'comentarios/' + slug(n).toLowerCase() + '.json';
+  function parseComentarios(t) { try { const o = JSON.parse(t); return (o && Array.isArray(o.comentarios) ? o.comentarios : []).filter(x => x && x.texto); } catch (e) { return []; } }
+  async function ghComentarios(n) { const r = await ghLeerAux(rutaComentarios(n)); return r ? parseComentarios(r.texto) : []; }
+  async function sumarComentarios(n, nuevos, msg) {
+    const c = ghConfig();
+    for (let intento = 0; intento < 3; intento++) {
+      const r = await ghLeerAux(rutaComentarios(n)), prev = r ? parseComentarios(r.texto) : [], ids = new Set(prev.map(x => x.id));
+      const lista = prev.concat(nuevos.filter(x => !ids.has(x.id))).sort((a, b) => a.fecha < b.fecha ? -1 : 1);
+      const cuerpo = { message: msg + firma(), branch: c.branch, content: b64(JSON.stringify({ version: 1, proyecto: n, comentarios: lista }, null, 2)) }; if (r) cuerpo.sha = r.sha;
+      try { await gh('PUT', '/contents/' + encRuta(rutaComentarios(n)), cuerpo); return lista; }
+      catch (e) { if ((e.status === 409 || e.status === 422) && intento < 2) continue; throw e; }
+    }
+  }
+  function ghComentar(n, texto) { return sumarComentarios(n, [{ id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), por: nombreUsuario(), fecha: new Date().toISOString(), texto: String(texto).slice(0, 2000) }], 'Comentario: ' + n); }
+  async function ghComentariosMover(de, a) { if (rutaComentarios(de) === rutaComentarios(a)) return; const l = await ghComentarios(de); if (l.length) await sumarComentarios(a, l, 'Comentarios: ' + de + ' → ' + a); }
+
   /* ---------- Quién está editando un proyecto: bloqueos/<proyecto>.json ----------
      El que abre primero se queda con la edición; los demás lo ven en solo lectura. Mientras edita, renueva el aviso cada 2 minutos;
      si deja de renovarlo (cerró, se cayó la conexión) el bloqueo vence solo a los 5 minutos. */
@@ -2678,13 +2854,14 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
 
   root.Store = {
+    claveColor, compTexto: () => lsGet(K_COMP) || '',
     VERSION_DATOS, LISTAS_BASE, nuevoProyecto, migrar, indice, guardarLocal, cargarLocal, borrarLocal, ultimoId, localDisponible,
     guardarListasPorDefecto, slug, serializar, descargar,
     catalogoGuardar, catalogoCargarLocal, normalizarCatalogo, catalogoBuscar, catalogoSugerir, etiquetaCatalogo,
     get catalogo() { return catalogo; },
     ghConfig, ghGuardarConfig, ghListo, ghEmbebida, configAEnlace, configDeHash, catalogoAutomatico, ghListar, ghLeer, ghGuardar, ghHistorial, ghVersiones, ghGuardarVersion, ghLeerVersion, ghBorrarVersion, ghBorrar, ghTraerCatalogo, ghProbar, materialesCompartidos, materialesEstado, materialesGuardarLocal, tiposCompartidos, tiposGuardarLocal, listaCompartida, corteDeApertura, TIPOS_APERTURA, esCierreSuave, esHerraje, normPuerta, listaGuardarLocal, limpiarAmbientes, compEstado, compRestaurar, ghTraerListas, ghGuardarListas, limpiarLista,
     ghRespaldo, ghRespaldos, ghLeerBlob, ghLeerBlobProyecto, ghNombres, ghExistente, respaldoDelDiaHecho, marcarRespaldoDelDia, autoMinutos, setAutoMinutos,
-    nombreUsuario, setNombreUsuario, ghCondicional, parseCortes, ghLeerCortes, ghCambiarCortes, parseBloqueo, bloqueoVigente, ghLeerBloqueo, ghTomarEdicion, ghLatido, ghSoltarEdicion, rutaProyecto: rutaArchivo,
+    nombreUsuario, setNombreUsuario, ghCondicional, parseCortes, ghLeerCortes, ghCambiarCortes, ghComentarios, ghComentar, ghComentariosMover, parseBloqueo, bloqueoVigente, ghLeerBloqueo, ghTomarEdicion, ghLatido, ghSoltarEdicion, rutaProyecto: rutaArchivo,
   };
 })(window);
 
@@ -2743,6 +2920,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
   // ¿La placa sirve para una pieza de este espesor? Los fondos de 5, 6 y 7 mm son medidas de compensación (no el espesor real):
   // cualquier placa fina (hasta 7 mm, p. ej. la de 6 mm de Dilegno) les sirve. El fondo de cajón de 15 mm puede ir en la placa de 18.
+  // El catálogo trae mal el espesor de algunas placas finas (p. ej. P621 y P605 dicen 18): si la descripción lo aclara (“5.5mm”), manda la descripción.
+  function espesorReal(p) { const m = p && Number(p.tipo) === 0 && /(\d{1,2}(?:[.,]\d)?)\s?mm/i.exec(String(p.description || '')); return m ? Number(m[1].replace(',', '.')) : (p || {}).espesor; }
   function espesorOk(espPieza, espPlaca) {
     if (!(espPieza > 0) || typeof espPlaca !== 'number') return true;
     if (Math.abs(espPlaca - espPieza) < 1) return true;
@@ -2832,7 +3011,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const placa = cat.get(pid);
       if (!placa) { avisos.push('La placa ' + pid + ' no está en el catálogo cargado: no se exportó.'); return; }
       ['base', 'altura', 'espesor'].forEach(k => { if (typeof placa[k] !== 'number') sinDatosPlaca.add(k); });
-      if (!espesorOk(esp, placa.espesor)) {
+      if (!espesorOk(esp, espesorReal(placa))) {
         lista.forEach(it => { const k = it.f.pieza + '|' + esp + '|' + pid; if (!desparejas.has(k)) desparejas.set(k, '“' + it.f.pieza + '” (' + esp + ' mm) tiene la placa “' + (placa.description || pid) + '” de ' + placa.espesor + ' mm'); });
       }
       if (typeof placa.veta !== 'boolean') sinDatosPlaca.add('veta');
@@ -2888,7 +3067,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     return out;
   }
 
-  root.Dilegno = { espesorOk, descripciones, siglas, cantoRelleno, armar, zip, girar, idDe, cantos, mapa, LADOS, GRUPO };
+  root.Dilegno = { espesorOk, espesorReal, descripciones, siglas, cantoRelleno, armar, zip, girar, idDe, cantos, mapa, LADOS, GRUPO };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -3156,14 +3335,35 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   function idsModulos() { return D.modulos.map(m => String(m.id || '').trim()).filter(Boolean); }
   function moduloPorId(id) { return D.modulos.find(m => String(m.id).trim() === id); }
   function materialesConocidos() {
-    const s = new Set((D.listas.materiales || []).filter(Boolean));
+    const vistos = new Set(), s = { v: new Set(), add(x) { const k = St.claveColor(x); if (k && !vistos.has(k)) { vistos.add(k); this.v.add(x); } } };   // un color, una vez: manda cómo está escrito en la lista
     St.materialesCompartidos().forEach(x => s.add(x));
+    (D.listas.materiales || []).filter(Boolean).forEach(x => s.add(x));
     const p = D.proyecto;
     [p.materialProyecto, p.materialInteriores, p.materialFrentesBajos, p.materialFrentesAlacenas].forEach(x => x && s.add(x));
     D.modulos.forEach(m => m.material && s.add(m.material));
     D.sueltas.forEach(m => m.material && s.add(m.material));
     D.overrides.forEach(m => m.material && m.material !== 'Por defecto' && s.add(m.material));
-    return Array.from(s).sort((a, b) => a.localeCompare(b, 'es'));
+    return Array.from(s.v).sort((a, b) => a.localeCompare(b, 'es'));
+  }
+  // El mismo color escrito con otras mayúsculas, acentos o espacios queda con el nombre de la lista. Devuelve cuántos cambió.
+  function unificarColores(d) {
+    const m = new Map(); let n = 0;
+    St.materialesCompartidos().forEach(x => m.set(St.claveColor(x), x));
+    const uno = (o, k) => { const v = o && o[k]; if (!v || v === 'Por defecto') return; const c = St.claveColor(v); if (!c) return; if (!m.has(c)) m.set(c, String(v).trim().replace(/\s+/g, ' ')); if (m.get(c) !== v) { o[k] = m.get(c); n++; } };
+    ['materialProyecto', 'materialInteriores', 'materialFrentesBajos', 'materialFrentesAlacenas'].forEach(k => uno(d.proyecto, k));
+    [d.modulos, d.sueltas, d.overrides].forEach(l => l.forEach(x => uno(x, 'material')));
+    return n;
+  }
+  // Al abrir un proyecto armado con reglas anteriores, se muestra una vez qué cambió.
+  function mostrarCambios(d, nColores) {
+    const L = (d._cambios || []).slice(); d._cambios && (d._cambios.length = 0);
+    if (!L.length) { if (nColores) setTimeout(() => toast(nColores === 1 ? 'Un color quedó escrito como en la lista.' : nColores + ' colores quedaron escritos como en la lista.', 'ok'), 300); return; }
+    if (nColores) L.push(nColores === 1 ? 'Un color quedó escrito como en la lista.' : nColores + ' colores quedaron escritos como en la lista.');
+    if ( !(d.modulos.length || d.sueltas.length)) return;
+    const K = 'despiece:cambiosVistos', clave = d.meta.archivo || d.meta.id; let v = []; try { v = JSON.parse(localStorage.getItem(K) || '[]'); } catch (e) { v = []; }
+    if (v.indexOf(clave) >= 0) return;
+    try { localStorage.setItem(K, JSON.stringify(v.concat([clave]).slice(-200))); } catch (e) { /* se vuelve a mostrar la próxima */ }
+    dialogo('<h3>Qué cambió en este proyecto</h3><p class="hint">Se armó con reglas anteriores. La app lo puso al día:</p><ul class="cambios">' + L.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p class="hint">Si ya mandaste a cortar, comparalo con lo que pediste.</p><div class="pie-d"><button data-r="x" onclick="this.closest(\'dialog\').close()">Entendido</button></div>');
   }
   // Ambientes, tipos de puerta y tipos de pieza: listas compartidas (GitHub). Además de la lista, se ofrece lo que ya usa el proyecto abierto.
   function unicos(arr) { const v = new Set(), out = []; arr.forEach(x => { const s = String(x === undefined || x === null ? '' : x).trim(), k = s.toLowerCase(); if (s && !v.has(k)) { v.add(k); out.push(s); } }); return out; }
@@ -3344,6 +3544,19 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   let sinSel = false;   // true mientras la app devuelve el foco sola (no seleccionar)
   const CORTES = ['Puerta2', 'Puerta18', 'Puerta32', 'Personalizada'];
   const LADO = [{ v: 0, l: '0 · no' }, { v: 1, l: '1 · principal' }, { v: 2, l: '2 · secundario' }];
+  const OPC_CORREDERA = Object.keys(M.CORREDERAS).map(k => ({ v: k, l: M.CORREDERAS[k].nombre }));
+  function cajonNuevo(id) { return { idModulo: id, interno: false, corredera: '', h: '', l: '', p: '', fondo: '', lPlaca: '', aPlaca: '', corte: '', reduce: '' }; }
+  // Medidas propuestas del cajón (reglas de Seba): se escriben solo en lo que está vacío o sigue igual a la propuesta anterior; lo cargado a mano no se toca.
+  const propCajon = (c) => M.sugerirCajon(moduloPorId(String(c.idModulo || '').trim()), c, D.proyecto.corredera);
+  function completarCajon(c, antes, salvo) {
+    const p = propCajon(c); antes = antes || {};
+    Object.keys(p).forEach(k => { const v = c[k]; if (k !== salvo && (v === '' || v === undefined || v === null || (antes[k] !== undefined && num(v) === antes[k]))) c[k] = p[k]; });
+  }
+  // Fila nueva desde la ficha: repite el último cajón de la misma clase del módulo; si no hay, arranca con las medidas propuestas.
+  function agregarCajon(id, interno) {
+    const u = D.cajones.filter(c => String(c.idModulo || '').trim() === id && (c.interno === true) === interno).pop();
+    const c = u ? Object.assign({}, u) : Object.assign(cajonNuevo(id), { interno }); completarCajon(c, null); D.cajones.push(c);
+  }
   const TC = [{ v: 0, l: '0' }, { v: 1, l: '1' }, { v: 2, l: '2' }];
 
   function optsModulos() { return D.modulos.filter(m => m.id).map(m => ({ v: String(m.id).trim(), l: m.id + ' · ' + (m.tipo || '?') })); }
@@ -3360,6 +3573,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         { k: 'material', t: 'Material', tipo: 'dl' },
         { k: 'eMovil', t: 'E. Móvil', tipo: 'num' }, { k: 'eFijo', t: 'E. Fijo', tipo: 'num' }, { k: 'pteExtra', t: 'Pte. Extra', tipo: 'num' },
         { k: 'fondo', t: 'Fondo', tipo: 'chk' },
+        { k: 'latSobreBase', t: 'Lat. s/ base', tipo: 'chk', def: false },
         { k: 'puertasHechas', t: 'Puertas hechas', tipo: 'chk', def: false },
         { k: 'observaciones', t: 'Observaciones', tipo: 'text' },
       ],
@@ -3377,6 +3591,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
           row.id = nuevoId; renombrarModulo(idViejo, nuevoId);
         }
         if (k === 'id') { row.id = String(v).trim(); renombrarModulo(String(viejo).trim(), row.id); }
+        if (k === 'latSobreBase' && (viejo === true) !== (v === true)) acomodarCantosBase(String(row.id).trim(), row);
       },
       duplicar(row) { if (!row.grupoCopias) row.grupoCopias = nuevoGrupo(); const c = JSON.parse(JSON.stringify(row)); c.id = M.siguienteId(D.modulos, c.ambiente, codigoAmbiente(c.ambiente), null); return c; },
       alBorrar: async (row) => {
@@ -3400,8 +3615,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         { k: 'modalidad', t: 'Modalidad', tipo: 'sel', opts: () => [{ v: 'Manual', l: 'Manual' }, { v: 'Simetrica', l: 'Simétrica (2 puertas)' }, { v: 'Completa', l: 'Completa (1 puerta)' }], dis: (r) => !(r.corte in M.PUERTA_OFFSETS), rr: true },
         { k: 'largo', t: 'Largo', tipo: 'num', dis: (r) => r.corte !== 'Personalizada' && r.corte !== 'Manual', ph: (r) => { const m = moduloPorId(String(r.idModulo).trim()); return (m && r.corte in M.PUERTA_OFFSETS) ? String(Math.round(num(m.h) + M.PUERTA_OFFSETS[r.corte])) : ''; } },
         { k: 'ancho', t: 'Ancho', tipo: 'num', dis: (r) => anchoAuto(r), ph: (r) => { const m = moduloPorId(String(r.idModulo).trim()); return (m && anchoAuto(r) && num(m.l) > 0) ? String(anchoAutoValor(r, m)) : ''; } },
+        { k: 'aConfirmar', t: 'Medida a confirmar', tipo: 'chk', def: false },
       ],
-      nuevo() { const u = D.puertas[D.puertas.length - 1]; return { idModulo: u ? u.idModulo : '', cant: 1, corte: u ? u.corte : 'Puerta18', modalidad: u ? u.modalidad : 'Manual', largo: '', ancho: '', tipo: u ? u.tipo : '', push: u ? u.push === true : false, cierreSuave: u ? u.cierreSuave === true : false }; },
+      nuevo() { const u = D.puertas[D.puertas.length - 1]; return { idModulo: u ? u.idModulo : '', cant: 1, corte: u ? u.corte : 'Puerta2', modalidad: u ? u.modalidad : 'Manual', largo: '', ancho: '', tipo: u ? u.tipo : '', push: u ? u.push === true : false, cierreSuave: u ? u.cierreSuave === true : false }; },
       alCambiar(row, k) {
         // La Apertura manda sobre el corte; Push solo lo completa (Puerta2) si no hay Apertura.
         const ponerCorte = (c) => { if (c && row.corte !== 'Personalizada') { row.corte = c; if (!row.modalidad) row.modalidad = 'Manual'; } };
@@ -3420,12 +3636,16 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       ayuda: 'Una fila por cajón. H, L y P son las medidas del cajón armado; el Frente Cajón (L Frente × A Frente) se carga a mano. Regla frente: igual que en las puertas, Puerta2 le resta 2 mm al L Frente (el alto del frente) y Puerta32 le resta 32 (Perfil L); con cualquiera de las dos, al A Frente (el ancho) se le restan 3 mm. Sin regla el frente sale a la medida cargada y avisa. Fondo: 5 o 15 mm. Alto mínimo funcional: 100 mm (sólo avisa).',
       cols: [
         { k: 'idModulo', t: 'ID Módulo', tipo: 'sel', opts: optsModulos, vacio: '—' },
+        { k: 'interno', t: 'Interno', tipo: 'chk', def: false, rr: true },
+        { k: 'corredera', t: 'Corredera', tipo: 'sel', opts: () => OPC_CORREDERA, vacio: () => { const c = M.CORREDERAS[D.proyecto.corredera]; return c ? 'Del proyecto' : '— elegir —'; }, rr: true },
+        { k: 'lPlaca', t: 'L Frente', tipo: 'num', fuera: (r) => r.interno === true }, { k: 'aPlaca', t: 'A Frente', tipo: 'num', fuera: (r) => r.interno === true },
+        { k: 'corte', t: 'Regla frente', tipo: 'sel', fuera: (r) => r.interno === true, vacio: '— elegir —', opts: () => [{ v: 'Puerta2', l: 'Puerta2 (−2)' }, { v: 'Puerta32', l: 'Puerta32 (−32)' }] },
+        { k: 'reduce', t: 'Descontar de ancho', tipo: 'num', fuera: (r) => r.interno !== true },
         { k: 'h', t: 'H', tipo: 'num' }, { k: 'l', t: 'L', tipo: 'num' }, { k: 'p', t: 'P', tipo: 'num' },
-        { k: 'fondo', t: 'Fondo', tipo: 'sel', opts: () => [{ v: 5, l: '5 mm' }, { v: 15, l: '15 mm' }] },
-        { k: 'lPlaca', t: 'L Frente', tipo: 'num' }, { k: 'aPlaca', t: 'A Frente', tipo: 'num' },
-        { k: 'corte', t: 'Regla frente', tipo: 'sel', vacio: '— elegir —', opts: () => [{ v: 'Puerta2', l: 'Puerta2 (−2)' }, { v: 'Puerta32', l: 'Puerta32 (−32)' }] },
+        { k: 'fondo', t: 'Fondo', tipo: 'sel', vacio: '— elegir —', opts: () => [{ v: 5, l: '5 mm' }, { v: 15, l: '15 mm' }] },
       ],
-      nuevo() { const u = D.cajones[D.cajones.length - 1]; return u ? Object.assign({}, u) : { idModulo: '', h: '', l: '', p: '', fondo: 15, lPlaca: '', aPlaca: '', corte: '' }; },
+      nuevo() { const u = D.cajones[D.cajones.length - 1]; return u ? Object.assign({}, u) : cajonNuevo(''); },
+      alCambiar(row, k) { if (k === 'interno' && row.interno) { row.lPlaca = ''; row.aPlaca = ''; row.corte = ''; } },
     },
     overrides: {
       titulo: 'Override', arr: 'overrides',
@@ -3439,7 +3659,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     },
     sueltas: {
       titulo: 'Piezas Sueltas', arr: 'sueltas',
-      ayuda: 'Aplicados, ajustes, pisos, perfiles L… El motor no las calcula: las transporta. Perfil L: ancho siempre 110 mm y 2 tapacantos en el largo (se completan solos). Aplicados y Pisos: 2 tapacantos en largo y 2 en ancho (se completan solos al elegir el tipo, y se pueden cambiar); desde la Ficha del módulo se carga más fácil. Apenas elegís el Tipo de Pieza ya figura en el despiece. Con ID Módulo sale dentro de ese módulo; sin módulo, en una sección propia por tipo de pieza. TC L / TC A = cantos en largo / en ancho (0, 1 o 2).',
+      ayuda: 'Aplicados, ajustes, pisos, perfiles L… El motor no las calcula: las transporta. Perfil L: ancho siempre 110 mm y 2 tapacantos en el largo (se completan solos). Aplicados, Pisos y Tapa: 2 tapacantos en largo y 2 en ancho (se completan solos al elegir el tipo, y se pueden cambiar); desde la Ficha del módulo se carga más fácil. Apenas elegís el Tipo de Pieza ya figura en el despiece. Con ID Módulo sale dentro de ese módulo; sin módulo, en una sección propia por tipo de pieza. TC L / TC A = cantos en largo / en ancho (0, 1 o 2).',
       cols: [
         { k: 'categoria', t: 'Tipo de Pieza', tipo: 'sel', opts: () => opcionesTipoPieza(), vacio: '—' },
         { k: 'idModulo', t: 'ID Módulo', tipo: 'sel', opts: optsModulos, vacio: '(sin módulo)' },
@@ -3449,11 +3669,11 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         { k: 'observaciones', t: 'Observaciones', tipo: 'text' },
       ],
       nuevo() { const u = D.sueltas[D.sueltas.length - 1]; return { categoria: u ? u.categoria : '', idModulo: '', cant: 1, l: '', a: (u && M.esPerfilL_(u.categoria)) ? M.PERFIL_L_ANCHO : '', e: 18, material: '', tcl: (u && M.esPerfilL_(u.categoria)) ? M.PERFIL_L_TC_LARGO : (u && lleva4Cantos(u.categoria)) ? 2 : 0, tca: (u && lleva4Cantos(u.categoria)) ? 2 : 0, observaciones: '' }; },
-      alCambiar(row, k) { if (k === 'categoria' && M.esPerfilL_(row.categoria)) { row.a = M.PERFIL_L_ANCHO; row.tcl = M.PERFIL_L_TC_LARGO; row.tca = 0; } if (k === 'categoria' && /^aplicados?$/i.test(String(row.categoria || '').trim()) && !Number(row.tcl) && !Number(row.tca)) { row.tcl = 2; row.tca = 2; } if (k === 'categoria' && M.esPisoAplicado_(row.categoria)) { row.tcl = 2; row.tca = 2; } },
+      alCambiar(row, k) { if (k === 'categoria' && M.esPerfilL_(row.categoria)) { row.a = M.PERFIL_L_ANCHO; row.tcl = M.PERFIL_L_TC_LARGO; row.tca = 0; } if (k === 'categoria' && lleva4Cantos(row.categoria) && !Number(row.tcl) && !Number(row.tca)) { row.tcl = 2; row.tca = 2; } if (k === 'categoria' && /^ajustes?$/i.test(String(row.categoria || '').trim()) && !Number(row.tcl) && !Number(row.tca)) { row.tcl = 1; row.tca = 2; } if (k === 'categoria' && M.esPisoAplicado_(row.categoria)) { row.tcl = 2; row.tca = 2; } },
     },
     tapacantos: {
       titulo: 'Tapacantos', arr: 'tapacantos',
-      ayuda: 'Piezas que se mandan al proveedor externo (Dilegno): salen de la Lista de Corte y van a “Cortes” (lista de Dilegno). Elegí módulo y pieza (se completan los lados solos). “Cant. a enviar” = cuántas piezas de ese tipo van al proveedor; vacío = todas las que haya (si el módulo tiene 2 laterales, se mandan los 2). Ponelo sólo si mandás una parte y el resto se corta en el taller.',
+      ayuda: 'Piezas que se mandan al proveedor externo (Dilegno): salen de la Lista de Corte y van a “Cortes” (lista de Dilegno). Elegí módulo y pieza (se completan solos los lados, la placa y el tapacanto según el color). “Cant. a enviar” = cuántas piezas de ese tipo van al proveedor; vacío = todas las que haya (si el módulo tiene 2 laterales, se mandan los 2). Ponelo sólo si mandás una parte y el resto se corta en el taller.',
       cols: [
         { k: 'idModulo', t: 'ID Módulo', tipo: 'sel', opts: optsModulos, vacio: '(sin módulo)', rr: true },
         { k: 'pieza', t: 'Pieza', tipo: 'sel', opts: (r) => M.variantesParaTapacantos(D, String(r.idModulo).trim()).map(v => ({ v: v.nombre, l: v.nombre + ' · ' + v.largo + '×' + v.ancho + (v.cantidad > 1 ? ' (x' + v.cantidad + ')' : '') })), vacio: '—', rr: true, ancho: 260 },
@@ -3470,11 +3690,152 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         if (k === 'idModulo') row.pieza = '';
         if (k === 'pieza' || k === 'idModulo') {
           const v = M.variantesParaTapacantos(D, String(row.idModulo).trim()).find(x => x.nombre === row.pieza);
-          if (v) { row.arr = v.tapLargo >= 1 ? 1 : 0; row.ab = v.tapLargo >= 2 ? 1 : 0; row.izq = v.tapAncho >= 1 ? 1 : 0; row.der = v.tapAncho >= 2 ? 1 : 0; }
+          if (v) { row.arr = v.tapLargo >= 1 ? 1 : 0; row.ab = v.tapLargo >= 2 ? 1 : 0; row.izq = v.tapAncho >= 1 ? 1 : 0; row.der = v.tapAncho >= 2 ? 1 : 0; Equiv.completar(row, v); if (Equiv.noVa(v.material)) toast('“' + v.material + '” no va a Dilegno, según la tabla de equivalencias.', 'err'); }
         }
       },
     },
   };
+
+  // Al cambiar cómo apoyan los laterales, las filas de Base, Techo y Lateral ya cargadas para Dilegno siguen a la regla nueva. Las que se marcaron distinto a mano no se tocan.
+  function acomodarCantosBase(id, row) {
+    const lados = (v) => ({ arr: v.tapLargo >= 1, ab: v.tapLargo >= 2, izq: v.tapAncho >= 1, der: v.tapAncho >= 2 }), K = ['arr', 'ab', 'izq', 'der'];
+    const ver = (x) => { const q = row.latSobreBase; row.latSobreBase = x; const V = M.variantesParaTapacantos(D, id); row.latSobreBase = q; return V; };
+    const ahora = row.latSobreBase === true, antes = ver(!ahora), hoy = ver(ahora);
+    D.tapacantos.forEach(t => {
+      if (String(t.idModulo || '').trim() !== id || ['Base', 'Techo', 'Lateral'].indexOf(t.pieza) < 0) return;
+      const a = antes.find(v => v.nombre === t.pieza), b = hoy.find(v => v.nombre === t.pieza); if (!a || !b) return;
+      const la = lados(a), lb = lados(b); if (K.some(k => (num(t[k]) > 0) !== la[k])) return;
+      const canto = Math.max.apply(null, K.map(k => num(t[k]))) || 1; K.forEach(k => { t[k] = lb[k] ? (num(t[k]) || canto) : 0; });
+    });
+  }
+
+  /* ---- Equivalencias de color → Dilegno (lista compartida en GitHub, editable desde Listas → Materiales) ----
+     Con el color y el espesor de la pieza se sabe la placa y el tapacanto. Se completa solo lo vacío o lo que ya había salido de la tabla: lo elegido a mano no se pisa. */
+  const Equiv = (() => {
+    const clave = St.claveColor, idDe = (e) => { const m = /^(\d+)/.exec(String(e || '').trim()); return m ? Number(m[1]) : null; };
+    const et = (p) => p ? p.id + ' — ' + p.descripcion : '';
+    let leida = null, tabla = new Map();
+    const placas = new Set(), cantos = new Set();   // lo que salió alguna vez de la tabla: se puede reemplazar al cambiar de pieza
+    function T() {
+      const t = St.compTexto(); if (t === leida) return tabla;
+      leida = t; tabla = new Map();
+      St.listaCompartida('equivalencias').forEach(e => { tabla.set(clave(e.material), e); [e.placa, e.fina, e.cajon15].forEach(p => p && placas.add(p.id)); if (e.canto) cantos.add(e.canto.id); });
+      return tabla;
+    }
+    const rol = (esp) => esp > 0 && esp <= 7.5 ? 'fina' : esp === 15 ? 'cajon15' : esp === 18 ? 'placa' : '';
+    function para(v) {   // v: variante de pieza { nombre, espesor, material }
+      const t = v && T().get(clave(v.material)); if (!t || t.noVa || !t.placa) return null;
+      const k = rol(num(v.espesor)), p = k === 'placa' ? t.placa : k === 'cajon15' ? (t.cajon15 || t.placa) : k === 'fina' ? t.fina : null;
+      return p ? { placa: et(p), canto: et(t.canto) } : null;
+    }
+    const libre = (val, ids) => !String(val || '').trim() || ids.has(idDe(val));
+    function completar(row, v, soloVacio) {
+      const e = para(v), vacio = (x) => !String(x || '').trim(); let n = 0;
+      const pl = soloVacio ? vacio(row.materialPlaca) : libre(row.materialPlaca, placas), ca = soloVacio ? vacio(row.tapPrincipal) : libre(row.tapPrincipal, cantos);
+      if (pl && row.materialPlaca !== (e ? e.placa : '')) { row.materialPlaca = e ? e.placa : ''; n = 1; }
+      if (ca && row.tapPrincipal !== (e ? e.canto : '')) { row.tapPrincipal = e ? e.canto : ''; n = 1; }
+      return n;
+    }
+    return { para, completar, rol, clave, de: (mat) => T().get(clave(mat)) || null, noVa: (mat) => { const t = T().get(clave(mat)); return !!t && t.noVa; } };
+  })();
+
+  M.setLaqueado((mat) => { const e = Equiv.de(mat); return !!(e && e.laqueado); });
+
+  /* ---- Agregar o editar un color: nombre, placa, fondo y canto en una sola ventana ----
+     Al elegir la placa se proponen el fondo y el canto del mismo color; se pueden cambiar. Devuelve el nombre guardado, o '' si se canceló. */
+  const FAMILIA = new Set(['roble', 'gris', 'negro', 'nogal', 'marron', 'natural', 'textil', 'lino', 'blanco', 'mate', 'color', 'extreme']);
+  const RUIDO = new Set(['melamina', 'fibroplus', 'fibruplus', 'fplus', 'faplac', 'trupan', 'egger', 'aglo', 'rehau', 'esj']);
+  function parecido(a, b) {
+    const A = St.claveColor(a), B = St.claveColor(b), cod = (t) => (/[hufw]\d{3,4}/.exec(t) || [''])[0], ca = cod(A), cb = cod(B); let v = 0;
+    if (ca && ca === cb) v += 3; else if (ca && cb) return 0;
+    const pal = (t) => (t.match(/[a-z]{4,}/g) || []).filter(w => !RUIDO.has(w));
+    pal(A).forEach(w => { if (B.indexOf(w.slice(0, 4)) >= 0) v += FAMILIA.has(w) ? .6 : 2; });
+    pal(B).forEach(w => { if (A.indexOf(w.slice(0, 4)) < 0) v -= .25; });
+    [/(sm|blanco) ?laca/, /enchapad|chapa/].forEach(x => { if (x.test(A) !== x.test(B)) v -= 1.5; });
+    if (/^n\./.test(B) && !/nogal/.test(A)) v -= .6;
+    ['faplac', 'egger'].forEach(m => { const f = (t) => m === 'faplac' ? /faplac|trupan/.test(t) : /egger|\beg\./.test(t); if (f(A) && f(B)) v += .3; });
+    return v;
+  }
+  const EQ_PARTES = [
+    ['placa', 'Placa de 18', 0, (e) => e >= 17.5 && e <= 18.5], ['fina', 'Fondo fino', 0, (e) => e >= 5 && e <= 7],
+    ['canto', 'Tapacanto', 1, () => true], ['cajon15', 'Fondo de cajón de 15', 0, (e) => e >= 14.5 && e <= 15.5]];
+  function eqBuscar(parte, texto) {
+    const p = EQ_PARTES.find(x => x[0] === parte);
+    return St.catalogoSugerir(texto, p[2], 2000).filter(x => p[2] === 1 || p[3](window.Dilegno.espesorReal(x)));
+  }
+  function eqProponer(parte, placa) {
+    const p = EQ_PARTES.find(x => x[0] === parte); let g = null, v = .5;
+    St.catalogo.forEach(x => {
+      if (x.tipo !== p[2]) return;
+      if (parte === 'canto' ? !/22 ?x ?0/.test(x.description) : !p[3](window.Dilegno.espesorReal(x))) return;
+      const q = parecido(placa.descripcion, x.description); if (q > v) { v = q; g = x; }
+    });
+    return g ? eqPieza(g) : null;
+  }
+  const eqPieza = (x) => ({ id: x.id, codigo: String(x.code || '').trim(), descripcion: String(x.description || '').replace(/\s+/g, ' ').trim() });
+  const eqResumen = (e) => !e ? 'Sin equivalencia' : e.noVa ? 'No va a Dilegno' + (e.laqueado ? ' · se corta en MDF crudo, para laquear' : '') : [e.placa.codigo + ' ' + e.placa.descripcion, e.fina ? 'fondo ' + e.fina.codigo : 'sin fondo', e.canto ? 'canto ' + e.canto.codigo : 'sin canto'].join(' · ');
+  // Editar una equivalencia: solo Seba y Fran (por el nombre con el que entró cada uno, hasta que estén las claves personales). Agregar un color puede cualquiera.
+  const eqPuedeEditar = () => /^(seba|sebasti[aá]n|fran|francisco)\b/i.test(St.nombreUsuario());
+  function dialogoColor(nombre) {
+    const viejo = St.materialesCompartidos().find(x => St.claveColor(x) === St.claveColor(nombre)) || '', e0 = viejo ? Equiv.de(viejo) : null;
+    const e = Object.assign({ noVa: false, placa: null, fina: null, canto: null, cajon15: null }, e0 ? JSON.parse(JSON.stringify(e0)) : {});
+    let abierta = e.placa || e.noVa ? '' : 'placa', texto = null;
+    return new Promise((res) => {
+      let r = '', avisado = false;
+      const dlg = dialogo('<h3>' + (viejo ? 'Editar color' : 'Agregar un color') + '</h3><input id="eqNom" placeholder="Nombre del color, como lo llaman ustedes" autocomplete="off" aria-label="Nombre del color" value="' + esc(viejo || nombre || '') + '"><div id="eqC"></div>' +
+        (e0 && e0.por ? '<p class="hint" style="margin:10px 0 0">Último cambio: ' + esc(e0.por) + (e0.fecha ? ', ' + esc(new Date(e0.fecha).toLocaleDateString('es-AR')) : '') + '. Lo que cambies vale para las piezas que cargues desde ahora.</p>' : '') +
+        '<div class="pie-d"><button class="sec" data-r="0">Cancelar</button><button data-r="1">Guardar</button></div>', () => res(r));
+      const nom = $('#eqNom', dlg), C = $('#eqC', dlg), ok = dlg.querySelector('[data-r="1"]');
+      const listo = () => { ok.disabled = !(nom.value.trim() && (e.noVa || e.placa)); };
+      const resultados = () => {
+        const q = texto === null ? (abierta === 'placa' ? nom.value : (e.placa ? e.placa.descripcion : nom.value)) : texto;
+        const p = EQ_PARTES.find(x => x[0] === abierta);
+        const l = String(q).trim() ? eqBuscar(abierta, texto === null && abierta !== 'placa' ? St.claveColor(q).replace(/\b(melamina|fibroplus|faplac|trupan|egger|aglo|mdf|mdp|mel|eg)\b|[\d.,]+ ?mm|\d+ ?x ?\d+/g, ' ') : q) : [];
+        return l.slice(0, 8).map(x => '<button type="button" class="eq-o" data-id="' + x.id + '"><b>' + esc(x.code) + '</b><span>' + esc(x.description) + '</span></button>').join('') ||
+          '<p class="hint" style="margin:6px 0">' + (String(q).trim() ? 'No encontré ' + (p[2] === 1 ? 'tapacantos' : 'placas') + ' con eso. Probá con una sola palabra o con el código.' : 'Escribí el nombre del color y te muestro las placas parecidas.') + '</p>';
+      };
+      const pintar = () => {
+        const sinCat = !St.catalogo.length;
+        C.innerHTML = (sinCat && !e.noVa ? '<p class="hint" style="margin:10px 0">Falta el catálogo de Dilegno en este dispositivo.</p>' + (St.ghListo() ? '<button type="button" class="sec mini" data-cat>Traer de GitHub</button>' : '') : '') +
+          (e.noVa ? '' : EQ_PARTES.filter(p => p[0] === 'placa' || e.placa).map(p => '<div class="eq-f' + (abierta === p[0] ? ' on' : '') + '"><button type="button" class="eq-t" data-parte="' + p[0] + '" aria-expanded="' + (abierta === p[0]) + '"><span>' + p[1] + '</span><b' + (e[p[0]] ? '' : ' class="v"') + '>' + (e[p[0]] ? esc(e[p[0]].codigo + ' · ' + e[p[0]].descripcion) : p[0] === 'cajon15' ? 'Usa la placa de 18' : 'Elegir') + '</b></button>' +
+            (abierta === p[0] && !sinCat ? '<div class="eq-b"><input type="search" id="eqQ" placeholder="Buscar por nombre o código" aria-label="Buscar ' + p[1].toLowerCase() + '" value="' + esc(texto || '') + '" autocomplete="off"><div id="eqR">' + resultados() + '</div>' + (p[0] === 'cajon15' && e.cajon15 ? '<button type="button" class="sec mini" data-quitar>Usar la placa de 18</button>' : '') + '</div>' : '') + '</div>').join('')) +
+          '<label class="eq-no"><input type="checkbox" id="eqNo"' + (e.noVa ? ' checked' : '') + '> Este color no va a Dilegno</label>' + (e.noVa ? '<label class="eq-no"><input type="checkbox" id="eqLaca"' + (e.laqueado ? ' checked' : '') + '> Va laqueado: se corta en MDF crudo, sin tapacanto</label>' : '');
+        listo();
+      };
+      pintar(); if (!nom.value) nom.focus();
+      dlg.addEventListener('input', (ev) => {
+        if (ev.target === nom) { listo(); if (abierta === 'placa' && !texto && $('#eqR', dlg)) $('#eqR', dlg).innerHTML = resultados(); }
+        if (ev.target.id === 'eqQ') { texto = ev.target.value; $('#eqR', dlg).innerHTML = resultados(); }
+        if (ev.target.id === 'eqLaca') { e.laqueado = ev.target.checked; return; }
+        if (ev.target.id === 'eqNo') { e.noVa = ev.target.checked; e.laqueado = e.noVa && /^laca\b|laquead/.test(St.claveColor(nom.value)); abierta = e.noVa || e.placa ? '' : 'placa'; pintar(); $('#eqNo', dlg).focus(); }
+      });
+      dlg.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') ev.preventDefault(); });
+      dlg.addEventListener('click', async (ev) => {
+        const b = ev.target.closest('button'); if (!b || b.disabled) return;
+        if (b.dataset.parte) { abierta = abierta === b.dataset.parte ? '' : b.dataset.parte; texto = null; pintar(); return; }
+        if (b.dataset.quitar !== undefined) { e.cajon15 = null; abierta = ''; pintar(); return; }
+        if (b.dataset.id) {
+          const x = St.catalogo.find(y => y.id === Number(b.dataset.id)); if (!x) return;
+          const cambioPlaca = abierta === 'placa'; e[abierta] = eqPieza(x);
+          if (cambioPlaca) { e.fina = eqProponer('fina', e.placa); e.canto = eqProponer('canto', e.placa); e.cajon15 = null; }
+          abierta = cambioPlaca ? (!e.fina ? 'fina' : !e.canto ? 'canto' : '') : (!e.fina ? 'fina' : !e.canto ? 'canto' : ''); texto = null; pintar(); return;
+        }
+        if (b.dataset.cat !== undefined) { b.disabled = true; b.textContent = 'Trayendo…'; try { await St.catalogoGuardar(await St.ghTraerCatalogo()); } catch (x) { toast('No pude traer el catálogo: ' + x.message, 'err'); } pintar(); return; }
+        if (b.dataset.r === '0') { dlg.close(); return; }
+        if (b.dataset.r === '1') {
+          const falta = e.noVa ? '' : !e.fina ? 'fina' : !e.canto ? 'canto' : '';
+          if (falta && !avisado) { avisado = true; abierta = falta; texto = null; pintar(); $('#eqR', dlg).insertAdjacentHTML('beforebegin', '<p class="eq-av" role="alert">Falta el ' + (falta === 'fina' ? 'fondo' : 'tapacanto') + '. Si Dilegno no lo tiene en este color, tocá Guardar otra vez.</p>'); return; }
+          const n = nom.value.trim().replace(/\s+/g, ' '), otro = St.materialesCompartidos().find(x => St.claveColor(x) === St.claveColor(n));
+          if (otro && otro !== viejo) { const v = $('.eq-rep', dlg); if (v) v.remove(); nom.insertAdjacentHTML('afterend', '<p class="eq-av eq-rep" role="alert">“' + esc(otro) + '” ya está en la lista.</p>'); nom.focus(); return; }
+          const lista = St.materialesCompartidos();
+          St.materialesGuardarLocal(viejo ? lista.map(x => x === viejo ? n : x) : lista.concat([n]));
+          const nueva = { material: n, noVa: e.noVa, laqueado: e.noVa && e.laqueado === true, placa: e.noVa ? null : e.placa, fina: e.noVa ? null : e.fina, cajon15: e.noVa ? null : e.cajon15, canto: e.noVa ? null : e.canto, por: St.nombreUsuario(), fecha: new Date().toISOString() };
+          St.listaGuardarLocal('equivalencias', St.listaCompartida('equivalencias').filter(x => St.claveColor(x.material) !== St.claveColor(n)).concat([nueva]));
+          programarSubidaListas(); r = n; dlg.close();
+        }
+      });
+    });
+  }
 
   function avisoTapacanto(row) {
     if (!row.pieza) return '';
@@ -3483,7 +3844,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
 
   /* ------------------------------------------------------------------ render de tablas editables */
-  // Material: lista desplegable (funciona bien en el celular) con los materiales conocidos y la opción “Otro…” para escribir uno nuevo.
+  // Material: lista desplegable (funciona bien en el celular) con los materiales conocidos y la opción de agregar uno nuevo con su equivalencia.
   const OTRO_MATERIAL = '__otro__';
   function selMaterial(key, val, vacio, dis, estilo) {
     const actual = (val === undefined || val === null) ? '' : String(val);
@@ -3492,14 +3853,15 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     return '<select data-k="' + key + '" data-material="1"' + (dis || '') + (estilo ? ' style="' + estilo + '"' : '') + '><option value="">' + esc(vacio || '—') + '</option>' +
       (hay ? '' : '<option value="' + esc(actual) + '" selected>' + esc(actual) + '</option>') +
       lista.map(m => '<option value="' + esc(m) + '"' + (m === actual ? ' selected' : '') + '>' + esc(m) + '</option>').join('') +
-      '<option value="' + OTRO_MATERIAL + '">✎ Otro (escribir)…</option></select>';
+      '<option value="' + OTRO_MATERIAL + '">+ Agregar un color…</option></select>';
   }
-  const lleva4Cantos = (cat) => /^aplicados?$/i.test(String(cat || '').trim()) || M.esPisoAplicado_(cat);
+  const lleva4Cantos = (cat) => /^(aplicados?|tapas?|panel(es)? fijos?)$/i.test(String(cat || '').trim()) || M.esPisoAplicado_(cat);
   function celdaHtml(tk, i, c, row) {
     const key = tk + ':' + i + ':' + c.k;
     const val = row[c.k];
     const dis = c.dis && c.dis(row) ? ' disabled' : '';
     const ph = c.ph ? c.ph(row) : '';
+    if (c.fuera && c.fuera(row)) return '<td style="display:none"></td>';
     if (c.ocultar && c.ocultar(row)) return '<td class="num"><span class="chip" title="' + (esCompleta(row) ? 'Completa: una sola puerta' : 'Simétrica: siempre son 2 puertas') + '">×' + cantPuerta(row) + '</span></td>';
     const w = c.ancho ? ' style="min-width:' + c.ancho + 'px"' : '';
     switch (c.tipo) {
@@ -3517,7 +3879,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         let opts = c.opts(row).map(o => (typeof o === 'object') ? o : { v: o, l: o });
         const actual = (val === undefined || val === null) ? '' : val;
         const hay = opts.some(o => String(o.v) === String(actual));
-        let html = '<option value="">' + esc(c.vacio || '') + '</option>';
+        let html = '<option value="">' + esc((typeof c.vacio === 'function' ? c.vacio() : c.vacio) || '') + '</option>';
         if (actual !== '' && !hay) html += '<option value="' + esc(actual) + '" selected>' + esc(actual) + ' (no existe)</option>';
         html += opts.map(o => '<option value="' + esc(o.v) + '"' + (String(o.v) === String(actual) ? ' selected' : '') + '>' + esc(o.l) + '</option>').join('');
         const irF = c.k === 'idModulo' && moduloPorId(String(actual).trim()) ? '<a href="#" class="ir-mod ir-flecha" data-ir-tab="ficha" data-ir-id="' + esc(String(actual).trim()) + '" title="Abrir la ficha de ' + esc(String(actual).trim()) + '">↗ ficha</a>' : '';
@@ -3572,8 +3934,10 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       '<div class="campo"><label class="l">Proyecto</label><input data-k="proyecto:nombre" value="' + esc(p.nombre) + '" placeholder="Ej. Chaco"></div>' +
       '<div class="campo"><label class="l">Cliente</label><input data-k="proyecto:cliente" value="' + esc(p.cliente) + '"></div>' +
       '<div class="campo"><label class="l">Fecha</label><input type="date" data-k="proyecto:fecha" value="' + esc(p.fecha) + '"></div>' +
-      '<div class="campo"><label class="l">Entrega estimada</label><input type="date" data-k="proyecto:fechaEntrega" value="' + esc(p.fechaEntrega || '') + '"></div>' +
+      '<div class="campo"><label class="l">Entrega estimada</label><input type="date" data-k="proyecto:fechaEntrega" value="' + esc(p.fechaEntrega || '') + '">' + (p.nombre && !p.fechaEntrega ? '<small class="falta-f">Falta la fecha de entrega.</small>' : '') + '</div>' +
       '<div class="campo"><label class="l">Modo de material</label><select data-k="proyecto:modoMaterial"><option' + (p.modoMaterial === 'Uniforme' ? ' selected' : '') + '>Uniforme</option><option' + (p.modoMaterial === 'Mixto' ? ' selected' : '') + '>Mixto</option></select></div>' +
+      '<div class="campo"><label class="l">Corredera de los cajones</label><select data-k="proyecto:corredera"><option value="">— elegir —</option>' + OPC_CORREDERA.map(o => '<option value="' + o.v + '"' + (p.corredera === o.v ? ' selected' : '') + '>' + esc(o.l) + '</option>').join('') + '</select></div>' +
+      '<div class="campo"><label class="l">Zócalo (mm)</label><input type="number" inputmode="decimal" data-k="proyecto:zocalo" value="' + esc(p.zocalo) + '"></div><div class="campo"><label class="l">Mesada (mm)</label><input type="number" inputmode="decimal" data-k="proyecto:mesada" value="' + esc(p.mesada) + '"></div>' +
       dl('materialProyecto', 'Material proyecto (general)') + dl('materialInteriores', 'Material interiores') +
       dl('materialFrentesBajos', 'Material frentes bajos') + dl('materialFrentesAlacenas', 'Material frentes alacenas') + '</div>' +
       '<div class="campo" style="margin-top:12px"><label class="l">Observaciones</label><textarea data-k="proyecto:observaciones">' + esc(p.observaciones) + '</textarea></div><div style="margin-top:12px"><button data-acc="guardar">' + ICO.save + ' Guardar proyecto</button></div></div>' + resumen();
@@ -3758,6 +4122,50 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   const VISTAS_TALLER = [['modulo', 'Por módulo'], ['pieza', 'Tipo de pieza'], ['material', 'Material'], ['tipoPuerta', 'Tipo de puerta'], ['cortePuerta', 'Corte de puerta'], ['ambiente', 'Ambiente'], ['cajonFondo', 'Espesor de fondo de cajón'], ['modulos', 'Resumen de módulos']];
   function categoriaPieza(p) { return p.categoria || p.pieza || 'Sin pieza'; }
 
+  // Herrajes: bisagras según el alto y el ancho de cada hoja, pistones de las abatibles y correderas por tipo y largo.
+  function herrajesHtml() {
+    const L = M.herrajes(D); if (!L.length) return '';
+    return '<div class="card" id="card-herrajes"><h2>Herrajes</h2><div class="tabla-wrap"><table class="tabla-corte"><thead><tr><th>Herraje</th><th class="n">Cant.</th><th>Módulos</th></tr></thead><tbody>' +
+      L.map(x => '<tr><td>' + esc(x.nombre) + '</td><td class="n"><strong>' + x.cantidad + '</strong></td><td>' + Object.keys(x.modulos).map(i => lnkMod(i, esc(i)) + ' (' + x.modulos[i] + ')').join(', ') + '</td></tr>').join('') + '</tbody></table></div></div>';
+  }
+  /* Dibujo del módulo a escala: por dentro, de costado y de frente. Orienta, no reemplaza al plano. */
+  function dibujoModulo(m) {
+    const H = num(m.h), L = num(m.l), P = num(m.p); if (!(H > 0 && L > 0 && P > 0)) return '';
+    const id = String(m.id).trim(), cat = M.CATALOGO[m.tipo] || {}, techo = conTecho(m), fuera = m.latSobreBase === true, E = 18, A = 120, pr = D.proyecto;
+    const enPiso = /^(Bajos|Cajonera|Columna)$/.test(m.tipo), Z = enPiso ? num(pr.zocalo) : 0, Me = /^(Bajos|Cajonera)$/.test(m.tipo) ? num(pr.mesada) : 0, HT = H + Z + Me;
+    const s = Math.min(165 / HT, 116 / L, 116 / P), q = (v) => Math.round(v * s * 10) / 10, z = Math.max(q(E), 2.4), alto = q(HT), y0 = 6 + q(Me), y1 = y0 + q(H);
+    const R = (x, y, w, h, c) => '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0, w).toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '" class="' + c + '"/>';
+    const T = (x, y, t, c) => '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle"' + (c ? ' class="' + c + '"' : '') + '>' + esc(t) + '</text>';
+    const nFijo = num(m.eFijo), nEst = Math.min(12, nFijo + num(m.eMovil)), ys = Array.from({ length: nEst }, (_, i) => y1 - z - (q(H) - 2 * z) * (i + 1) / (nEst + 1)), dos = num(m.pteExtra) > 0;
+    // cajones: los de frente a la vista, de arriba hacia abajo como están cargados; los internos, apilados desde la base
+    const caj = D.cajones.filter(c => String(c.idModulo || '').trim() === id), libre = (c) => (M.CORREDERAS[c.corredera || pr.corredera] || { libre: 20 }).libre, cajas = [], frentes = []; let yf = 0, yi = E;
+    caj.filter(c => c.interno !== true).forEach(c => { const hf = num(c.lPlaca) || num(c.h) + 50; frentes.push([yf, hf]); yf += hf; cajas.push([Math.min(H - yf, H) + E + libre(c), c]); });
+    caj.filter(c => c.interno === true).forEach(c => { cajas.push([yi + libre(c), c]); yi += libre(c) + num(c.h) + 30; });
+    const X = 6, W = q(L);
+    let f = R(X, y0, W, q(H), 'd-fondo');
+    f += fuera ? R(X, y1 - z, W, z, 'd-p') + (techo ? R(X, y0, W, z, 'd-p') : '') + R(X, y0 + (techo ? z : 0), z, q(H) - z * (techo ? 2 : 1), 'd-p') + R(X + W - z, y0 + (techo ? z : 0), z, q(H) - z * (techo ? 2 : 1), 'd-p')
+      : R(X, y0, z, q(H), 'd-p') + R(X + W - z, y0, z, q(H), 'd-p') + R(X + z, y1 - z, W - 2 * z, z, 'd-p') + (techo ? R(X + z, y0, W - 2 * z, z, 'd-p') : '');
+    const yTop = techo ? y0 + z : y0;
+    f += R(X + z, yTop, W - 2 * z, q(A), 'd-pte') + (dos ? R(X + z, y1 - z - q(A), W - 2 * z, q(A), 'd-pte') : '') + (cat.paranteBase && !techo ? R(X + z, y0, W - 2 * z, z, 'd-p') : '');
+    f += ys.map(y => R(X + z, y - z / 2, W - 2 * z, z, 'd-est')).join('') + cajas.map(([b, c]) => { const a = q(Math.min(num(c.l) || L - 63, L - 36)); return R(X + (W - a) / 2, y1 - q(b) - q(num(c.h) || 100), a, q(num(c.h) || 100), 'd-caj'); }).join('');
+    const vista1 = f + (Z ? R(X, y1, W, q(Z), 'd-zoc') : '') + (Me ? R(X, y0 - q(Me), W, q(Me), 'd-mes') : '');
+    const pt = z, DP = q(P), tapa = frentes.length || (cat.puertaObligatoria && m.puertasHechas !== true) || D.puertas.some(p => String(p.idModulo || '').trim() === id);
+    const xi = X + (tapa ? pt : 0), wi = DP - (tapa ? pt : 0);
+    let c = R(xi, y0, wi, q(H), 'd-lat') + R(xi, y1 - z, wi, z, 'd-p') + (techo ? R(xi, y0, wi, z, 'd-p') : R(xi, y0, q(A), z, 'd-pte')) + R(xi + wi - z - 1.5, yTop, z, q(A), 'd-pte') + (dos ? R(xi + wi - z - 1.5, y1 - z - q(A), z, q(A), 'd-pte') : '') + (m.fondo !== false ? R(xi + wi - 1.5, y0, 1.5, q(H), 'd-est') : '');
+    if (tapa) c += frentes.length ? frentes.map(([a, h]) => R(X, y0 + q(a) + .6, pt - .6, q(h) - 1.2, 'd-pta')).join('') : R(X, y0, pt - .6, q(H), 'd-pta');
+    c += ys.map(y => R(xi + 2, y - z / 2, wi - z - 5, z, 'd-est')).join('') + cajas.map(([b, k]) => R(xi + 1, y1 - q(b) - q(num(k.h) || 100), q(num(k.p) || 300), q(num(k.h) || 100), 'd-caj')).join('');
+    const vista2 = c + (Z ? R(xi + q(50), y1, z, q(Z), 'd-zoc') : '') + (Me ? R(X, y0 - q(Me), DP, q(Me), 'd-mes') : '');
+    // de frente: las hojas con su medida real
+    let g = R(X, y0, W, q(H), 'd-fondo') + (Z ? R(X, y1, W, q(Z), 'd-zoc') : '') + (Me ? R(X, y0 - q(Me), W, q(Me), 'd-mes') : ''), hay = false;
+    if (frentes.length) { hay = true; g += frentes.map(([a, h]) => R(X + .8, y0 + q(a) + .8, W - 1.6, q(h) - 1.6, 'd-pta') + (q(h) > 14 ? T(X + W / 2, y0 + q(a) + q(h) / 2 + 3, String(h)) : '')).join(''); }
+    let x = X + 1; if (m.puertasHechas !== true) D.puertas.filter(p => String(p.idModulo || '').trim() === id).forEach(p => {
+      const md = /^(\d+) × (\d+)$/.exec(medidaPuerta(p)); if (!md) return; const ha = Number(md[1]), an = Number(md[2]);
+      for (let k = 0; k < Math.min(8, cantPuerta(p)); k++) { hay = true; const y = p.corte === 'Puerta32' ? y1 - q(ha) - .5 : y0 + .5; g += R(x, y, q(an), q(ha), 'd-pta' + (p.aConfirmar ? ' d-dud' : '')) + (q(an) > 26 ? T(x + q(an) / 2, y + q(ha) / 2 + 3, an + (p.aConfirmar ? '?' : '')) : ''); x += q(an) + .8; }
+    });
+    const caja = (inner, w, t, cota) => '<figure><svg viewBox="0 0 ' + (w + 12).toFixed(0) + ' ' + (alto + 26).toFixed(0) + '" style="width:' + (w + 12).toFixed(0) + 'px" role="img" aria-label="' + esc(id + ', ' + t.toLowerCase()) + '">' + inner + T(6 + w / 2, alto + 20, cota) + '</svg><figcaption>' + t + '</figcaption></figure>';
+    return '<div class="fsec dibujo" id="f-dibujo"><h4>Dibujo</h4><div class="d-vistas">' + caja(vista1, W, 'Por dentro', L + ' × ' + H) + caja(vista2, DP, 'De costado', String(P)) + (hay ? caja(g, Math.max(W, x - X), 'De frente', L + ' × ' + H) : '') + '</div>' +
+      '<p class="hint d-ref"><i class="d-k pte"></i>Parantes <i class="d-k est"></i>Estantes' + (caj.length ? ' <i class="d-k caj"></i>Cajones' : '') + '</p>' + (nFijo ? '<p class="hint" style="margin:4px 0 0">Los estantes se dibujan repartidos parejo. La altura del fijo la dice el plano.</p>' : '') + '</div>';
+  }
   function vistaTallerTab() {
     if (!R || !R.ok) return sinResultado();
     const todas = piezasTaller();
@@ -3787,6 +4195,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     };
     h += mods.map(m => bloqueMod(m.idModulo, m.idModulo, [m.tipo, m.material, m.h + ' x ' + m.l + ' x ' + m.p, m.observaciones].filter(Boolean), m.piezas)).join('');
     h += secs.map(s => bloqueMod('§' + s.categoria, 'Sección: ' + s.categoria, '', s.piezas, 'color:var(--madera)')).join('');
+    if (!hayFiltro()) h += herrajesHtml();
     if (h.indexOf('modulo-card') < 0) h += hayFiltro() ? '<div class="card vacio">Ninguna pieza coincide con los filtros.</div>' : (ocultarCortadas ? '<div class="card vacio">Todas las piezas están marcadas como cortadas. </div>' : '');
     return h;
   }
@@ -3806,7 +4215,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (!R || !R.ok) return [];
     return detallesAvisos().filter(d => d.idModulo === id);
   }
-  const RESUMEN_AVISO = { 'sin-color': 'falta color', 'medida-invalida': 'medida en cero', 'puerta-repetida': 'puerta repetida', 'suelta-repetida': 'pieza repetida', 'perfil-l-sin-largo': 'falta perfil L', 'piso-aplicado-sin-pieza': 'falta piso aplicado', 'sin-puertas': 'falta puerta', 'cajonera-sin-cajones': 'faltan cajones', 'id-repetido': 'ID repetido', 'cajon-bajo': 'cajón muy bajo', 'frente-sin-regla': 'frente sin regla',
+  const RESUMEN_AVISO = { 'a-confirmar': 'medida a confirmar', 'puerta-tipo': 'revisar puerta', 'columna-parante': 'segundo parante', 'corredera-larga': 'revisar corredera', 'piso-largo': 'piso muy largo', 'medida-cruzada': 'medidas cruzadas', 'suelta-sin-tipo': 'pieza sin tipo', 'sin-color': 'falta color', 'medida-invalida': 'medida en cero', 'puerta-repetida': 'puerta repetida', 'suelta-repetida': 'pieza repetida', 'perfil-l-sin-largo': 'falta perfil L', 'piso-aplicado-sin-pieza': 'falta piso aplicado', 'sin-puertas': 'falta puerta', 'cajonera-sin-cajones': 'faltan cajones', 'id-repetido': 'ID repetido', 'cajon-bajo': 'cajón muy bajo', 'frente-sin-regla': 'frente sin regla',
     'suelta-duplicada': 'pieza duplicada', 'tapacanto-cantidad': 'revisar tapacantos', 'tapacanto-filas-abiertas': 'revisar tapacantos',
     'taller-cantidad': 'revisar corte en taller', 'puertas-hechas-con-filas': 'puertas sin usar', 'error-puerta': 'revisar puerta', 'error-cajon': 'revisar cajón' };
   function resumenAviso(d) { return RESUMEN_AVISO[d && d.codigo] || 'revisar aviso'; }
@@ -3877,7 +4286,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const cuerpo = filas.map(({ row, i }) => '<tr>' + (modo ? '<td class="selc">' + chkSel(ctx, tk + ':' + i, row) + '</td>' : '') + cols.map(c => celdaEt(tk, i, c, row)).join('') + (opt.extraTd ? '<td class="ro" data-l="' + esc(opt.extraTh || '') + '">' + opt.extraTd(row) + '</td>' : '') +
       '<td class="acc"><button class="sec ico" data-acc="f-dup" data-t="' + tk + '" data-i="' + i + '" title="Duplicar fila">' + ICO.copy + ' Duplicar</button> <button class="peligro ico" data-acc="f-del" data-t="' + tk + '" data-i="' + i + '" title="Borrar fila">' + ICO.trash + ' Eliminar</button></td></tr>').join('');
     const cab = '<h4>' + encSec(SEC_DE_TABLA[tk], esc(titulo), filas.length ? ' <span class="chip">' + filas.length + '</span>' : '') + '</h4>' + (opt.ayuda ? '<p class="hint" style="margin:0 0 8px">' + esc(opt.ayuda) + '</p>' : '');
-    const cierre = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="sec mini" data-acc="f-add" data-t="' + tk + '">' + esc(textoAdd) + '</button>' + (filas.length > 1 ? btnSel(ctx) : '') + '</div>';
+    const cierre = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="sec mini" data-acc="f-add" data-t="' + tk + '"' + (opt.interno ? ' data-interno="1"' : '') + '>' + esc(textoAdd) + '</button>' + (opt.extraBtn || '') + (filas.length > 1 ? btnSel(ctx) : '') + '</div>';
     const cuerpoHtml = (modo && filas.length ? barraSel(ctx) : '') + (filas.length ? '<div class="cards-wrap"><table class="t t-cards"><thead><tr>' + head + '</tr></thead><tbody>' + cuerpo + '</tbody></table></div>' : '') + cierre;
     if (opt.plegable) return '<details class="fsec" id="f-sec-' + tk + '"' + (filas.length ? ' open' : '') + '><summary>' + cab.replace(/^<h4>/, '<span>').replace(/<\/h4>/, '</span>') + '</summary>' + cuerpoHtml + '</details>';
     return '<div class="fsec" data-sec="' + SEC_DE_TABLA[tk] + '" id="f-sec-' + tk + '">' + cab + cuerpoHtml + '</div>';
@@ -3899,8 +4308,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         (av ? '<div class="tc-aviso">⚠ ' + esc(av) + '</div>' : '') + '</div>';
     }).join('');
     return '<details class="fsec" data-sec="tapa" id="f-sec-tapacantos"' + (filas.length ? ' open' : '') + '><summary>' + encSec('tapa', 'Enviar piezas al proveedor (Tapacantos)', filas.length ? ' <span class="chip">' + filas.length + '</span>' : '') + '</summary>' +
-      '<p class="hint" style="margin:0 0 8px">Elegí la pieza y los lados con canto. <strong>Cant. a enviar</strong>: cuántas piezas de ese tipo van al proveedor; vacío = todas las que haya. Para mandar todo el módulo: elegí los materiales en una fila y tocá <strong>Agregar todas las piezas del módulo</strong>. Si otros módulos van igual, tocá <strong>Aplicar a otros módulos…</strong>.</p>' + (modo && filas.length ? barraSel(ctx) : '') + tarjetas +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="sec mini" data-acc="f-add" data-t="tapacantos">+ Tapacanto</button>' + (filas.length > 1 ? btnSel(ctx) : '') + '<button class="sec mini" data-acc="tc-todas-ficha" title="Agrega una fila por cada pieza del módulo, con los materiales de la última fila que cargaste">⊞ Agregar todas las piezas del módulo</button>' + (filas.length ? '<button class="sec mini" data-acc="tc-aplicar-ficha" title="Copia estas filas de Tapacantos a otros módulos">⇉ Aplicar a otros módulos…</button>' : '') + '</div></details>';
+      '<p class="hint" style="margin:0 0 8px">Elegí la pieza y los lados con canto. <strong>Cant. a enviar</strong>: cuántas piezas de ese tipo van al proveedor; vacío = todas las que haya. La placa y el tapacanto se completan solos según el color; podés cambiarlos. Para mandar todo el módulo, tocá <strong>Agregar todas las piezas del módulo</strong>. Si otros módulos van igual, tocá <strong>Aplicar a otros módulos…</strong>.</p>' + (modo && filas.length ? barraSel(ctx) : '') + tarjetas +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="sec mini" data-acc="f-add" data-t="tapacantos">+ Tapacanto</button>' + (filas.length > 1 ? btnSel(ctx) : '') + '<button class="sec mini" data-acc="tc-todas-ficha" title="Agrega una fila por cada pieza del módulo, con la placa y el canto que corresponden a su color">⊞ Agregar todas las piezas del módulo</button>' + (filas.length ? '<button class="sec mini" data-acc="tc-aplicar-ficha" title="Copia estas filas de Tapacantos a otros módulos">⇉ Aplicar a otros módulos…</button>' : '') + '</div></details>';
   }
 
   // Piezas que se cortan en el taller: un renglón por pieza elegida (todas las unidades o una cantidad) + un desplegable vacío para seguir agregando.
@@ -3971,9 +4380,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const falta = !row || !(num(row.l) > 0);
     const m0 = moduloPorId(id) || {};
     return '<div class="fsec" data-sec="piso" id="f-piso"><h4>' + encSec('piso', 'Piso aplicado', falta ? ' <span class="chip ctl-chip">falta cargar el piso</span>' : '') + '</h4>' +
-      '<p class="hint" style="margin:0 0 8px">Se guarda como pieza suelta “Pisos” vinculada a <strong>' + esc(id) + '</strong>. Si un solo piso cubre varios módulos juntos, marcalos en “Cubre también”: así no avisa uno por uno. Lleva 2 tapacantos en largo y 2 en ancho.</p>' +
+      '<p class="hint" style="margin:0 0 8px">Se guarda como pieza suelta “Pisos” vinculada a <strong>' + esc(id) + '</strong>. Si un solo piso cubre varios módulos juntos, marcalos en “Cubre también”: así no avisa uno por uno. El ancho propuesto es la profundidad del módulo menos la puerta (18). Lleva canto en los cuatro lados.</p>' +
       '<div class="f-fila2"><div class="campo"><label class="l">Largo (mm)</label><input type="number" inputmode="decimal" data-piso="largo" value="' + esc(row ? row.l : '') + '" placeholder="mm"></div>' +
-      '<div class="campo"><label class="l">Ancho (mm)</label><input type="number" inputmode="decimal" data-piso="ancho" value="' + esc(row ? row.a : '') + '" placeholder="' + esc(num(m0.p) > 0 ? String(num(m0.p)) : 'mm') + '"></div>' +
+      '<div class="campo"><label class="l">Ancho (mm)</label><input type="number" inputmode="decimal" data-piso="ancho" value="' + esc(row ? row.a : '') + '" placeholder="' + esc(num(m0.p) > 18 ? String(num(m0.p) - 18) : 'mm') + '"></div>' +
       '<div class="campo"><label class="l">Cantidad</label><input type="number" inputmode="numeric" min="1" step="1" data-piso="cant" value="' + esc(row ? (row.cant || 1) : 1) + '"></div></div>' +
       '<div class="campo" style="margin-top:8px"><label class="l">Cubre también a</label><div class="chips-sel">' + chips + '</div></div>' +
       (cubre.length ? '<div style="margin-top:6px"><button class="sec mini" data-acc="piso-suma" data-id="' + esc(id) + '">Largo = suma de la L de ' + [id].concat(cubre).map(esc).join(' + ') + ' (' + sumaPiso(id, row) + ' mm)</button></div>' : '') +
@@ -3983,7 +4392,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (soloLectura) { avisoSoloLectura(); render(); return; }
     const id = fichaSel; if (!moduloPorId(id)) return;
     let i = indicePiso(id), row = i >= 0 ? D.sueltas[i] : null;
-    const crear = () => { row = { categoria: 'Pisos', idModulo: id, cant: 1, l: '', a: '', e: 18, material: '', tcl: 2, tca: 2, observaciones: '', cubre: [] }; D.sueltas.push(row); };
+    const pm = num((moduloPorId(id) || {}).p), crear = () => { row = { categoria: 'Pisos', idModulo: id, cant: 1, l: '', a: pm > 18 ? pm - 18 : '', e: 18, material: '', tcl: 2, tca: 2, observaciones: '', cubre: [] }; D.sueltas.push(row); };
     if (el.dataset.piso === 'largo') { if (!row) { if (el.value === '') return; crear(); } row.l = el.value === '' ? '' : Number(el.value); }
     else if (el.dataset.piso === 'ancho') { if (!row) { if (el.value === '') return; crear(); } row.a = el.value === '' ? '' : Number(el.value); }
     else if (el.dataset.piso === 'cant') { if (!row) crear(); const n = Math.floor(Number(el.value)); row.cant = n > 0 ? n : 1; }
@@ -4019,7 +4428,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     pu: ['Pu', 'Push', 'var(--s-puertas)'], mj: ['Mj', 'Con manija', 'var(--s-puertas)'], bu: ['Bñ', 'Buña', 'var(--s-puertas)'], ab: ['Ab', 'Abatible', 'var(--s-puertas)'],
     cs: ['CS', 'Cierre suave', 'var(--s-puertas)'],
     ap: ['Ap', 'Aplicados', 'var(--s-sueltas)'], aj: ['Aj', 'Ajustes', 'var(--s-sueltas)'], ot: ['Ot', 'Otros', 'var(--s-sueltas)'],
-    dg: ['Dg', 'Piezas a Tapacantos / Dilegno', 'var(--s-tapa)'], tl: ['Tl', 'Corte en taller', 'var(--s-taller)'], ph: ['PH', 'Puertas ya hechas', 'var(--s-puertas)'], ta: ['Ta', 'Tapa', 'var(--s-sueltas)'],
+    dg: ['Dg', 'Piezas a Tapacantos / Dilegno', 'var(--s-tapa)'], tl: ['Tl', 'Corte en taller', 'var(--s-taller)'], lb: ['Lb', 'Laterales sobre la base', 'var(--s-neutro)'], ph: ['PH', 'Puertas ya hechas', 'var(--s-puertas)'], ta: ['Ta', 'Tapa', 'var(--s-sueltas)'],
   };
   function chipsDeModulo(x) {
     const id = String(x.id).trim(), out = new Map();
@@ -4054,6 +4463,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const dg = D.tapacantos.filter(r => String(r.idModulo).trim() === id).length; if (dg) poner('dg', dg);
     const tl = cortesTallerDe(x).length; if (tl) poner('tl', tl);
     if (x.puertasHechas === true) poner('ph');
+    if (x.latSobreBase === true) poner('lb');
     return Array.from(out.values());
   }
   const ASA = '<svg viewBox="0 0 12 18" width="12" height="18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg>';
@@ -4071,6 +4481,10 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   function leyendaChips() {
     return '<details class="f-ley"><summary>Qué significa cada color</summary><div class="f-ley-l">' + chipsLeyenda().map(c => '<div>' + chipHtml({ letras: c[0], color: c[2], n: 0, tit: c[1] }) + ' <span>' + esc(c[1]) + '</span></div>').join('') + '<p class="hint" style="margin:6px 0 0">El número es la cantidad. Pasá el cursor (o mantené apretado) sobre un chip para ver el detalle.</p></div></details>';
   }
+  // Esquema del armado: la base (resaltada) entre los laterales, o por debajo de ellos.
+  const conTecho = (m) => !!(M.CATALOGO[m.tipo] || {}).tieneTecho;
+  const txtArmado = (m) => m.latSobreBase === true ? (conTecho(m) ? 'Laterales entre base y techo' : 'Laterales sobre la base') : (conTecho(m) ? 'Base y techo entre laterales' : 'Base entre laterales');
+  const icoArmado = (sobre, techo) => '<svg viewBox="0 0 26 22" width="26" height="22" aria-hidden="true"><g fill="currentColor" opacity=".45"><rect x="2" y="' + (sobre && techo ? 7 : 2) + '" width="4" height="' + (sobre ? (techo ? 8 : 13) : 18) + '"/><rect x="20" y="' + (sobre && techo ? 7 : 2) + '" width="4" height="' + (sobre ? (techo ? 8 : 13) : 18) + '"/></g><g fill="var(--madera, currentColor)">' + (techo ? '<rect x="' + (sobre ? 2 : 7) + '" y="2" width="' + (sobre ? 22 : 12) + '" height="4"/>' : '') + '<rect x="' + (sobre ? 2 : 7) + '" y="16" width="' + (sobre ? 22 : 12) + '" height="4"/></g></svg>';
   function vistaFicha() {
     if (!D.modulos.length) {
       return '<div class="card"><h2>Fichas de módulos</h2><p class="hint">Cada módulo con todo lo suyo en una sola pantalla: medidas, puertas, cajones, excepciones de material y piezas sueltas, con las piezas calculándose a medida que escribís.</p><div class="vacio">Todavía no hay módulos.</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button data-acc="f-nuevo">+ Módulo</button><button class="sec" data-acc="tipo-nuevo">+ Módulo tipo</button></div></div>';
@@ -4093,7 +4507,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const col = (k) => camposMod.find(c => c.k === k);
     const campo = (k) => campoFicha('modulos', idx, col(k), m);
     const av = avisosDeModulo(id);
-    const avHtml = av.length ? '<div class="avisos" style="margin:0 0 10px"><ul style="margin:0">' + av.map(a => '<li>' + esc(a.texto) + '</li>').join('') + '</ul></div>' : '';
+    const avHtml = av.length ? '<div class="avisos" style="margin:0 0 10px"><ul style="margin:0">' + av.map(a => '<li>' + esc(a.texto) + (a.codigo === 'columna-parante' && !soloLectura ? ' <button class="sec mini" data-acc="f-parante">Sumar el segundo parante</button>' : '') + '</li>').join('') + '</ul></div>' : '';
 
     const cabecera = '<div class="f-cab"><span class="id-pill id-grande" data-tipo="' + tipoKey(m.tipo) + '">' + esc(id) + '</span><span class="chip">' + esc(m.ambiente || '—') + '</span><span class="chip chip-tipo" data-tipo="' + tipoKey(m.tipo) + '">' + esc(m.tipo || '—') + '</span>' +
       '<span style="flex:1"></span><button class="mini" data-acc="f-guardar" title="Guardar el proyecto con este módulo">' + ICO.save + ' Guardar módulo</button><button class="sec mini" data-acc="f-tipo-guardar" title="Guardar este módulo como plantilla">☆ Guardar como tipo</button><button class="peligro mini f-borrar" data-acc="f-borrar-mod" title="Borrar módulo" aria-label="Borrar módulo">' + ICO.trash + '</button></div>' + avHtml;
@@ -4102,13 +4516,16 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       '<div class="f-fila2 f-medidas"><div class="fcol">' + campo('h') + campo('l') + campo('p') + '</div><div class="fcol">' + campo('eMovil') + campo('eFijo') + campo('pteExtra') + '</div></div>' +
       '<div class="f-mat">' + campoFicha('modulos', idx, col('material'), m) + '</div>' +
       '<div class="f-fila2 f-checks"><div class="campo"><label class="l">Fondo</label>' + interiorCelda('modulos', idx, col('fondo'), m) + '</div>' +
-      '<div class="campo"><label class="l" title="Marcalo si las puertas de este módulo ya están hechas y no tienen que entrar al despiece">Puertas ya hechas</label>' + interiorCelda('modulos', idx, col('puertasHechas'), m) + '</div></div>' +
+      '<div class="campo"><label class="l" title="Marcalo si las puertas de este módulo ya están hechas y no tienen que entrar al despiece">Puertas ya hechas</label>' + interiorCelda('modulos', idx, col('puertasHechas'), m) + '</div>' +
+      '<div class="campo f-armado"><label class="l" id="l-armado">Base y laterales</label><button type="button" class="sec" data-acc="f-armado" aria-pressed="' + (m.latSobreBase === true) + '" aria-labelledby="l-armado t-armado" title="Tocá para invertir">' + icoArmado(m.latSobreBase === true, conTecho(m)) + '<span id="t-armado">' + txtArmado(m) + '</span></button></div></div>' +
       '<div class="campo" style="margin-top:8px"><label class="l">Observaciones</label>' + interiorCelda('modulos', idx, col('observaciones'), m) + '</div></div>';
 
     const cat = M.CATALOGO[m.tipo] || {};
     const hayCajones = D.cajones.some(r => String(r.idModulo).trim() === id);
     const sPuertas = seccionFicha('Puertas', 'puertas', id, '+ Puerta', { extraTh: 'Medida', extraTd: (r) => { const t = medidaPuerta(r); return t ? '<span class="pill-f">' + esc(t) + '</span>' : ''; }, ayuda: m.puertasHechas === true ? 'Marcado como “Puertas ya hechas”: estas puertas no entran al despiece.' : (cat.puertaObligatoria ? 'Este tipo de módulo lleva puertas.' : '') });
-    const sCajones = (cat.cajonera || hayCajones) ? seccionFicha('Cajones', 'cajones', id, '+ Cajón') : '';
+    const btnInterno = '<button class="sec mini" data-acc="f-add" data-t="cajones" data-interno="1">+ Cajón interno</button>';
+    const ayCaj = (M.CORREDERAS[D.proyecto.corredera] ? '' : 'Elegí la corredera una sola vez, en la pestaña Proyecto. ') + 'Con la corredera, el alto del frente y el módulo, la app propone las medidas. Lo que escribas a mano no se toca.';
+    const sCajones = (cat.cajonera || hayCajones || m.tipo === 'Bajos' || m.tipo === 'Columna') ? seccionFicha('Cajones', 'cajones', id, cat.cajonera ? '+ Cajón' : '+ Cajón interno', cat.cajonera ? { extraBtn: btnInterno, ayuda: ayCaj } : { interno: true, ayuda: hayCajones ? ayCaj + ' Si la puerta tapa parte del cajón, cargá cuánto descontar del ancho.' : 'Para cajones que van detrás de la puerta.' }) : '';
     const sOver = seccionFicha('Material distinto en alguna pieza', 'overrides', id, '+ Excepción');
     const sSueltas = seccionFicha('Piezas sueltas de este módulo', 'sueltas', id, '+ Pieza');
     const sTap = seccionCorteTaller(id, m) + seccionTapacantos(id);
@@ -4124,7 +4541,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         : '<div class="vacio">Este módulo todavía no genera piezas. Completá tipo, H, L y P.</div>';
       if (prov) vivo += '<p class="hint" style="margin:8px 0 0">Además, ' + prov + ' pieza(s) de este módulo van al proveedor (no figuran arriba).</p>';
     }
-    const sVivo = '<div class="fsec"><h4>Así va saliendo <span class="hint" style="font-weight:400">(se actualiza al escribir)</span></h4>' + vivo + '</div>';
+    const sVivo = '<div class="fsec"><h4>Así va saliendo <span class="hint" style="font-weight:400">(se actualiza al escribir)</span></h4>' + vivo + '</div>', sDib = dibujoModulo(m);
 
     return '<div class="ficha"><div class="f-lista"><div class="f-botones"><button data-acc="f-nuevo">+ Módulo</button><button class="sec" data-acc="tipo-nuevo">+ Módulo tipo</button>' + (fichaCerrada ? '' : '<button class="sec" data-acc="f-duplicar">Duplicar ' + esc(id) + ' ×…</button>') + (D.modulos.length > 1 ? btnSel('lista-mod', 'sec') : '') + (!fichaCerrada && copiasDe(id).length ? '<button class="sec" data-acc="f-aplicar-copias" title="Copia los datos de ' + esc(id) + ' a los módulos duplicados a partir de él">Aplicar ' + esc(id) + ' a sus ' + copiasDe(id).length + ' copias…</button>' : '') + '</div>' + (enSel('lista-mod') ? barraSel('lista-mod') : '') + leyendaChips() + '<div class="f-items">' + lista + '</div></div>' +
       (fichaCerrada ? '<div class="f-detalle f-cerrada"><div class="vacio">Tocá un módulo para ver su ficha.</div></div></div>' : '<div class="f-detalle">' + cabecera + cuerpoFicha() + '<div class="f-guardar-pie"><button data-acc="f-guardar">' + ICO.save + ' Guardar módulo ' + esc(id) + '</button></div></div></div>');
@@ -4136,6 +4553,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       if (sCajones) tabs.push(['cajones', 'Cajones', 'cajones', 'cajones', sCajones]);
       if (m.tipo !== 'Nicho Abierto' || hayPuertas || sPerfil || sPiso) tabs.push(['puertas', 'Puertas', 'puertas', 'puertas', sPuertas + sPerfil + sPiso]);
       tabs.push(['material', 'Material', 'material', 'material', sOver], ['sueltas', 'Sueltas', 'sueltas', 'sueltas', sSueltas], ['envios', 'Envíos', 'taller', 'taller', sTap]);
+      if (!ancho && sDib) tabs.push(['dibujo', 'Dibujo', 'piso', 'neutro', sDib]);
       if (!ancho) tabs.push(['salida', 'Resultado', 'salida', 'neutro', sVivo]);
       const act = tabs.some(t => t[0] === fichaTab) ? fichaTab : 'med';
       const porTab = {};
@@ -4143,7 +4561,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const marca = (k) => porTab[k] ? '<i class="f-tab-av" title="' + esc(porTab[k].join('\n')) + '">⚠ ' + porTab[k].length + '</i>' : '';
       const barra = '<div class="f-tabs no-print" role="tablist">' + tabs.map(([k, t, ic, c]) => '<button type="button" role="tab" class="f-tab' + (k === act ? ' on' : '') + '" aria-selected="' + (k === act) + '" data-ftab="' + k + '" data-sec="' + c + '"' + (porTab[k] ? ' aria-label="' + t + ': ' + porTab[k].length + ' aviso' + (porTab[k].length > 1 ? 's' : '') + '"' : '') + '>' + secIco(ic, 18) + '<span>' + t + '</span>' + marca(k) + '</button>').join('') + '</div>';
       const paneles = tabs.map(([k, , , , html]) => '<div class="f-p" data-p="' + k + '"' + (k === act ? '' : ' hidden') + '>' + html + '</div>').join('');
-      return ancho ? '<div class="f-cuerpo con-lado"><div style="min-width:0">' + barra + paneles + '</div><div class="f-lado" style="min-width:0">' + sVivo + '</div></div>' : '<div class="f-cuerpo">' + barra + paneles + '</div>';
+      return ancho ? '<div class="f-cuerpo con-lado"><div style="min-width:0">' + barra + paneles + '</div><div class="f-lado" style="min-width:0">' + sDib + sVivo + '</div></div>' : '<div class="f-cuerpo">' + barra + paneles + '</div>';
     }
   }
 
@@ -4175,7 +4593,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     return D.modulos.filter(x => x !== m && x.grupoCopias === m.grupoCopias);
   }
   const REPLICAR = [
-    ['datos', 'Datos del módulo', 'Tipo, medidas H/L/P, material, estantes, parante extra, fondo, puertas hechas y observaciones.'],
+    ['datos', 'Datos del módulo', 'Tipo, medidas H/L/P, material, estantes, parante extra, fondo, si la base (y el techo) van entre los laterales o por fuera, puertas hechas y observaciones.'],
     ['puertas', 'Puertas', 'Las filas de puertas.'],
     ['cajones', 'Cajones', 'Las filas de cajones.'],
     ['sueltas', 'Piezas sueltas', 'Las piezas sueltas del módulo.'],
@@ -4291,7 +4709,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     });
     return orden.length ? orden.map(k => {
       const g = grupos[k];
-      return '<div class="jony-grupo"><div class="jony-grupo-titulo">' + esc(g.material + (g.espesor ? ' · ' + g.espesor + ' mm' : '')) + '</div><div class="tabla-wrap"><table class="tabla-corte"><thead><tr><th>Largo</th><th>Ancho</th><th>Cant.</th><th>TC Largo</th><th>TC Ancho</th></tr></thead><tbody>' +
+      return '<div class="jony-grupo"><div class="jony-grupo-titulo">' + esc(g.material + (g.espesor ? ' · ' + g.espesor + ' mm' : '') + ((Equiv.de(g.material) || {}).laqueado ? ' · MDF crudo, para laquear' : '')) + '</div><div class="tabla-wrap"><table class="tabla-corte"><thead><tr><th>Largo</th><th>Ancho</th><th>Cant.</th><th>TC Largo</th><th>TC Ancho</th></tr></thead><tbody>' +
         g.orden.map(kf => { const f = g.filas[kf]; return '<tr><td class="n">' + f.largo + '</td><td class="n">' + f.ancho + '</td><td class="n">' + f.cantidad + '</td><td class="n">' + f.tapLargo + '</td><td class="n">' + f.tapAncho + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
     }).join('') : '<div class="vacio">Todavía no hay datos.</div>';
   }
@@ -4328,7 +4746,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   function vistaCortes() {
     if (!R || !R.ok) return sinResultado();
     const P = R.proveedor;
-    let h = '<div class="card"><div class="barra"><div><h2>Dilegno · piezas para el proveedor <span class="chip">' + P.length + '</span></h2></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sec mini" data-acc="prov-csv">Descargar CSV</button><button class="sec mini" data-acc="prov-json">Descargar JSON Dilegno</button></div></div>' +
+    let h = '<div class="card"><div class="barra"><div><h2>Dilegno · piezas para el proveedor <span class="chip">' + P.length + '</span></h2></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini" data-acc="prov-todo">Cargar todo el proyecto</button><button class="sec mini" data-acc="prov-csv">Descargar CSV</button><button class="sec mini" data-acc="prov-json">Descargar JSON Dilegno</button></div></div>' +
       '<p class="hint">Son las piezas cargadas en “Tapacantos”. También figuran en la lista de cortes por material de más abajo. El JSON se arma en el formato de Dilegno (un archivo por placa, en un .zip si hay más de una): necesita el catálogo completo de Dilegno cargado (con medidas y veta). “Gira” siempre es automático: gira si la placa no tiene veta.</p>';
     h += P.length ? '<div class="tabla-wrap"><table class="tabla-corte"><thead><tr><th>ID Módulo</th><th>Pieza</th><th>Material</th><th>Material placa</th><th>Tap. principal</th><th>Tap. secundario</th><th>L</th><th>A</th><th>E</th><th>Cant.</th><th>Gira</th><th>Arr.</th><th>Ab.</th><th>Izq.</th><th>Der.</th></tr></thead><tbody>' +
       P.map(f => '<tr' + claseControlProv(f) + '><td>' + (f.idModulo ? lnkMod(f.idModulo, '<span class="id-pill">' + esc(f.idModulo) + '</span>') : '') + '</td><td>' + lnkMod(f.idModulo, esc(f.pieza)) + '</td><td class="mat">' + esc(f.material) + '</td><td>' + esc(f.materialPlaca) + '</td><td>' + esc(f.tapacantoPrincipal) + '</td><td>' + esc(f.tapacantoSecundario) + '</td><td class="n">' + f.largo + '</td><td class="n">' + f.ancho + '</td><td class="n">' + f.espesor + '</td><td class="n">' + f.cantidad + '</td><td class="n">' + (giraDe(f) ? 'Sí' : 'No') + '</td><td class="n">' + f.arr + '</td><td class="n">' + f.ab + '</td><td class="n">' + f.izq + '</td><td class="n">' + f.der + '</td></tr>').join('') + '</tbody></table></div>'
@@ -4366,17 +4784,6 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       '<div style="display:flex;gap:8px;margin-bottom:10px"><input id="nuevo-' + clave + '" data-nuevo="' + clave + '" placeholder="' + placeholder + '" style="flex:1"><button data-acc="lista-add" data-clave="' + clave + '">+ Agregar</button></div>' +
       '<textarea data-compl="' + clave + '" style="min-height:120px">' + esc(lista.join('\n')) + '</textarea></div>';
   }
-  // Materiales: lista compartida por todo el equipo, guardada en el repositorio privado (catalogo/listas.json).
-  function tarjetaMateriales() {
-    const lista = St.materialesCompartidos(), est = St.materialesEstado(), gh = St.ghListo();
-    const estado = !gh ? '<span class="chip">Sólo en este navegador · conectá GitHub para compartirla</span>'
-      : (est.pendiente ? '<span class="chip" style="color:var(--warn)">Cambios sin subir a GitHub</span>' : '<span class="chip" style="color:var(--ok)">Sincronizada con GitHub</span>');
-    return '<div class="card"><div class="barra"><div><h2>Materiales <span class="chip">' + lista.length + '</span></h2></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' + estado +
-      (gh ? '<button class="sec mini" data-acc="mat-subir">Guardar en GitHub</button><button class="sec mini" data-acc="mat-traer">Traer de GitHub</button>' : '') + '</div></div>' +
-      '<p class="hint">Lista compartida por todo el equipo: aparece como sugerencia en todos los campos de material de cualquier proyecto. Al agregar, quitar o cambiar un material se guarda en GitHub automáticamente.</p>' +
-      '<div style="display:flex;gap:8px;margin-bottom:10px"><input id="matNuevo" placeholder="Nuevo material, ej. Roble Natural" style="flex:1"><button data-acc="mat-add">+ Agregar</button></div>' +
-      '<textarea data-matlista style="min-height:180px">' + esc(lista.join('\n')) + '</textarea></div>';
-  }
   let timerMat = null;
   function chipListas() {
     const est = St.compEstado();
@@ -4391,13 +4798,14 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       (enSel('l:tipo') && lista.length ? barraSel('l:tipo') : '') +
       (lista.length ? lista.map((x, i) => '<div class="pieza-row">' + (enSel('l:tipo') ? chkSel('l:tipo', 'tipo:' + String(x.nombre).toLowerCase(), 'tipo:' + String(x.nombre).toLowerCase()) : '') + '<span style="flex:1"><strong>' + esc(x.nombre) + '</strong> · ' + esc(describirTipo(x)) + '</span><button class="peligro ico" data-acc="tipo-del" data-i="' + i + '" title="Eliminar plantilla" aria-label="Eliminar plantilla">' + ICO.trash + '</button></div>').join('') : '<div class="vacio">Todavía no hay plantillas.</div>') + '</div>';
   }
+  // Materiales: cada color con su equivalencia. Se guarda en el repositorio privado (catalogo/listas.json).
   function tarjetaMateriales() {
-    const lista = St.materialesCompartidos(), gh = St.ghListo();
-    return '<div class="card"><div class="barra"><div><h2>Materiales <span class="chip">' + lista.length + '</span></h2></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' + chipListas() +
+    const lista = St.materialesCompartidos().slice().sort((a, b) => a.localeCompare(b, 'es')), gh = St.ghListo(), faltan = lista.filter(x => !Equiv.de(x)).length;
+    return '<div class="card" id="card-mats"><div class="barra"><div><h2>Materiales <span class="chip">' + lista.length + '</span></h2></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' + chipListas() +
       (gh ? '<button class="sec mini" data-acc="mat-subir">Guardar en GitHub</button><button class="sec mini" data-acc="mat-traer">Traer de GitHub</button>' : '') + '</div></div>' +
-      '<p class="hint">Lista compartida por todo el equipo: aparece como sugerencia en todos los campos de material de cualquier proyecto. Al agregar, quitar o cambiar un material se guarda en GitHub automáticamente.</p>' +
-      '<div style="display:flex;gap:8px;margin-bottom:10px"><input id="matNuevo" placeholder="Nuevo material, ej. Roble Natural" style="flex:1"><button data-acc="mat-add">+ Agregar</button></div>' +
-      '<textarea data-matlista style="min-height:180px">' + esc(lista.join('\n')) + '</textarea></div>';
+      '<p class="hint">Los colores de todo el equipo, con la placa, el fondo y el canto de Dilegno que les corresponden. Se guardan solos en GitHub.' + (faltan ? ' <strong>' + (faltan === 1 ? 'Falta 1 equivalencia.' : 'Faltan ' + faltan + ' equivalencias.') + '</strong>' : '') + '</p>' +
+      '<div style="margin-bottom:10px"><button data-acc="mat-add">+ Agregar un color</button></div>' +
+      lista.map(x => { const e = Equiv.de(x); return '<div class="mat-f"><span><strong>' + esc(x) + '</strong><small' + (e ? '' : ' class="falta"') + '>' + esc(eqResumen(e)) + '</small></span><button class="sec mini" data-acc="mat-eq" data-mat="' + esc(x) + '">' + (e ? 'Editar' : 'Elegir') + '</button><button class="peligro ico" data-acc="mat-del" data-mat="' + esc(x) + '" title="Quitar de la lista" aria-label="Quitar ' + esc(x) + '">' + ICO.trash + '</button></div>'; }).join('') + '</div>';
   }
   // Si un cambio deja una lista con muy poco de lo que tenía (por ejemplo, se vació por accidente), pide confirmación y hace un respaldo antes.
   async function protegerReduccion(antes, despues, que) {
@@ -4448,8 +4856,10 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   const AG_ETAPAS = ['inicio', 'consulta', 'presupuesto', 'medición', 'diseño', 'producción', 'instalación', 'entrega'];
   const AG_ESTADOS = [['pendiente', 'Pendiente'], ['en_curso', 'En curso'], ['en_espera', 'En espera'], ['hecha', 'Hecha']];
   const AG_PROPUESTA_BASE = ['inicio', 'medición', 'producción', 'instalación', 'entrega'];
-  // Días que “pesa” el tramo anterior a cada etapa. Son valores de arranque: se calibran con las fechas reales (fechaReal).
-  const AG_PESOS = { inicio: 0, consulta: 3, presupuesto: 5, 'medición': 7, 'diseño': 10, 'producción': 20, 'instalación': 5, entrega: 2 };
+  // Días hábiles que lleva cada etapa (María y Seba, 23/12/26). El diseño suma 3 de cambios del cliente; la producción, 10 de Dilegno y 20 si va laqueado.
+  const AG_TAM = { chica: ['Chica (hasta 8 módulos)', 5, 3], mediana: ['Mediana (9 a 15)', 10, 5], grande: ['Grande (más de 15)', 15, 10] };
+  function agTamDe(n) { return n > 15 ? 'grande' : n > 8 ? 'mediana' : 'chica'; }
+  function agPlazos(tam, laca) { const t = AG_TAM[tam] || AG_TAM.mediana; return { inicio: 0, consulta: 0, presupuesto: 5, 'medición': 5, 'diseño': 13, 'producción': 10 + t[1] + (laca ? 20 : 0), 'instalación': t[2], entrega: 0 }; }
   const AG_ROTULO = { verde: 'A tiempo', amarillo: 'Ajustado', rojo: 'Atrasado', hecha: 'Hecha', terminado: 'Terminado', sin: 'Sin etapas' };
 
   function agParse(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null; }
@@ -4468,14 +4878,22 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   function agDiasTxt(n) { return n + (n === 1 ? ' día' : ' días'); }
   function agRel(d) { return d === 0 ? 'hoy' : d === 1 ? 'mañana' : d === -1 ? 'ayer' : d > 0 ? 'en ' + d + ' días' : 'hace ' + (-d) + ' días'; }
 
-  // Reparte las etapas entre el alta y la entrega según los pesos de arriba. Devuelve [{etapa, fecha}] de TODAS las etapas;
-  // quien arma el plan elige cuáles usar (así una etapa cae en la misma fecha elija lo que elija).
-  function agProponer(alta, entrega) {
-    if (!agParse(alta) || !agParse(entrega)) return [];
-    const span = Math.max(0, agDias(alta, entrega));
-    let total = 0; AG_ETAPAS.forEach(e => { total += AG_PESOS[e]; });
-    let acum = 0;
-    return AG_ETAPAS.map(e => { acum += AG_PESOS[e]; return { etapa: e, fecha: agSumarDias(alta, total ? Math.round(acum / total * span) : 0) }; });
+  function agHabil(iso) { const d = agParse(iso); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); return agISO(d); }
+  function agSumarHabiles(iso, n) { const d = agParse(iso); while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) n--; } return agISO(d); }
+  function agHabilesEntre(a, b) { let n = 0; const d = agParse(a), h = agParse(b); while (d < h) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) n++; } return n; }
+  // Propone la fecha de cada etapa contando días hábiles desde el alta (los feriados no se descuentan). Sin entrega cargada, propone la primera posible.
+  // Si la entrega no da el tiempo, las etapas se acortan todas en la misma proporción.
+  function agProponer(alta, entrega, tam, laca) {
+    if (!agParse(alta)) return [];
+    const pz = agPlazos(tam, laca); let total = 0, acum = 0; AG_ETAPAS.forEach(e => { total += pz[e]; });
+    const hay = agParse(entrega) ? agHabilesEntre(alta, entrega) : total, f = Math.min(1, hay / total);
+    return AG_ETAPAS.map(e => { acum += pz[e]; return { etapa: e, fecha: e === 'entrega' && agParse(entrega) ? entrega : acum ? agSumarHabiles(alta, Math.floor(acum * f)) : alta }; });
+  }
+  // Al cambiar la entrega se corren todas las etapas sin hacer (menos el inicio) la misma cantidad de días; si caen en fin de semana, pasan al lunes.
+  function agCorrer(etapas, entrega) {
+    const ent = etapas.find(e => e.etapa === 'entrega'); if (!ent || !agParse(entrega)) return [];
+    const d = agDias(ent.fecha, entrega); if (!d) return [];
+    return etapas.filter(e => e !== ent && e.etapa !== 'inicio' && e.estado !== 'hecha').map(e => { let a = agHabil(agSumarDias(e.fecha, d)); if (a > entrega) a = entrega; return { id: e.id, etapa: e.etapa, de: e.fecha, a }; }).filter(x => x.de !== x.a);
   }
 
   // Semáforo de UNA etapa: verde si faltan más de “margen” días, amarillo si faltan margen o menos, rojo si ya pasó y no está hecha.
@@ -4520,7 +4938,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   const AG_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbz2VQgfKzFSw2UxHPF6oBI72fI-YSgfhnZREE4VMXSIT1Pr3LwWWATLqPzuWXzTf9-h/exec';
   const AG_RUTA_JSON = 'catalogo/agenda.json';      // { "url": "https://script.google.com/macros/s/…/exec" }
   const AG_K = 'despiece:agenda', AG_KC = 'despiece:agenda:cache', AG_KU = 'despiece:agenda:url', AG_KV = 'despiece:agenda:vista';
-  const AG = { cfg: { clave: '', margen: 7, urlManual: '' }, url: '', urlOrigen: '', urlPromesa: null, renombrando: false, datos: null, hora: '', cargando: false, refrescado: false, error: '', abiertos: {}, mats: {}, matsPedido: {}, plan: null, otro: null, planOtro: null, verPlanDe: '', ocupado: false, verConfig: false, vista: 'cron', calOff: 0, abriendo: '' };
+  const AG = { cfg: { clave: '', margen: 7, urlManual: '' }, url: '', urlOrigen: '', urlPromesa: null, renombrando: false, datos: null, hora: '', cargando: false, refrescado: false, error: '', abiertos: {}, mats: {}, matsPedido: {}, com: {}, comTxt: {}, op: null, avisado: false, plan: null, otro: null, planOtro: null, verPlanDe: '', ocupado: false, verConfig: false, vista: 'cron', calOff: 0, abriendo: '' };
   function agNormCfg(o) {
     o = o || {}; const m = Math.floor(Number(o.margen));
     const um = String(o.urlManual || o.url || '').trim();
@@ -4615,7 +5033,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       await agTraerUrl();
       AG.datos = await agLlamar('leerTodos') || {};
       AG.hora = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
-      agGuardarCache();
+      agGuardarCache(); setTimeout(agAvisarAlEntrar, 700);
     } catch (e) { AG.error = e.message; }
     AG.cargando = false; agRender();
   }
@@ -4702,6 +5120,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       if (!ok) { toast('El calendario sigue con el nombre "' + viejo + '".'); return; }
       toast('Cambiando el nombre en el calendario…');
       const r = await agLlamar('renombrarProyecto', { de: viejo, a: nuevo });
+      if (St.ghListo()) { try { await St.ghComentariosMover(viejo, nuevo); } catch (e) { toast('Los comentarios quedaron con el nombre anterior: ' + e.message, 'err'); } } delete AG.com[viejo]; delete AG.com[nuevo];
       if (AG.datos && AG.datos[viejo]) { AG.datos[nuevo] = AG.datos[viejo].map(e => Object.assign({}, e, { proyecto: nuevo })); delete AG.datos[viejo]; agGuardarCache(); }
       delete AG.mats[viejo]; delete AG.mats[nuevo]; delete AG.matsPedido[viejo]; delete AG.matsPedido[nuevo];
       if (AG.abiertos[viejo]) { AG.abiertos[nuevo] = true; delete AG.abiertos[viejo]; }
@@ -4715,11 +5134,18 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   // Plan de etapas: se propone con el alta y la entrega, se ajusta a mano y recién al confirmar se crea en el calendario.
   // Sirve para el proyecto abierto (sin argumento) o para otro proyecto que se cargue desde la Agenda (AG.otro).
   // Al cambiar el alta o la entrega se vuelven a proponer sólo las fechas que no se tocaron a mano; las editadas (manual) se conservan.
+  // Tamaño y laqueado: salen del despiece abierto; se pueden cambiar en el formulario.
+  function agOpPlan(o) {
+    if (o) return { tam: o.tam || 'mediana', laca: o.laca === true };
+    const e = AG.op && AG.op.de === D.meta.id ? AG.op : {};
+    const cols = [D.proyecto.materialProyecto, D.proyecto.materialInteriores, D.proyecto.materialFrentesBajos, D.proyecto.materialFrentesAlacenas].concat(D.modulos.map(m => m.material), D.sueltas.map(m => m.material), D.overrides.map(m => m.material));
+    return { tam: e.tam || (D.modulos.length ? agTamDe(D.modulos.length) : 'mediana'), laca: e.laca !== undefined ? e.laca : cols.some(c => c && (Equiv.de(c) || {}).laqueado) };
+  }
   function agPlanActual(o) {
-    const p = o || D.proyecto, slot = o ? 'planOtro' : 'plan', key = [p.nombre, p.fecha, p.fechaEntrega].join('|');
+    const p = o || D.proyecto, slot = o ? 'planOtro' : 'plan', op = agOpPlan(o), key = [p.nombre, p.fecha, p.fechaEntrega, op.tam, op.laca].join('|');
     const pl = AG[slot];
     if (!pl || pl.key !== key) {
-      const prop = agProponer(p.fecha, p.fechaEntrega);
+      const prop = agProponer(p.fecha, p.fechaEntrega, op.tam, op.laca);
       const prev = (pl && (o || pl.nombre === p.nombre)) ? pl.filas : null;
       AG[slot] = { key, nombre: p.nombre, filas: AG_ETAPAS.map(e => {
         const x = prop.find(y => y.etapa === e), a = prev && prev.find(f => f.etapa === e);
@@ -4808,6 +5234,70 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     return h;
   }
 
+  // Entrega vencida: en rojo, y pregunta la fecha nueva.
+  const agEntregaVencida = (et) => { const e = (et || []).find(x => x.etapa === 'entrega'); return e && e.estado !== 'hecha' && e.fecha < agHoy() ? e : null; };
+  function agVencidaHtml(it) {
+    const e = agEntregaVencida(it.etapas); if (!e) return '';
+    return '<div class="ag-venc" role="alert"><strong>La entrega era el ' + esc(agFmt(e.fecha)) + '.</strong><span>¿Para cuándo la pasamos? Se corren también las etapas que faltan.</span><div><input type="date" data-ag-nueva="' + esc(e.id) + '" min="' + agHoy() + '" aria-label="Nueva fecha de entrega"><button class="mini" data-ag-reprog="' + esc(e.id) + '">Reprogramar</button><button class="sec mini" data-ag-hecha="' + esc(e.id) + '">Ya se entregó</button></div></div>';
+  }
+  // El plano más nuevo de la carpeta Planos contra el último cambio del despiece (solo para el proyecto abierto).
+  function agPlanoViejo(n) {
+    const m = AG.mats[n]; if (n !== agNombreActual() || !m || !m.datos || !D.meta.editado) return null;
+    const pl = (m.datos.archivos || []).filter(a => /^planos?$/i.test(String(a.categoria || '')) && a.modificado).map(a => String(a.modificado)).sort().pop(); if (!pl) return null;
+    const d = new Date(D.meta.editado), ed = agISO(d); return pl.slice(0, 10) < ed ? { plano: pl.slice(0, 10), despiece: ed } : null;
+  }
+  function agPlanoViejoHtml(n) { const v = agPlanoViejo(n); return v ? '<div class="ag-venc"><strong>El plano es más viejo que el despiece.</strong><span>Plano: ' + esc(agFmt(v.plano)) + '. Despiece: ' + esc(agFmt(v.despiece)) + '. Subí el nuevo a Planos y pasá el viejo a la carpeta “versiones”.</span></div>' : ''; }
+  // Comentarios del proyecto: un archivo por proyecto en GitHub.
+  function agComHtml(n) {
+    const c = AG.com[n]; let h = '';
+    if (!St.ghListo()) return '<div class="ag-com"><div class="ag-cat-t">Comentarios</div><p class="hint">Conectá GitHub para dejar comentarios.</p></div>';
+    if (!c) { setTimeout(() => agComTraer(n), 0); h = '<p class="hint">Cargando…</p>'; }
+    else if (c.cargando) h = '<p class="hint">Cargando…</p>';
+    else if (c.error) h = '<div class="ag-err">' + esc(c.error) + '</div><button class="sec mini" data-ag-com-re="' + esc(n) + '">Reintentar</button>';
+    else h = c.lista.map(x => '<div class="ag-com1"><p>' + esc(x.texto) + '</p><small>' + esc((x.por || 'Alguien') + ' · ' + new Date(x.fecha).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' }).replace(/\./g, '')) + '</small></div>').join('') +
+      '<div class="ag-comn"><textarea data-ag-com-t="' + esc(n) + '" rows="2" placeholder="Escribí un comentario" aria-label="Comentario sobre ' + esc(n) + '">' + esc(AG.comTxt[n] || '') + '</textarea><button class="mini" data-ag-com-ok="' + esc(n) + '"' + (c.enviando ? ' disabled' : '') + '>' + (c.enviando ? 'Guardando…' : 'Agregar') + '</button></div>';
+    return '<div class="ag-com"><div class="ag-cat-t">Comentarios' + (c && c.lista && c.lista.length ? ' <span class="chip">' + c.lista.length + '</span>' : '') + '</div>' + h + '</div>';
+  }
+  async function agComTraer(n) {
+    if (AG.com[n] && (AG.com[n].cargando || AG.com[n].lista)) return;
+    AG.com[n] = { cargando: true };
+    try { AG.com[n] = { lista: await St.ghComentarios(n) }; } catch (e) { AG.com[n] = { error: 'No pude traer los comentarios: ' + e.message }; }
+    agRender();
+  }
+  async function agComAgregar(n) {
+    const t = String(AG.comTxt[n] || '').trim(), c = AG.com[n]; if (!t || !c || c.enviando) return;
+    if (!St.nombreUsuario()) { await pedirNombre(); if (!St.nombreUsuario()) return; }
+    c.enviando = true; agRender();
+    try { AG.com[n] = { lista: await St.ghComentar(n, t) }; delete AG.comTxt[n]; }
+    catch (e) { c.enviando = false; toast('No se guardó el comentario: ' + e.message, 'err'); }
+    agRender();
+  }
+  // Lo que hay que mirar hoy: entregas y fechas vencidas, entregas cerca, proyectos sin entrega y planos viejos.
+  function agPendientes() {
+    const hoy = agHoy(), L = []; if (!AG.datos) return L;
+    Object.keys(AG.datos).forEach(n => {
+      const et = AG.datos[n], inf = agProyecto(et, hoy, AG.cfg.margen); if (inf.color === 'terminado' || inf.color === 'sin') return;
+      const ent = et.find(e => e.etapa === 'entrega'), venc = agEntregaVencida(et);
+      if (venc) L.push({ n, r: 0, t: 'la entrega venció el ' + agFmt(venc.fecha) + '. Falta la fecha nueva.' });
+      const pas = et.filter(e => e !== venc && e.estado !== 'hecha' && e.fecha < hoy); if (pas.length) L.push({ n, r: 1, t: pas.map(e => e.etapa + ' (' + agFmt(e.fecha) + ')').join(', ') + (pas.length === 1 ? ': se pasó la fecha.' : ': se pasaron las fechas.') });
+      if (ent && !venc && agDias(hoy, ent.fecha) <= AG.cfg.margen) L.push({ n, r: 2, t: 'se entrega ' + agRel(agDias(hoy, ent.fecha)) + '.' });
+      if (!ent) L.push({ n, r: 3, t: 'no tiene fecha de entrega.' });
+    });
+    const a = agNombreActual(); if (a && !AG.datos[a] && !D.proyecto.fechaEntrega) L.push({ n: a, r: 3, t: 'no tiene fecha de entrega.' });
+    if (a && agPlanoViejo(a)) L.push({ n: a, r: 4, t: 'el plano es más viejo que el despiece.' });
+    return L.sort((x, y) => x.r - y.r);
+  }
+  const agPendLista = () => agPendientes().map(x => '<li class="' + (x.r < 2 ? 'rojo' : '') + '"><strong>' + esc(x.n) + '</strong>: ' + esc(x.t) + '</li>').join('');
+  function agPendHtml() { const l = agPendLista(); return l ? '<div class="card no-print ag"><h2>Para mirar hoy</h2><ul class="ag-pend">' + l + '</ul></div>' : ''; }
+  // A María se le muestran al entrar, una vez por día.
+  function agAvisarAlEntrar() {
+    if (!/^(mar[ií]a?|la negra)\b/i.test(St.nombreUsuario()) || document.querySelector('dialog[open]')) return;
+    const l = agPendLista(), K = 'despiece:agenda:avisado'; if (!l) return;
+    try { if (localStorage.getItem(K) === agHoy()) return; localStorage.setItem(K, agHoy()); } catch (e) { if (AG.avisado) return; } AG.avisado = true;
+    const dlg = dialogo('<h3>Para mirar hoy</h3><ul class="ag-pend">' + l + '</ul><div class="pie-d"><button class="sec" data-r="x">Cerrar</button><button data-r="ir">Ver la agenda</button></div>');
+    dlg.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; dlg.close(); if (b.dataset.r === 'ir') { tab = 'agenda'; render(); window.scrollTo(0, 0); } });
+  }
+
   // Un proyecto de la lista. “actual” = es el proyecto abierto en la app: se marca con “Abierto” y arranca desplegado.
   function agBloqueProyecto(it, pos, actual) {
     const n = it.nombre, inf = it.info, abierto = agAbierto(n), hoy = agHoy();
@@ -4821,7 +5311,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       (inf.entrega ? '<span class="ag-ent"><small>Entrega</small>' + esc(agFmt(inf.entrega)) + '</span>' : '') + '</button>';
     if (abierto) {
       const orden = it.etapas.slice().sort((a, b) => a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0);
-      h += '<div class="ag-det"><div class="ag-abrirp"><button class="sec mini" data-ag-abrirp="' + esc(n) + '">' + (actual ? 'Ir al despiece' : 'Abrir proyecto') + '</button></div>' + orden.map(e => agFilaEtapa(e, hoy, AG.cfg.margen)).join('') + '<div class="ag-mats">' + agMatsHtml(n) + '</div></div>';
+      h += '<div class="ag-det"><div class="ag-abrirp"><button class="sec mini" data-ag-abrirp="' + esc(n) + '">' + (actual ? 'Ir al despiece' : 'Abrir proyecto') + '</button></div>' + agVencidaHtml(it) + orden.map(e => agFilaEtapa(e, hoy, AG.cfg.margen)).join('') + agComHtml(n) + '<div class="ag-mats">' + agPlanoViejoHtml(n) + agMatsHtml(n) + '</div></div>';
     }
     return h + '</div>';
   }
@@ -4861,6 +5351,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
   function agPlanFormHtml(p, otro) {
     const nombre = String(p.nombre || '').trim(), plan = agPlanActual(otro ? p : null), ya = (!otro && AG.datos && AG.datos[nombre]) || [], marca = otro ? ' data-ag-o="1"' : '';
+    const op = agOpPlan(otro ? p : null), pz = agPlazos(op.tam, op.laca), nec = AG_ETAPAS.reduce((q, e) => q + pz[e], 0), dispo = agParse(p.fecha) && agParse(p.fechaEntrega) ? agHabilesEntre(p.fecha, p.fechaEntrega) : 0;
     const filas = plan.filas.map(f => {
       const ex = ya.find(x => x.etapa === f.etapa);
       return '<div class="ag-pl"><label><input type="checkbox" data-ag-pon="' + esc(f.etapa) + '"' + marca + (f.activa ? ' checked' : '') + '> <span class="ag-en">' + esc(f.etapa) + '</span></label>' +
@@ -4871,11 +5362,13 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const campoEnt = otro ? '<input type="date" data-ag-otro="fechaEntrega" value="' + esc(p.fechaEntrega || '') + '">' : '<input type="date" data-ag-proy="fechaEntrega" value="' + esc(p.fechaEntrega || '') + '">';
     const titulo = otro ? 'Programar otro proyecto' : (ya.length ? 'Programar etapas · ' + esc(nombre) : 'Agregar a la agenda · ' + esc(nombre) + ' <span class="ag-actual-badge">Abierto</span>');
     return '<div class="card no-print ag"><h2>' + titulo + '</h2>' +
-      '<p class="hint">' + (otro ? 'Cargá un proyecto que todavía no esté en la agenda (no hace falta tenerlo abierto en la app). ' : (ya.length ? '' : 'Este proyecto todavía no está en la agenda. ')) + 'Las fechas se proponen repartiendo las etapas entre el alta y la entrega estimada. Ajustalas como quieras: los eventos se crean en el calendario recién cuando confirmás' + (ya.length ? '. Este proyecto ya tiene etapas: al confirmar sólo se actualizan sus fechas.' : '.') + '</p>' +
+      '<p class="hint">' + (otro ? 'Cargá un proyecto que todavía no esté en la agenda (no hace falta tenerlo abierto en la app). ' : (ya.length ? '' : 'Este proyecto todavía no está en la agenda. ')) + 'Las fechas se proponen con los días hábiles que lleva cada etapa, sin descontar feriados. Ajustalas como quieras: los eventos se crean en el calendario recién cuando confirmás' + (ya.length ? '. Este proyecto ya tiene etapas: al confirmar sólo se actualizan sus fechas.' : '.') + '</p>' +
       (otro ? '<div class="campo" style="margin-bottom:10px"><label class="l">Nombre del proyecto</label><input type="text" data-ag-otro="nombre" value="' + esc(p.nombre || '') + '" placeholder="Calle y número, o barrio" autocomplete="off"></div>' : '') +
       '<div class="grid2"><div class="campo"><label class="l">Alta del proyecto</label>' + campoAlta + '</div>' +
       '<div class="campo"><label class="l">Entrega estimada</label>' + campoEnt + '</div></div>' +
-      (p.fechaEntrega ? '' : '<p class="hint" style="margin-top:8px">Cargá la entrega estimada y se proponen las fechas de cada etapa.</p>') +
+      '<div class="grid2" style="margin-top:10px"><div class="campo"><label class="l">Tamaño</label><select data-ag-tam' + marca + '>' + Object.keys(AG_TAM).map(k => '<option value="' + k + '"' + (op.tam === k ? ' selected' : '') + '>' + AG_TAM[k][0] + '</option>').join('') + '</select></div>' +
+      '<label class="ag-pl" style="cursor:pointer;border:0"><input type="checkbox" data-ag-laca' + marca + (op.laca ? ' checked' : '') + '> <span>Lleva laqueado (20 días hábiles más)</span></label></div>' +
+      (!agParse(p.fecha) ? '' : p.fechaEntrega ? (dispo < nec ? '<div class="ag-err">Hasta la entrega hay ' + dispo + ' días hábiles y hacen falta ' + nec + '. Acorté todas las etapas en la misma proporción.</div>' : '') : '<p class="hint" style="margin-top:8px">Falta la entrega estimada. Con estos plazos, la primera fecha posible es el ' + esc(agFmt(agSumarHabiles(p.fecha, nec))) + '.</p>') +
       '<div class="ag-plan">' + filas + '</div>' +
       (otro ? '<label class="ag-pl" style="cursor:pointer;margin-top:6px"><input type="checkbox" data-ag-otro-carp' + (p.carpeta ? ' checked' : '') + '> <span>Crear también la carpeta en Drive (dentro de la carpeta del mes de inicio)</span></label>' : '') +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button data-ag-confirmar="' + (otro ? 'o' : '') + '"' + ((!agListo() || AG.ocupado) ? ' disabled' : '') + '>' + (AG.ocupado ? 'Creando…' : 'Confirmar y crear en el calendario') + '</button><button class="sec" data-ag-reproponer="' + (otro ? 'o' : '') + '">Proponer de nuevo</button>' +
@@ -5004,14 +5497,25 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const n = agNombreActual(); if (!n || !AG.datos || !AG.datos[n]) return [];
     const p = D.proyecto, ev = AG.datos[n], out = [];
     [['inicio', p.fecha], ['entrega', p.fechaEntrega]].forEach(([et, f]) => { const e = ev.find(x => x.etapa === et); if (e && agFechaOk(f) && e.fecha !== f) out.push({ id: e.id, etapa: et, de: e.fecha, a: f }); });
+    if (agFechaOk(p.fechaEntrega)) agCorrer(ev, p.fechaEntrega).forEach(x => out.push(x));
     return out;
   }
   function agSincHtml() {
     const dif = agDifFechas();
     const txt = dif.length
-      ? 'Las fechas de la pestaña Proyecto cambiaron: ' + dif.map(x => (x.etapa === 'inicio' ? 'alta ' : 'entrega ') + agFmt(x.de) + ' → ' + agFmt(x.a)).join(' · ') + '. Las demás etapas no se mueven.'
+      ? 'La pestaña Proyecto y el calendario tienen fechas distintas. Con las de Proyecto: ' + dif.map(x => (x.etapa === 'inicio' ? 'alta' : x.etapa) + ' ' + agFmt(x.de) + ' → ' + agFmt(x.a)).join(' · ') + '. Las etapas que ya están hechas no se mueven.'
       : 'Las fechas de alta y entrega de la pestaña Proyecto coinciden con las del calendario.';
-    return '<div class="ag-sinc"><span>' + esc(txt) + '</span><button type="button" class="mini" data-ag-sinc' + (dif.length && agListo() && !AG.ocupado ? '' : ' disabled') + '>' + (AG.ocupado ? 'Actualizando…' : 'Actualizar fechas') + '</button></div>';
+    return '<div class="ag-sinc"><span>' + esc(txt) + '</span><button type="button" class="mini" data-ag-sinc' + (dif.length && agListo() && !AG.ocupado ? '' : ' disabled') + '>' + (AG.ocupado ? 'Actualizando…' : dif.length ? 'Usar las de Proyecto' : 'Actualizar fechas') + '</button>' + (dif.length && !soloLectura && !AG.ocupado ? '<button type="button" class="sec mini" data-ag-sinc-cal>Usar las del calendario</button>' : '') + '</div>';
+  }
+  // Cambio de la entrega desde la agenda: mueve también las etapas que faltan y, si es el proyecto abierto, su fecha en Proyecto.
+  async function agMoverEntrega(id, fecha) {
+    const f = agBuscar(id); if (!f || !agParse(fecha) || AG.ocupado || f.e.fecha === fecha) return;
+    const otras = agCorrer(AG.datos[f.n], fecha); AG.ocupado = true; let ok = await agMover(id, fecha), n = 0;
+    if (ok) for (const x of otras) { if (await agMover(x.id, x.a)) n++; else { ok = false; break; } }
+    AG.ocupado = false;
+    if (ok && f.n === agNombreActual() && !soloLectura) setVal('proyecto', 0, 'fechaEntrega', fecha);
+    if (ok) toast('Entrega de ' + f.n + ': ' + agFmt(fecha) + (n ? '. Corrí ' + n + (n === 1 ? ' etapa más.' : ' etapas más.') : '.'), 'ok');
+    agRender();
   }
   async function agActualizarFechas() {
     const dif = agDifFechas(); if (!dif.length || AG.ocupado || !agListo()) return;
@@ -5050,7 +5554,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   const AG_FECHA_SEL = '[data-ag-fecha], [data-ag-proy], [data-ag-otro]';
   function agFechaCambio(el) {
     const d = el.dataset, v = el.value;
-    if (d.agFecha !== undefined) { if (agFechaOk(v)) agMover(d.agFecha, v); return; }
+    if (d.agFecha !== undefined) { if (agFechaOk(v)) { const b = agBuscar(d.agFecha); if (b && b.e.etapa === 'entrega') agMoverEntrega(d.agFecha, v); else agMover(d.agFecha, v); } return; }
+    if (d.agNueva !== undefined) return;
     if (d.agOtro !== undefined && AG.otro) { const k = d.agOtro; if (k === 'nombre') return; if (agFechaOk(v, true)) { AG.otro[k] = v; render(); } return; }
     if (d.agProy !== undefined) { if (!agFechaOk(v, true)) return; setVal('proyecto', 0, d.agProy, v); render(); }
   }
@@ -5087,7 +5592,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         (resto.length ? '<p class="hint" style="margin:-4px 0 12px">Orden de prioridad: primero los atrasados, después los ajustados; dentro de cada color, la entrega más cercana. El color de un proyecto es el de su etapa más comprometida.</p>' +
           resto.map(it => agBloqueProyecto(it, posDe[it.nombre] || 0, false)).join('') : '<p class="hint">' + aviso + '</p>') + '</div>'
       : '';
-    return cab + agCalendarioHtml() + arriba + lista + agPlanHtml(false) + ((!listo || AG.verConfig) ? agConfigHtml() : '');
+    return cab + agPendHtml() + agCalendarioHtml() + arriba + lista + agPlanHtml(false) + ((!listo || AG.verConfig) ? agConfigHtml() : '');
   }
 
   function agLeerForm() { const g = (id) => ((document.getElementById(id) || {}).value || ''); return agNormCfg({ urlManual: document.getElementById('agUrl') ? g('agUrl') : AG.cfg.urlManual, clave: g('agClave'), margen: g('agMargen') }); }
@@ -5124,9 +5629,13 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       if ((b = q('[data-ag-nav]'))) { const k = b.dataset.agNav; AG.calOff = k === 'hoy' ? 0 : AG.calOff + (k === 'sig' ? 4 : -4); render(); return; }
       if ((b = q('[data-ag-ir]'))) { agIrAProyecto(b.dataset.agIr); return; }
       if ((b = q('[data-ag-abrirp]'))) { agAbrirProyecto(b.dataset.agAbrirp); return; }
+      if (q('[data-ag-sinc-cal]')) { const ev = AG.datos[agNombreActual()] || []; [['inicio', 'fecha'], ['entrega', 'fechaEntrega']].forEach(([et, k]) => { const x = ev.find(y => y.etapa === et); if (x && agFechaOk(D.proyecto[k]) && D.proyecto[k] !== x.fecha) setVal('proyecto', 0, k, x.fecha); }); render(); return; }
       if (q('[data-ag-sinc]')) { agActualizarFechas(); return; }
       if ((b = q('[data-ag-abrir]'))) { const n = b.dataset.agAbrir; AG.abiertos[n] = !agAbierto(n); render(); return; }
       if ((b = q('[data-ag-hecha]'))) { agMarcar(b.dataset.agHecha, 'hecha'); return; }
+      if ((b = q('[data-ag-reprog]'))) { const c = document.querySelector('[data-ag-nueva="' + CSS.escape(b.dataset.agReprog) + '"]'), v = c && c.value; if (!agFechaOk(v)) { toast('Elegí la fecha nueva.', 'err'); return; } if (v < agHoy()) { toast('Esa fecha ya pasó. Elegí de hoy en adelante.', 'err'); return; } agMoverEntrega(b.dataset.agReprog, v); return; }
+      if ((b = q('[data-ag-com-ok]'))) { agComAgregar(b.dataset.agComOk); return; }
+      if ((b = q('[data-ag-com-re]'))) { delete AG.com[b.dataset.agComRe]; render(); return; }
       if ((b = q('[data-ag-mats]'))) { agMateriales(b.dataset.agMats); return; }
       if ((b = q('[data-ag-carpeta]'))) { agCrearCarpeta(b.dataset.agCarpeta); return; }
       if (q('[data-ag-actualizar]')) { AG.error = ''; agCargar(); return; }
@@ -5165,6 +5674,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       if (el.matches && el.matches(AG_FECHA_SEL) && el.type === 'date') { if (el._agTecla && el._agFoco) { el._agPend = true; return; } el._agTecla = false; agFechaCambio(el); return; }
       if (el.dataset.agPon !== undefined) { const f = agPlanActual(el.dataset.agO ? AG.otro : null).filas.find(x => x.etapa === el.dataset.agPon); if (f) f.activa = el.checked; return; }
       if (el.dataset.agPfecha !== undefined) { const f = agPlanActual(el.dataset.agO ? AG.otro : null).filas.find(x => x.etapa === el.dataset.agPfecha); if (f && agFechaOk(el.value, true)) { f.fecha = el.value; f.manual = true; } return; }
+      if (el.dataset.agTam !== undefined || el.dataset.agLaca !== undefined) { const cu = agOpPlan(el.dataset.agO ? AG.otro : null); if (el.dataset.agTam !== undefined) cu.tam = el.value; else cu.laca = el.checked; if (el.dataset.agO) Object.assign(AG.otro, cu); else AG.op = Object.assign(cu, { de: D.meta.id }); render(); return; }
       if (el.dataset.agOtroCarp !== undefined && AG.otro) { AG.otro.carpeta = el.checked; return; }
       if (el.dataset.agOtro !== undefined && AG.otro && el.dataset.agOtro === 'nombre') { AG.otro.nombre = el.value; return; }
     });
@@ -5182,7 +5692,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       setTimeout(() => agFechaCambio(el), 300);      // un instante, para que el toque en otro botón no se pierda por el redibujado
     });
     // El nombre del otro proyecto se guarda mientras se escribe (sin redibujar la pantalla, para no perder el foco).
-    document.addEventListener('input', (e) => { const el = e.target; if (el && el.dataset && el.dataset.agOtro === 'nombre' && AG.otro) AG.otro.nombre = el.value; });
+    document.addEventListener('input', (e) => { const el = e.target; if (el && el.dataset && el.dataset.agComT !== undefined) AG.comTxt[el.dataset.agComT] = el.value; if (el && el.dataset && el.dataset.agOtro === 'nombre' && AG.otro) AG.otro.nombre = el.value; });
     // Las miniaturas de Drive sólo se ven si quien mira tiene acceso al archivo: si no cargan, queda el nombre.
     document.addEventListener('error', (e) => { const t = e.target; if (t && t.classList && t.classList.contains('ag-mini')) t.style.display = 'none'; }, true);
     // Al abrir la app se traen los datos, así el semáforo del encabezado está al día sin entrar a la pestaña Agenda.
@@ -5232,7 +5742,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   /* ---- Control antes de producir: reúne los avisos del motor + chequeos de lo que va a Dilegno. No bloquea nada: avisa. ---- */
   let CTL = [], ctlAbierto = false;
   const ctlAck = new Set();   // listas de control que ya se vieron en esta sesión y se decidió "seguir igual"
-  const CTL_ERR = new Set(['medida-invalida', 'id-repetido', 'modulo-invalido', 'error-puerta', 'error-cajon', 'datos-invalidos', 'prov-sin-placa', 'prov-sin-canto', 'prov-espesor']);
+  const CTL_ERR = new Set(['a-confirmar', 'medida-invalida', 'id-repetido', 'modulo-invalido', 'error-puerta', 'error-cajon', 'datos-invalidos', 'prov-sin-placa', 'prov-sin-canto', 'prov-espesor']);
   function ctlDestinoDe(c) { return /^taller-/.test(c) ? 'taller' : /^(tapacanto-|prov-)/.test(c) ? 'cortes' : 'ambos'; }
   function idCat(v) { const m = String(v === undefined || v === null ? '' : v).trim().match(/^(\d+)/); return m ? Number(m[1]) : null; }
   function calcularControl() {
@@ -5248,7 +5758,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const sinCanto = ['arr', 'ab', 'izq', 'der'].filter(l => { const v = num(f[l]); return v && idCat(v === 1 ? f.tapacantoPrincipal : f.tapacantoSecundario) === null; });
       if (sinCanto.length) CTL.push(Object.assign({ codigo: 'prov-sin-canto', texto: 'Dilegno: ' + quien + ' tiene lados con canto pero sin el tapacanto (principal o secundario) elegido: saldría sin canto.' }, base));
       const placa = cat.get(pid), esp = num(f.espesor);
-      if (placa && !window.Dilegno.espesorOk(esp, placa.espesor)) CTL.push(Object.assign({ codigo: 'prov-espesor', texto: 'Dilegno: ' + quien + ' (' + esp + ' mm) tiene la placa “' + (placa.description || pid) + '” de ' + placa.espesor + ' mm.' }, base));
+      if (Equiv.noVa(f.material)) CTL.push(Object.assign({ codigo: 'prov-no-va', texto: 'Dilegno: ' + quien + ' es “' + f.material + '”, un color que no va a Dilegno según la tabla de equivalencias.' }, base, { nivel: 'aviso' }));
+      if (placa && !window.Dilegno.espesorOk(esp, window.Dilegno.espesorReal(placa))) CTL.push(Object.assign({ codigo: 'prov-espesor', texto: 'Dilegno: ' + quien + ' (' + esp + ' mm) tiene la placa “' + (placa.description || pid) + '” de ' + placa.espesor + ' mm.' }, base));
     });
   }
   function ctlPara(destino) { return CTL.filter(x => x.destino === 'ambos' || x.destino === destino); }
@@ -5421,12 +5932,14 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
 
   function setVal(tk, i, k, v) {
     if (soloLectura) { avisoSoloLectura(); render(); return; }
-    if (tk === 'proyecto') { const nombreViejo = D.proyecto[k]; D.proyecto[k] = v; tocado(); if (k === 'nombre') { $('#nombreProyecto').textContent = v || '(proyecto sin nombre)'; agEncabezado(); agNombreCambio(nombreViejo, v); } return; }
+    const tocaCajon = (tk === 'proyecto' && k === 'corredera') || (tk === 'modulos' && (k === 'l' || k === 'p')) || tk === 'cajones', propAntes = tocaCajon ? D.cajones.map(propCajon) : null;
+    if (tk === 'proyecto') { const nombreViejo = D.proyecto[k]; D.proyecto[k] = v; if (propAntes) D.cajones.forEach((c, n) => completarCajon(c, propAntes[n])); tocado(); if (k === 'corredera') setTimeout(render, 0); if (k === 'nombre') { $('#nombreProyecto').textContent = v || '(proyecto sin nombre)'; agEncabezado(); agNombreCambio(nombreViejo, v); } return; }
     const T = TABLAS[tk]; const row = D[T.arr][i]; if (!row) return;
     const viejo = row[k];
     const idAntes = tk === 'modulos' ? String(row.id).trim() : '';
     row[k] = v;
     if (T.alCambiar) T.alCambiar(row, k, v, viejo);
+    if (propAntes) D.cajones.forEach((c, n) => { if (tk !== 'cajones' || c === row) completarCajon(c, propAntes[n], tk === 'cajones' ? k : ''); });
     if (tk === 'modulos' && fichaSel === idAntes) fichaSel = String(row.id).trim();
     tocado();
     const col = T.cols.find(c => c.k === k);
@@ -5450,23 +5963,64 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const id = i >= 0 ? String((base && base.idModulo) || '').trim() : fichaSel;
     if (!id) { toast('Elegí primero el módulo en la fila.', 'err'); return; }
     if (!base) { for (let j = arr.length - 1; j >= 0; j--) { const r = arr[j]; if (String(r.idModulo || '').trim() === id && (r.materialPlaca || r.tapPrincipal || r.tapSecundario)) { base = r; break; } } }
-    if (!base || !(base.materialPlaca || base.tapPrincipal || base.tapSecundario)) { toast('Elegí primero el material de la placa y de los tapacantos en una fila del módulo y volvé a tocar el botón.', 'err'); return; }
     const variantes = M.variantesParaTapacantos(D, id);
+    const conBase = !!(base && (base.materialPlaca || base.tapPrincipal || base.tapSecundario)), ref = Object.assign({}, base);
+    if (!conBase && !variantes.some(v => Equiv.para(v))) { if (variantes.some(v => Equiv.noVa(v.material))) { toast('El color de ' + id + ' no va a Dilegno, según la tabla de equivalencias. No agregué piezas.', 'err'); return; } toast('El color de este módulo no está en la tabla de equivalencias. Elegí el material de la placa y de los tapacantos en una fila y volvé a tocar el botón.', 'err'); return; }
+    const varBase = base ? variantes.find(v => v.nombre === base.pieza) : null;
+    // Lo elegido a mano en la fila de referencia manda para las piezas del mismo color y espesor; el resto sale de la tabla de equivalencias.
+    const materiales = (row, v) => {
+      const e = Equiv.para(v), igual = conBase && (varBase ? (Equiv.clave(varBase.material) === Equiv.clave(v.material) && Equiv.rol(num(varBase.espesor)) === Equiv.rol(num(v.espesor))) : Equiv.rol(num(v.espesor)) === 'placa');
+      const deBase = conBase && (igual || !e);
+      row.materialPlaca = (deBase && ref.materialPlaca) || (e ? e.placa : ''); row.tapPrincipal = (deBase && ref.tapPrincipal) || (e ? e.canto : ''); row.tapSecundario = conBase ? ref.tapSecundario || '' : '';
+    };
+    let comp = 0;
+    arr.forEach(r => { if (String(r.idModulo || '').trim() === id && r.pieza) { const v = variantes.find(x => x.nombre === r.pieza); if (v && Equiv.para(v)) comp += Equiv.completar(r, v, true); } });
     const hechas = new Set(arr.filter(r => r !== base && String(r.idModulo || '').trim() === id && r.pieza).map(r => r.pieza));
-    const faltan = variantes.filter(v => !hechas.has(v.nombre) && v.nombre !== base.pieza);
+    const noVan = conBase ? [] : variantes.filter(v => Equiv.noVa(v.material) && !hechas.has(v.nombre));
+    const faltan = variantes.filter(v => !hechas.has(v.nombre) && !(base && v.nombre === base.pieza) && noVan.indexOf(v) < 0).filter((v, j, l) => l.findIndex(x => x.nombre === v.nombre) === j);
     const aplicar = (row, v) => { row.idModulo = id; row.pieza = v.nombre; row.arr = v.tapLargo >= 1 ? 1 : 0; row.ab = v.tapLargo >= 2 ? 1 : 0; row.izq = v.tapAncho >= 1 ? 1 : 0; row.der = v.tapAncho >= 2 ? 1 : 0; };
     let n = 0, lista = faltan.slice();
-    if (!base.pieza && lista.length) { aplicar(base, lista.shift()); n++; }      // la fila vacía con los materiales se usa para la primera pieza
-    const nuevas = lista.map(v => { const r = TT.nuevo(); aplicar(r, v); r.materialPlaca = base.materialPlaca || ''; r.tapPrincipal = base.tapPrincipal || ''; r.tapSecundario = base.tapSecundario || ''; r.cantidad = ''; return r; });
+    if (base && !base.pieza && lista.length) { const v = lista.shift(); aplicar(base, v); materiales(base, v); n++; }      // la fila vacía con los materiales se usa para la primera pieza
+    const nuevas = lista.map(v => { const r = TT.nuevo(); aplicar(r, v); materiales(r, v); r.cantidad = ''; return r; });
+    const txtNoVa = noVan.length ? ' ' + noVan.length + ' no se cargaron: su color no va a Dilegno.' : '';
+    if (!n && !nuevas.length && comp) { tocado(true); render(); toast('Completé los materiales que faltaban en ' + comp + ' pieza' + (comp === 1 ? '' : 's') + ' de ' + id + '.' + txtNoVa, 'ok'); return; }
+    if (!n && !nuevas.length && noVan.length) { toast('No agregué piezas de ' + id + '.' + txtNoVa, 'err'); return; }
     if (!n && !nuevas.length) { toast('Ya están cargadas todas las piezas de ' + id + '.', 'ok'); return; }
-    let pos = arr.lastIndexOf(base);
+    let pos = base ? arr.lastIndexOf(base) : arr.length - 1;
     for (let j = arr.length - 1; j > pos; j--) { if (String(arr[j].idModulo || '').trim() === id) { pos = j; break; } }
     arr.splice(pos + 1, 0, ...nuevas);
     tocado(true); render();
-    toast('Se agregaron ' + (n + nuevas.length) + ' pieza' + (n + nuevas.length === 1 ? '' : 's') + ' de ' + id + ' con los materiales elegidos.', 'ok');
+    toast('Se agregaron ' + (n + nuevas.length) + ' pieza' + (n + nuevas.length === 1 ? '' : 's') + ' de ' + id + ' con sus materiales.' + txtNoVa, 'ok');
   }
 
 
+
+  /* Carga de una vez las piezas de TODO el proyecto que van a Dilegno. No toca lo ya cargado.
+     Quedan afuera: los colores que no van, los que no tienen equivalencia y lo marcado como “Corte en taller”. */
+  async function cargarTodoDilegno() {
+    const ids = D.modulos.map(m => String(m.id).trim()).filter(Boolean).concat(['']), nuevas = [], noVa = new Map(), sinEq = new Map(), mods = new Set(); let taller = 0;
+    ids.forEach(id => {
+      const ya = new Set(D.tapacantos.filter(r => String(r.idModulo || '').trim() === id && r.pieza).map(r => r.pieza)), m = id && moduloPorId(id), ct = new Map((m ? cortesTallerDe(m) : []).map(x => [x.pieza, x.cantidad]));
+      M.variantesParaTapacantos(D, id).forEach(v => {
+        if (ya.has(v.nombre)) return;
+        const c = num(v.cantidad) || 1, col = v.material || '(sin color)';
+        if (Equiv.noVa(v.material)) { noVa.set(col, (noVa.get(col) || 0) + c); return; }
+        const e = Equiv.para(v); if (!e) { sinEq.set(col, (sinEq.get(col) || 0) + c); return; }
+        if (ct.has(v.nombre)) { const q = ct.get(v.nombre); taller += q === '' ? c : Math.min(c, num(q)); if (q === '' || c <= num(q)) return; }
+        ya.add(v.nombre);      // una fila por nombre de pieza: cubre todas sus medidas (por ejemplo, los laterales de todos los cajones)
+        nuevas.push(Object.assign(TABLAS.tapacantos.nuevo(), { idModulo: id, pieza: v.nombre, cantidad: '', arr: v.tapLargo >= 1 ? 1 : 0, ab: v.tapLargo >= 2 ? 1 : 0, izq: v.tapAncho >= 1 ? 1 : 0, der: v.tapAncho >= 2 ? 1 : 0, materialPlaca: e.placa, tapPrincipal: e.canto, tapSecundario: '' }));
+        mods.add(id);
+      });
+    });
+    const det = (mp) => Array.from(mp).map(([k, n]) => k + ' (' + n + ')').join(', '), L = [];
+    if (noVa.size) L.push('Quedan en la lista de cortes de siempre, porque su color no va a Dilegno: ' + det(noVa) + '.');
+    if (sinEq.size) L.push('No se cargan, porque les falta la equivalencia: ' + det(sinEq) + '. Se completa en Listas → Materiales.');
+    if (taller) L.push(taller + (taller === 1 ? ' pieza se corta' : ' piezas se cortan') + ' en el taller y no se cargan.');
+    if (!nuevas.length) { dialogo('<h3>No hay piezas para agregar</h3><p class="hint">' + (D.tapacantos.length ? 'Lo que va a Dilegno ya está cargado.' : 'Ninguna pieza de este proyecto va a Dilegno.') + '</p>' + L.map(x => '<p class="hint">' + esc(x) + '</p>').join('') + '<div class="pie-d"><button onclick="this.closest(\'dialog\').close()">Entendido</button></div>'); return; }
+    const ok = await new Promise(res => { let v = false; const dlg = dialogo('<h3>Cargar todo el proyecto</h3><p style="font-size:14px;line-height:1.5">Se agregan ' + nuevas.length + (nuevas.length === 1 ? ' fila' : ' filas') + ' de ' + mods.size + (mods.size === 1 ? ' módulo' : ' módulos') + ', con su placa y su canto. Lo que ya cargaste no se toca.</p>' + L.map(x => '<p class="hint">' + esc(x) + '</p>').join('') + '<div class="pie-d"><button class="sec" data-r="0">Cancelar</button><button data-r="1">Cargar</button></div>', () => res(v)); dlg.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { v = b.dataset.r === '1'; dlg.close(); } }); });
+    if (!ok) return;
+    D.tapacantos = D.tapacantos.concat(nuevas); tocado(true); render(); toast('Cargué ' + nuevas.length + (nuevas.length === 1 ? ' fila.' : ' filas.'), 'ok');
+  }
 
   /* Tapacantos: copia las filas de Tapacantos de un módulo a otros módulos ("los que van iguales").
      Si el módulo elegido ya tiene filas, se avisa y se elige entre reemplazarlas o no tocarlo. */
@@ -5606,13 +6160,10 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       const el = e.target;
       if (soloLectura && !permitidoLectura(el)) { avisoSoloLectura(); render(); return; }
       if (el.dataset && el.dataset.material && el.value === OTRO_MATERIAL) {
-        const txt = await pedirTexto('Nombre del material', '', 'Aceptar');
-        if (!txt) { render(); return; }
-        // El material nuevo también entra a la lista compartida (y se sube a GitHub), no sólo a este campo.
-        const nombre = txt.trim();
-        const ya = St.materialesCompartidos().find(x => String(x).toLowerCase() === nombre.toLowerCase());
-        const final = ya || nombre;
-        if (!ya) { St.materialesGuardarLocal(St.materialesCompartidos().concat([final])); programarSubidaListas(); }
+        const antes = el.dataset.k;
+        const final = await dialogoColor('');
+        if (!final) { render(); return; }
+        if (!el.isConnected) { const [t, i, k] = String(antes).split(':'); if (t === 'proyecto') { D.proyecto[i] = final; tocado(true); } else if (k) setVal(t, Number(i), k, final); render(); return; }
         el.add(new Option(final, final, true, true)); el.value = final;
       }
       if (el.dataset.selk !== undefined) { const id = idDeClave(el.dataset.selk); if (id !== undefined) { if (el.checked) sel.add(id); else sel.delete(id); } render(); return; }
@@ -5755,11 +6306,19 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     }
     if (a === 'cut-clear') { if (await confirmar('¿Sacar la marca de “cortada” a todas las piezas?', 'Limpiar marcas')) { D.cortadas = {}; cortesTocados(); render(); } return; }
     if (a === 'mat-add') {
-      const inp = document.getElementById('matNuevo'); const v = inp ? inp.value.trim() : '';
-      if (!v) { toast('Escribí el nombre del material.', 'err'); return; }
-      const lista = St.materialesCompartidos();
-      if (lista.some(x => x.toLowerCase() === v.toLowerCase())) { toast('Ese material ya está en la lista.', 'err'); return; }
-      cambioMateriales(lista.concat([v])); return;
+      const n = await dialogoColor(''); if (n) { toast('“' + n + '” agregado.', 'ok'); render(); } return;
+    }
+    if (a === 'mat-eq') {
+      const x = btn.dataset.mat;
+      if (Equiv.de(x) && !eqPuedeEditar()) {
+        if (!St.nombreUsuario()) await pedirNombre();
+        if (!eqPuedeEditar()) { toast('Las equivalencias las cambian Seba o Fran.', 'err'); return; }
+      }
+      if (await dialogoColor(x)) render(); return;
+    }
+    if (a === 'mat-del') {
+      const x = btn.dataset.mat; if (!(await confirmar('¿Quitar “' + x + '” de la lista? Los proyectos que ya lo usan no cambian.', 'Quitar'))) return;
+      cambioMateriales(St.materialesCompartidos().filter(y => y !== x)); return;
     }
     if (a === 'mat-subir') { clearTimeout(timerMat); await subirListas(); return; }
     if (a === 'tipo-del') {
@@ -5773,6 +6332,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     }
     if (a === 'tipo-nuevo') { dialogoTipo(); return; }
     if (a === 'guardar') { await guardar(false); return; }
+    if (a === 'f-parante') { const im = D.modulos.findIndex(x => String(x.id).trim() === (btn.dataset.id || fichaSel)); if (im >= 0) { setVal('modulos', im, 'pteExtra', 1); toast('Sumé el segundo parante. Va abajo, sobre la base.', 'ok'); } return; }
+    if (a === 'prov-todo') { await cargarTodoDilegno(); return; }
+    if (a === 'f-armado') { const im = D.modulos.findIndex(x => String(x.id).trim() === fichaSel), mm = D.modulos[im]; if (mm) setVal('modulos', im, 'latSobreBase', mm.latSobreBase !== true); return; }
     if (a === 'f-guardar') {
       const id = fichaSel, m = moduloPorId(id); if (!m) return;
       const bm = R && R.ok ? R.orden.modulos.find(x => x.idModulo === id) : null, av = avisosDeModulo(id);
@@ -5807,7 +6369,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (a === 'f-tipo-guardar') { await guardarComoTipo(D.modulos.findIndex(m => String(m.id).trim() === fichaSel)); return; }
     if (a === 'f-add' || a === 'f-dup' || a === 'f-del') {
       const tk = btn.dataset.t, TT = TABLAS[tk];
-      if (a === 'f-add') { const r = TT.nuevo(); r.idModulo = fichaSel; D[TT.arr].push(r); }
+      if (a === 'f-add' && tk === 'cajones') agregarCajon(fichaSel, btn.dataset.interno === '1');
+      else if (a === 'f-add') { const r = TT.nuevo(); r.idModulo = fichaSel; D[TT.arr].push(r); }
       else if (a === 'f-dup') { const r = D[TT.arr][i]; D[TT.arr].splice(i + 1, 0, JSON.parse(JSON.stringify(r))); }
       else D[TT.arr].splice(i, 1);
       tocado(true); render(); return;
@@ -5937,10 +6500,12 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (!conservar) liberar(false);
     if (!conservar) { cortesRemoto = null; cortesSha = ''; }
     fichaCerrada = false;
+    const nColores = unificarColores(datos);
     D = datos;
     if (!conservar) { avisoBloqueo = ''; bloqueoInfo = null; modo = 'libre'; soloLectura = false; if (puedeBloquear()) { modo = 'verificando'; soloLectura = true; } } sucioRemoto = false; recalcular(); tab = D.proyecto.nombre ? tab : 'proyecto'; busq = { largo: '', ancho: '', espesor: '' };
     St.guardarLocal(D); reiniciarDeshacer(); autoPausado = false; clearTimeout(timerAuto); timerAuto = null; modulosSubidos = D.meta.sha ? D.modulos.length : 0; setEstado('Proyecto abierto', ''); render();
     if (conservar) cargarCortes(); else iniciarModo();
+    mostrarCambios(D, nColores);
   }
 
   // Autoguardado en GitHub: cada N minutos (3 por defecto) si hay cambios sin subir. Se configura en el botón GitHub.
@@ -5999,7 +6564,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
 
   function dialogoProyectos() {
-    const dlg = dialogo('<h3>Proyectos</h3><div id="pLista"></div><div class="pie-d" style="justify-content:space-between"><div style="display:flex;gap:8px;flex-wrap:wrap"><button data-r="nuevo">+ Nuevo proyecto</button><button class="sec" data-r="import">Abrir archivo .json</button>' + (St.ghListo() ? '<button class="sec" data-r="resp">Respaldos…</button>' : '') + '</div><button class="sec" data-r="x">Cerrar</button></div>');
+    const dlg = dialogo('<h3>Proyectos</h3><div id="pLista"></div><div class="pie-d" style="justify-content:space-between"><div style="display:flex;gap:8px;flex-wrap:wrap"><button data-r="nuevo">+ Nuevo proyecto</button><button class="sec" data-r="import">Abrir archivo .json</button>' + (St.ghListo() ? '<button class="sec" data-r="resp">Respaldos…</button><button class="sec" data-r="todos">Poner al día todos</button>' : '') + '</div><button class="sec" data-r="x">Cerrar</button></div>');
     const lista = $('#pLista', dlg);
     async function pintar() {
       const loc = St.indice();
@@ -6040,8 +6605,33 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         if (b.dataset.r === 'nuevo') { const n = await pedirTexto('Nombre del proyecto', '', 'Crear'); if (n) { dlg.close(); const d = St.nuevoProyecto(n); abrir(d); tab = 'ficha'; render(); } }
         if (b.dataset.r === 'import') { dlg.close(); importarArchivo(); }
         if (b.dataset.r === 'resp') { dlg.close(); dialogoRespaldos(); }
+        if (b.dataset.r === 'todos') { dlg.close(); await actualizarTodos(); }
       } catch (err) { toast(err.message, 'err'); }
     });
+  }
+
+  // Pone todos los proyectos de GitHub en las reglas de hoy. Antes hace un respaldo; saltea el abierto y los que alguien está editando.
+  async function actualizarTodos() {
+    if (!(await confirmar('Se pasan a las reglas de hoy todos los proyectos de GitHub. Antes se hace un respaldo de todo. El proyecto abierto y los que esté editando otra persona no se tocan.', 'Poner al día'))) return;
+    const dlg = dialogo('<h3>Poner al día los proyectos</h3><div id="ptRes"><p class="hint" role="status" id="ptEst">Haciendo el respaldo…</p></div><div class="pie-d"><button class="sec" onclick="this.closest(\'dialog\').close()">Cerrar</button></div>'), est = (t) => { const e = $('#ptEst', dlg); if (e) e.textContent = t; };
+    const listo = [], salt = [], mal = []; let igual = 0;
+    try {
+      const rb = await St.ghRespaldo('antes de poner al día todos los proyectos'); if (!rb || (!rb.ok && !rb.omitido)) throw new Error('no se pudo hacer el respaldo'); if (rb.ok) St.marcarRespaldoDelDia();
+      const arch = await St.ghListar(), nombres = await St.ghNombres(arch);
+      for (let i = 0; i < arch.length; i++) {
+        const f = arch[i].nombre, nom = nombres.get(f) || f.replace(/\.json$/i, ''); est('Revisando ' + (i + 1) + ' de ' + arch.length + ': ' + nom);
+        try {
+          if (D.meta.archivo === f) { salt.push(nom + ' (es el que tenés abierto)'); continue; }
+          const bq = await St.ghLeerBloqueo(f), bd = bq && bq.dato; if (bd && St.bloqueoVigente(bd)) { salt.push(nom + ' (lo está editando ' + (bd.por || 'otra persona') + ')'); continue; }
+          const x = await St.ghLeer(f), d = x.datos, viejo = !!d._cambios, col = unificarColores(d); if (!viejo && !col) { igual++; continue; }
+          d.meta.archivo = f; d.meta.sha = x.sha; await St.ghGuardar(d, 'Poner al día: ' + nom);
+          listo.push({ nom, c: (d._cambios || []).concat(col ? [col === 1 ? 'Un color quedó escrito como en la lista.' : col + ' colores quedaron escritos como en la lista.'] : []) });
+        } catch (e) { mal.push(nom + ': ' + e.message); }
+      }
+    } catch (e) { mal.push(e.message); }
+    const res = $('#ptRes', dlg); if (!res) { toast('Proyectos al día: ' + listo.length + ' cambiados.', mal.length ? 'err' : 'ok'); return; }
+    res.innerHTML = '<p style="font-size:14px">' + (listo.length ? listo.length + (listo.length === 1 ? ' proyecto actualizado.' : ' proyectos actualizados.') : 'Ningún proyecto necesitó cambios.') + (igual ? ' ' + igual + ' ya estaban al día.' : '') + '</p>' + listo.map(x => '<p class="hint"><strong>' + esc(x.nom) + '</strong>: ' + esc(x.c.join(' ') || 'sin cambios en las piezas.') + '</p>').join('') +
+      (salt.length ? '<p class="hint">No se tocaron: ' + esc(salt.join(', ')) + '.</p>' : '') + (mal.length ? '<p class="eq-av" role="alert">Hubo un problema con: ' + esc(mal.join(' · ')) + '</p>' : '');
   }
 
   function importarArchivo() {
@@ -6178,7 +6768,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
       '<div class="campo"><label class="l">Plantilla</label><select id="tpSel">' + tipos.map((t, i) => '<option value="' + i + '">' + esc(t.nombre) + '</option>').join('') + '</select><div class="hint" id="tpDesc" style="margin:6px 0 0"></div></div>' +
       '<div class="grid2" style="margin-top:10px"><div class="campo"><label class="l">Ambiente</label><select id="tpAmb">' + nombresAmbiente().map(a => '<option' + (a === amb0 ? ' selected' : '') + '>' + esc(a) + '</option>').join('') + '</select></div>' +
       '<div class="campo"><label class="l">Cantidad de módulos</label><input id="tpN" type="number" min="1" value="1"></div>' +
-      '<div class="campo"><label class="l">L (ancho)</label><input id="tpL" type="number" inputmode="decimal" placeholder="mm"></div>' +
+      '<div class="campo"><label class="l">L (ancho)</label><input id="tpL" type="number" inputmode="decimal" placeholder="usual: 600 a 1000"></div>' +
       '<div class="campo"><label class="l">H (alto)</label><input id="tpH" type="number" inputmode="decimal"></div>' +
       '<div class="campo"><label class="l">P (profundidad)</label><input id="tpP" type="number" inputmode="decimal"></div></div>' +
       '<div class="pie-d" style="justify-content:space-between"><button class="peligro mini" data-r="del">Borrar esta plantilla</button><div style="display:flex;gap:8px"><button class="sec" data-r="x">Cancelar</button><button data-r="ok">Crear</button></div></div>');
@@ -6195,14 +6785,16 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
         const L = $('#tpL', dlg).value, H = $('#tpH', dlg).value, P = $('#tpP', dlg).value;
         if (!amb) { toast('Elegí el ambiente.', 'err'); return; }
         if (!(num(L) > 0)) { toast('Poné el ancho (L) del módulo.', 'err'); return; }
-        const creados = [];
+        const creados = [], vacio = (x) => x === '' || x === undefined || x === null;
         for (let k = 0; k < n; k++) {
           const m = Object.assign({}, JSON.parse(JSON.stringify(t.modulo)), { ambiente: amb, h: H === '' ? '' : Number(H), l: Number(L), p: P === '' ? '' : Number(P) });
           m.id = M.siguienteId(D.modulos, amb, codigoAmbiente(amb), null);
           D.modulos.push(m); creados.push(m.id);
           (t.puertas || []).forEach(pu => D.puertas.push(Object.assign({}, St.normPuerta(pu), { idModulo: m.id })));
           (t.cajones || []).forEach(c => D.cajones.push({ idModulo: m.id, h: c.h, l: (c.dl === '' || c.dl === undefined) ? '' : Number(L) + Number(c.dl), p: c.p, fondo: c.fondo,
-            lPlaca: (c.dlPlaca === '' || c.dlPlaca === undefined) ? '' : Number(L) + Number(c.dlPlaca), aPlaca: c.aPlaca, corte: c.corte || '' }));
+lPlaca: vacio(c.lPlaca) ? (vacio(c.dlPlaca) ? '' : num(t.modulo.l) + Number(c.dlPlaca)) : c.lPlaca,          // las plantillas viejas guardaban el alto del frente como diferencia con el ancho
+            aPlaca: !vacio(c.daPlaca) ? Number(L) + Number(c.daPlaca) : (vacio(c.aPlaca) || !(num(t.modulo.l) > 0)) ? '' : Number(L) + num(c.aPlaca) - num(t.modulo.l),
+            corte: c.corte || '', corredera: c.corredera || '', interno: c.interno === true, reduce: c.reduce || '' }));
         }
         tocado(true); dlg.close(); if (tab !== 'modulos') { tab = 'ficha'; fichaSel = creados[0]; fichaCerrada = false; } render(); verModuloSel();
         toast('Se creó' + (n > 1 ? 'ron ' + n + ' módulos' : ' el módulo') + ': ' + creados.join(', '), 'ok');
@@ -6217,9 +6809,9 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const mL = num(m.l), rel = (v) => (v === '' || v === undefined || v === null || !(mL > 0)) ? '' : Number(v) - mL;
     const tipo = {
       nombre,
-      modulo: { tipo: m.tipo, h: m.h, l: m.l, p: m.p, material: m.material || '', eMovil: m.eMovil || 0, eFijo: m.eFijo || 0, pteExtra: m.pteExtra || 0, fondo: m.fondo !== false, puertasHechas: m.puertasHechas === true, observaciones: m.observaciones || '' },
+      modulo: { tipo: m.tipo, h: m.h, l: m.l, p: m.p, material: m.material || '', eMovil: m.eMovil || 0, eFijo: m.eFijo || 0, pteExtra: m.pteExtra || 0, fondo: m.fondo !== false, latSobreBase: m.latSobreBase === true, puertasHechas: m.puertasHechas === true, observaciones: m.observaciones || '' },
       puertas: D.puertas.filter(r => String(r.idModulo).trim() === id).map(r => { const c = JSON.parse(JSON.stringify(r)); delete c.idModulo; return c; }),
-      cajones: D.cajones.filter(r => String(r.idModulo).trim() === id).map(r => ({ h: r.h, dl: rel(r.l), p: r.p, fondo: r.fondo, dlPlaca: rel(r.lPlaca), aPlaca: r.aPlaca, corte: r.corte || '' })),
+      cajones: D.cajones.filter(r => String(r.idModulo).trim() === id).map(r => ({ h: r.h, dl: rel(r.l), p: r.p, fondo: r.fondo, lPlaca: r.lPlaca, daPlaca: rel(r.aPlaca), corte: r.corte || '', corredera: r.corredera || '', interno: r.interno === true, reduce: r.reduce || '' })),
     };
     const lista = St.tiposCompartidos().slice();
     const ya = lista.findIndex(x => String(x.nombre).toLowerCase() === nombre.toLowerCase());
@@ -6305,7 +6897,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   ICO.edit = '<svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
   // Lo que se puede hacer en solo lectura: mirar, buscar, imprimir, exportar, marcar piezas cortadas y tocar las listas compartidas (esas se mezclan solas).
   const ACC_LECTURA = new Set(['cut-mod', 'cut-un', 'perfil-ir', 'piso-ir', 'cut-clear', 'print', 'print-cortes', 'print-sec', 'etiquetas-pdf', 'limpiar-busq', 'prov-csv', 'prov-json', 'cat-file', 'cat-gh',
-    'mat-add', 'mat-subir', 'mat-traer', 'tipo-del', 'tipo-guardar', 'f-tipo-guardar', 'lista-add', 'amb-add', 'amb-del', 'bq-reintentar', 'bq-tomar', 'bq-soltar']);
+    'mat-add', 'mat-eq', 'mat-del', 'mat-subir', 'mat-traer', 'tipo-del', 'tipo-guardar', 'f-tipo-guardar', 'lista-add', 'amb-add', 'amb-del', 'bq-reintentar', 'bq-tomar', 'bq-soltar']);
   function accionPermitidaEnLectura(a, btn) {
     if (ACC_LECTURA.has(a)) return true;
     return (a === 'sel-modo' || a === 'sel-borrar') && !!btn && /^l:/.test(btn.dataset.ctx || '');
@@ -6553,6 +7145,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const ult = St.ultimoId();
     if (ult) { try { d = St.cargarLocal(ult); } catch (e) { d = null; } }
     if (!d) d = St.nuevoProyecto('');
+    const nCol0 = unificarColores(d); setTimeout(() => mostrarCambios(d, nCol0), 400);
     D = d; recalcular(); reiniciarDeshacer(); if (puedeBloquear()) { modo = 'verificando'; soloLectura = true; } render(); iniciarModo();
     if (!St.localDisponible()) setEstado('Este navegador no permite guardar localmente: descargá el .json seguido', 'warn');
     else setEstado(D.proyecto.nombre ? 'Proyecto abierto' : 'Proyecto nuevo', '');
@@ -6560,7 +7153,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (avisoCfg) { toast(avisoCfg, 'ok'); setEstado(avisoCfg, 'ok'); }
     else if (avisoAg) { toast(avisoAg, 'ok'); tab = 'agenda'; render(); }
     // Pruebas automáticas / depuración
-    window.__app = { get D() { return D; }, get R() { return R; }, get modo() { return modo; }, get soloLectura() { return soloLectura; }, recalcular, render, abrir, sondear, vencerLatido: () => { ultimoLatido = 0; }, setTab: (t) => { tab = t; render(); }, get CTL() { return CTL; }, listaEtiquetas };
+    window.__app = { get D() { return D; }, get R() { return R; }, get modo() { return modo; }, get soloLectura() { return soloLectura; }, recalcular, render, abrir, sondear, vencerLatido: () => { ultimoLatido = 0; }, setTab: (t) => { tab = t; render(); }, get CTL() { return CTL; }, listaEtiquetas, AG, agProponer, agCorrer, agHoy, agSumarDias };
   }
   document.addEventListener('DOMContentLoaded', iniciar);
 })();
