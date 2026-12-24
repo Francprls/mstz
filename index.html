@@ -172,6 +172,9 @@ dialog button.eq-o:first-child { border-top: 0; }
 .av-dlg { max-height: 62vh; overflow: auto; } .av-dlg h4 { margin: 14px 0 6px; font-size: 15px; } .av-dlg h4:first-child { margin-top: 4px; }
 .av-g { border: 1px solid var(--borde); border-radius: 12px; padding: 8px 12px; margin: 8px 0; } .av-t { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 14px; }
 .av-i { padding: 8px 0; border-top: 1px solid var(--borde); font-size: 14px; line-height: 1.45; } .av-i p { margin: 0; overflow-wrap: anywhere; } .av-i small { color: var(--mute); font-size: 12.5px; } .av-b { display: flex; align-items: center; justify-content: flex-end; gap: 6px; } .av-b a.ir { color: var(--madera); font-weight: 600; text-decoration: none; padding: 7px 4px; }
+.btn-lnk { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px; background: var(--madera); color: #fff; font-weight: 600; text-decoration: none; }
+body.lector [data-ag-hecha], body.lector [data-ag-reprog], body.lector [data-ag-sinc], body.lector [data-ag-sinc-cal], body.lector [data-ag-confirmar], body.lector [data-ag-otro-nuevo], body.lector [data-ag-plan-ver], body.lector [data-ag-carpeta], body.lector [data-ag-com-ok], body.lector [data-ag-com-t], body.lector [data-ag-nueva],
+body.lector #btnGuardar, body.lector [data-ghdel], body.lector [data-r="nuevo"], body.lector [data-r="import"], body.lector [data-r="todos"], body.lector [data-r="resp"], body.lector [data-dup] { display: none !important; }
 .cambios { margin: 10px 0; padding-left: 20px; font-size: 14.5px; line-height: 1.5; } .cambios li { margin: 6px 0; }
 .dibujo .d-vistas { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end; } .dibujo figure { margin: 0; } .dibujo svg { max-width: 100%; height: auto; display: block; }
 .dibujo figcaption { font-size: 12.5px; color: var(--mute); text-align: center; } .dibujo text { font-size: 10px; fill: var(--txt); }
@@ -907,10 +910,11 @@ nav.tabs a[data-tab].activa .n, nav.tabs a[data-tab].activa .n.ctl-b, nav.tabs a
         <button id="btnTemaMenu" class="sec" title="Cambiar entre tema claro y oscuro">Cambiar tema</button>
         <button id="btnJson" class="sec" title="Descargar una copia del proyecto como archivo .json">Descargar .json</button>
         <button id="btnHist" class="sec" style="display:none">Historial</button>
+        <button id="btnCuenta" class="sec" title="Tu PIN, tu cuenta y la administración">Entrar con mi PIN</button>
         <button id="btnNombre" class="sec" title="Tu nombre: se ve cuando editás un proyecto y queda en el historial">Mi nombre</button>
         <button id="btnCfg" class="sec" title="Conectar GitHub">GitHub</button>
         <button id="btnAvisos" class="sec" title="Avisos del proyecto: vigentes y descartados">Avisos</button>
-        <div class="ver-app" title="Versión de la app">v17 · 23/12/26</div>
+        <div class="ver-app" title="Versión de la app">v18 · 23/12/26</div>
       </div>
     </div>
   </header>
@@ -1148,6 +1152,34 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
 <script id="cfg-embebida" type="application/json">null</script>
 <script id="catalogo-embebido" type="application/json">null</script>
 <script id="equivalencias-dilegno" type="application/json">{"tipo":"equivalencias-materiales-dilegno","version":2,"generado":"2026-12-23T13:41:41.761Z","completadoPor":"Seba","materiales":[{"material":"Blanco","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Blanco Tundra · Faplac · MDF","predeterminada":true,"placa18":{"id":243177,"codigo":"P319","descripcion":"001 Mel Trupan MDF 18mm 137 BLANCO TUNDRA 275x183","espesor":18},"fondoModulo":{"id":242946,"codigo":"P88","descripcion":"Fibroplus Faplac MDF 5.5mm 135-BLANCO 275x183","espesor":5.5},"fondoCajon5":{"id":242946,"codigo":"P88","descripcion":"Fibroplus Faplac MDF 5.5mm 135-BLANCO 275x183","espesor":5.5},"fondoCajon15":{"id":243174,"codigo":"P316","descripcion":"Melamina Trupan MDF 15mm 135-BLANCO 275 x 183","espesor":15},"tapacanto":{"id":242751,"codigo":"T240","descripcion":"Blanco 22x0.45 Rehau","espesor":null}}]},{"material":"Sahara","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Sahara · Faplac · MDF","predeterminada":true,"placa18":{"id":243238,"codigo":"P380","descripcion":"Melamina Trupan MDF 18mm 111 SAHARA 275 x 183","espesor":18},"fondoModulo":{"id":242996,"codigo":"P138","descripcion":"Fibroplus Faplac MDF 5.5mm 111 SAHARA 275 x 183","espesor":5.5},"fondoCajon5":{"id":242996,"codigo":"P138","descripcion":"Fibroplus Faplac MDF 5.5mm 111 SAHARA 275 x 183","espesor":5.5},"fondoCajon15":null,"tapacanto":{"id":242807,"codigo":"T296","descripcion":"Sahara 22x0.45 (*) Rehau","espesor":null}}]},{"material":"Roble Americano","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Roble Americano Nat. · Faplac · MDF","predeterminada":true,"placa18":{"id":243226,"codigo":"P368","descripcion":"Melamina Trupan MDF 18 R. AMERICANO NAT. 275x183","espesor":18},"fondoModulo":{"id":242960,"codigo":"P102","descripcion":"Fibroplus Faplac MDF 5.5 R.AMERICANO NAT.275x183","espesor":5.5},"fondoCajon5":{"id":242960,"codigo":"P102","descripcion":"Fibroplus Faplac MDF 5.5 R.AMERICANO NAT.275x183","espesor":5.5},"fondoCajon15":null,"tapacanto":{"id":242542,"codigo":"T31","descripcion":"R.Amer Nat.22x0.4","espesor":null}}]},{"material":"Kendal Nat.","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Roble Kendal Nat. H3170 ST12 · Egger · MDF","predeterminada":true,"placa18":{"id":243275,"codigo":"P417","descripcion":"Melamina Egger Mdf 18mm R. Kendal Nat. H3170 ST12","espesor":18},"fondoModulo":{"id":243286,"codigo":"P428","descripcion":"Fibroplus Egger Aglo 6mm R. Kendal Nat. H3170 ST12","espesor":6},"fondoCajon5":{"id":243286,"codigo":"P428","descripcion":"Fibroplus Egger Aglo 6mm R. Kendal Nat. H3170 ST12","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242611,"codigo":"T100","descripcion":"R.Kendal Nat.22x045 H3170 ST12","espesor":null}}]},{"material":"Gris arcilla","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Gris Arcilla U727 ST9 · Egger · MDF","predeterminada":true,"placa18":{"id":243266,"codigo":"P408","descripcion":"Melamina Egger Mdf 18mm Gris Arcilla U727 ST9","espesor":18},"fondoModulo":{"id":243277,"codigo":"P419","descripcion":"Fibroplus Egger Aglo 6mm Gris Arcilla U727 ST9","espesor":6},"fondoCajon5":{"id":243277,"codigo":"P419","descripcion":"Fibroplus Egger Aglo 6mm Gris Arcilla U727 ST9","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242602,"codigo":"T91","descripcion":"GrisArcilla 22x0.45 U727 ST9","espesor":null}}]},{"material":"Blanco W954","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Blanco W954 SM Blanco Laca · Egger · MDF","predeterminada":true,"placa18":{"id":243263,"codigo":"P405","descripcion":"Melamina Egger Mdf 18mm Blanco W954 SM Blanco Laca","espesor":18},"fondoModulo":{"id":243265,"codigo":"P407","descripcion":"Fibroplus Egger Aglo 6mm Blanco W954SM Blanco Laca","espesor":6},"fondoCajon5":{"id":243265,"codigo":"P407","descripcion":"Fibroplus Egger Aglo 6mm Blanco W954SM Blanco Laca","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242599,"codigo":"T88","descripcion":"Blanco W954 22x0.45 SM LACA","espesor":null}}]},{"material":"Warnia Marrón","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Nogal Warmia Marrón H1307 ST19 · Egger · MDF","predeterminada":true,"placa18":{"id":243520,"codigo":"P557","descripcion":"Mel Eg. Mdf 18 Nogal Warmia Marrón H1307 ST19","espesor":18},"fondoModulo":{"id":264714,"codigo":"P621","descripcion":"Fibroplus Egger Mdf 5.5mm Nogal Warmia H1307","espesor":5.5},"fondoCajon5":{"id":264714,"codigo":"P621","descripcion":"Fibroplus Egger Mdf 5.5mm Nogal Warmia H1307","espesor":5.5},"fondoCajon15":null,"tapacanto":{"id":242631,"codigo":"T120","descripcion":"N.War. Marron22x045 H1307 ST19","espesor":null}}]},{"material":"Beige Caramelo","estado":"no-va-a-dilegno","noVaADilegno":true,"nota":"","opciones":[]},{"material":"Laca Blanca SM","estado":"no-va-a-dilegno","noVaADilegno":true,"nota":"","opciones":[]},{"material":"Gris Macadán","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Gris Macadán U732 ST9 · Egger · MDF","predeterminada":true,"placa18":{"id":243267,"codigo":"P409","descripcion":"Melamina Egger Mdf 18mm Gris Macadán U732 ST9","espesor":18},"fondoModulo":{"id":243278,"codigo":"P420","descripcion":"Fibroplus Egger Aglo 6mm Gris Macadan U732 ST9","espesor":6},"fondoCajon5":{"id":243278,"codigo":"P420","descripcion":"Fibroplus Egger Aglo 6mm Gris Macadan U732 ST9","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242603,"codigo":"T92","descripcion":"G. Macadan 22x0.45 U732 ST9","espesor":null}}]},{"material":"Roble Kendal Encerado","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Roble Kendal Encerado H3171 ST12 · Egger · MDF","predeterminada":true,"placa18":{"id":243525,"codigo":"P562","descripcion":"Mel Eg. Mdf 18 R.Kendal Encerado H3171 ST12","espesor":18},"fondoModulo":{"id":243501,"codigo":"P538","descripcion":"Fplus Eg. Aglo 6 R.Kendal Encerado H3171 ST12","espesor":6},"fondoCajon5":{"id":243501,"codigo":"P538","descripcion":"Fplus Eg. Aglo 6 R.Kendal Encerado H3171 ST12","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242667,"codigo":"T156","descripcion":"R.Kendal Enc 22x045 F3171 ST12","espesor":null}}]},{"material":"Terracota","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Terracota S.Mate · Faplac · MDF","predeterminada":true,"placa18":{"id":255029,"codigo":"P602","descripcion":"Melamina Trupan MDF18mm Terracota S.Mate 275x183","espesor":18},"fondoModulo":{"id":255032,"codigo":"P605","descripcion":"Fibroplus MDF 5.5mm Terracota S.Mate 275x183","espesor":5.5},"fondoCajon5":{"id":255032,"codigo":"P605","descripcion":"Fibroplus MDF 5.5mm Terracota S.Mate 275x183","espesor":5.5},"fondoCajon15":null,"tapacanto":{"id":259869,"codigo":"T357","descripcion":"Pvc Terracota 22x0.45 mm","espesor":null}}]},{"material":"Blanco Egger","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Blanco W954 ST14 · Egger · MDF","predeterminada":true,"placa18":{"id":243262,"codigo":"P404","descripcion":"Melamina Egger Mdf 18mm Blanco W954 ST14","espesor":18},"fondoModulo":{"id":243264,"codigo":"P406","descripcion":"Fibroplus Egger Aglo 6mm Blanco W954 ST14","espesor":6},"fondoCajon5":{"id":243264,"codigo":"P406","descripcion":"Fibroplus Egger Aglo 6mm Blanco W954 ST14","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242751,"codigo":"T240","descripcion":"Blanco 22x0.45 Rehau","espesor":null}}]},{"material":"Hickory","estado":"listo","noVaADilegno":false,"nota":"","opciones":[{"nombre":"Hickory Natural H3730 ST10 · Egger · MDF","predeterminada":true,"placa18":{"id":243327,"codigo":"P469","descripcion":"Melamina Egger Mdf 18mm Hickory Natural H3730 ST10","espesor":18},"fondoModulo":{"id":243338,"codigo":"P480","descripcion":"Fibroplus Egger Aglo 6 Hickory Natural H3730 ST10","espesor":6},"fondoCajon5":{"id":243338,"codigo":"P480","descripcion":"Fibroplus Egger Aglo 6 Hickory Natural H3730 ST10","espesor":6},"fondoCajon15":null,"tapacanto":{"id":242676,"codigo":"T165","descripcion":"Hickory Nat. 22x045 H3730 ST10","espesor":null}}]}]}</script>
+<script>
+/* Sesión compartida con la app de claves (carpeta claves/): quién sos, qué podés hacer y el aviso de cada cambio al registro. */
+window.Sesion = (() => {
+  'use strict';
+  const K = 'mestizo:sesion', KC = 'mestizo:cola';
+  const leer = () => { try { const s = JSON.parse(localStorage.getItem(K)); return s && s.s && /^https:\/\/script\.google\.com\//.test(s.url || '') ? s : null; } catch (e) { return null; } };
+  const guardar = (s) => { try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) { /* sin almacenamiento */ } };
+  const rol = () => { const s = leer(); return s ? s.rol : ''; };
+  async function llamar(accion, datos, extra) {
+    const s = leer(); if (!s) throw new Error('No entraste con tu PIN.');
+    let j; try { j = await (await fetch(s.url, Object.assign({ method: 'POST', body: JSON.stringify(Object.assign({ sesion: s.s, accion }, datos || {})) }, extra || {}))).json(); } catch (e) { throw new Error('No me pude conectar con Google.'); }
+    if (!j.ok) { const e = new Error(j.error); e.codigo = j.codigo; throw e; } return j.datos;
+  }
+  // Los avisos esperan en este equipo hasta que Google los recibe.
+  const cola = () => { try { return JSON.parse(localStorage.getItem(KC)) || []; } catch (e) { return []; } };
+  const ponerCola = (c) => { try { localStorage.setItem(KC, JSON.stringify(c.slice(-200))); } catch (e) { /* sin almacenamiento */ } };
+  let t = 0, enviando = false;
+  function avisar(ev) { if (!leer()) return; ponerCola(cola().concat([Object.assign({ id: Math.random().toString(36).slice(2) }, ev)])); clearTimeout(t); t = setTimeout(enviar, 4000); }
+  async function enviar(alCerrar) {
+    const c = cola().slice(0, 60); if (!c.length || enviando || !leer()) return; enviando = true;
+    try { await llamar('registrar', { eventos: c.map(({ id, ...e }) => e) }, alCerrar === true ? { keepalive: true } : null); const ids = new Set(c.map(x => x.id)); ponerCola(cola().filter(x => !ids.has(x.id))); }
+    catch (e) { /* queda en la cola y se reintenta */ }
+    enviando = false; if (cola().length) { clearTimeout(t); t = setTimeout(enviar, 60000); }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) enviar(true); });
+  return { leer, guardar, rol, lector: () => rol() === 'lector', admin: () => rol() === 'admin', nombre: () => { const s = leer(); return s ? s.nombre : ''; }, llamar, avisar, enviar, olvidar: () => { try { localStorage.removeItem(K); } catch (e) { /* nada */ } } };
+})();
+</script>
 <script>
 /* =====================================================================
    MOTOR DE DESPIECE — port a JavaScript puro (navegador / Node)
@@ -2290,6 +2322,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const emb = leerJsonEmbebido('cfg-embebida') || {};
     const out = {};
     Object.keys(base).forEach(k => { out[k] = guardada[k] || emb[k] || base[k]; });
+    if (guardada.sesion) out.sesion = true;
     return out;
   }
   function ghEmbebida() { const e = leerJsonEmbebido('cfg-embebida'); return !!(e && (e.owner || e.repo || e.token)); }
@@ -2322,7 +2355,8 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
   async function gh(metodo, ruta, cuerpo) {
     const c = ghConfig();
-    if (!ghListo()) throw new Error('Falta configurar GitHub (usuario, repositorio y token).');
+    if (!ghListo()) throw new Error(Sesion.leer() ? 'Todavía no recibí la llave de GitHub. Probá de nuevo en un momento.' : 'Falta conectarse: entrá con tu PIN desde ⋯ → Entrar con mi PIN.');
+    if (metodo !== 'GET' && Sesion.lector()) throw new Error('Tu usuario solo puede mirar.');
     const r = await fetch('https://api.github.com/repos/' + encodeURIComponent(c.owner) + '/' + encodeURIComponent(c.repo) + ruta, {
       method: metodo,
       cache: 'no-store',   // GitHub responde con max-age=60: sin esto el navegador puede devolver una versión vieja (y un sha viejo)
@@ -2336,12 +2370,28 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     if (!r.ok) {
       const err = new Error((j && j.message) || ('Error ' + r.status));
       err.status = r.status;
-      if (r.status === 401) err.message = 'El token no es válido o venció (401).';
+      if (r.status === 401) { err.message = Sesion.leer() ? 'La llave de GitHub cambió. Estoy pidiendo la nueva: probá otra vez en un momento.' : 'La conexión con GitHub ya no sirve. Entrá con tu PIN desde ⋯ → Entrar con mi PIN.'; if (Sesion.leer()) window.dispatchEvent(new Event('mestizo:llave')); }
       if (r.status === 403) err.message = 'GitHub rechazó la operación (403): ' + ((j && j.message) || 'permisos o límite de uso') + '.';
       if (r.status === 404 && /\/contents\//.test(ruta) && metodo === 'GET') err.noExiste = true;
       throw err;
     }
+    avisarCambio(metodo, ruta, cuerpo, j);
     return j;
+  }
+  // Cada cambio que se sube a GitHub se informa al registro, con su identificador. Los avisos de “estoy editando” no cuentan.
+  function avisarCambio(metodo, ruta, cuerpo, j) {
+    try {
+      if (metodo === 'GET' || !Sesion.leer()) return;
+      const msg = String((cuerpo && cuerpo.message) || '').replace(/ · [^·]*$/, '');
+      if (metodo === 'POST' && ruta === '/git/commits') { Sesion.avisar({ accion: 'Hizo un respaldo', detalle: msg, sha: j && j.sha }); return; }
+      const m = /^\/contents\/(.+)$/.exec(ruta); if (!m) return;
+      const p = decodeURIComponent(m[1].split('?')[0]), dir = p.split('/')[0], arch = p.split('/').pop().replace(/\.json$/i, ''), carpeta = (ghConfig().carpeta || 'proyectos').split('/')[0];
+      if (dir === 'bloqueos') return;
+      const nom = (/^(?:Guardar|Autoguardado:|Poner al día:|Comentario:) (.+)$/.exec(msg) || [])[1] || arch;
+      const ev = dir === carpeta ? { accion: metodo === 'DELETE' ? 'Borró un proyecto' : 'Guardó el proyecto', proyecto: nom, detalle: /^(Guardar|Autoguardado|Borrar)/.test(msg) ? '' : msg } : dir === 'cortes' ? { accion: 'Marcó piezas cortadas', proyecto: arch } : dir === 'comentarios' ? { accion: 'Comentó', proyecto: nom } :
+        p === 'catalogo/listas.json' ? { accion: 'Guardó las listas' } : dir === 'catalogo' ? { accion: 'Guardó el catálogo', detalle: arch } : { accion: 'Otro cambio', detalle: msg };
+      Sesion.avisar(Object.assign(ev, { sha: j && j.commit && j.commit.sha }));
+    } catch (e) { /* el registro nunca frena el trabajo */ }
   }
   function rutaArchivo(nombreArchivo) {
     const c = ghConfig();
@@ -2741,7 +2791,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   /* ---------- Quién es cada persona: se pide una vez por navegador. Se muestra cuando alguien edita y queda en el historial. ---------- */
   const K_NOMBRE = 'despiece:nombre';
   const SESION = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);   // una por pestaña abierta
-  function nombreUsuario() { return String(lsGet(K_NOMBRE) || '').trim(); }
+  function nombreUsuario() { return Sesion.nombre() || String(lsGet(K_NOMBRE) || '').trim(); }
   function setNombreUsuario(n) { lsSet(K_NOMBRE, String(n || '').trim().slice(0, 40)); }
   function firma() { const n = nombreUsuario(); return n ? ' · ' + n : ''; }
 
@@ -3886,7 +3936,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   const eqPieza = (x) => ({ id: x.id, codigo: String(x.code || '').trim(), descripcion: String(x.description || '').replace(/\s+/g, ' ').trim() });
   const eqResumen = (e) => !e ? 'Sin equivalencia' : e.noVa ? 'No va a Dilegno' + (e.laqueado ? ' · se corta en MDF crudo, para laquear' : '') : [e.placa.codigo + ' ' + e.placa.descripcion, e.fina ? 'fondo ' + e.fina.codigo : 'sin fondo', e.canto ? 'canto ' + e.canto.codigo : 'sin canto'].join(' · ');
   // Editar una equivalencia: solo Seba y Fran (por el nombre con el que entró cada uno, hasta que estén las claves personales). Agregar un color puede cualquiera.
-  const eqPuedeEditar = () => /^(seba|sebasti[aá]n|fran|francisco)\b/i.test(St.nombreUsuario());
+  const eqPuedeEditar = () => Sesion.leer() ? Sesion.admin() : /^(seba|sebasti[aá]n|fran|francisco)\b/i.test(St.nombreUsuario());
   function dialogoColor(nombre) {
     const viejo = St.materialesCompartidos().find(x => St.claveColor(x) === St.claveColor(nombre)) || '', e0 = viejo ? Equiv.de(viejo) : null;
     const e = Object.assign({ noVa: false, placa: null, fina: null, canto: null, cajon15: null }, e0 ? JSON.parse(JSON.stringify(e0)) : {});
@@ -3941,6 +3991,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
           const lista = St.materialesCompartidos();
           St.materialesGuardarLocal(viejo ? lista.map(x => x === viejo ? n : x) : lista.concat([n]));
           const nueva = { material: n, noVa: e.noVa, laqueado: e.noVa && e.laqueado === true, placa: e.noVa ? null : e.placa, fina: e.noVa ? null : e.fina, cajon15: e.noVa ? null : e.cajon15, canto: e.noVa ? null : e.canto, por: St.nombreUsuario(), fecha: new Date().toISOString() };
+          Sesion.avisar({ accion: 'Cambió una equivalencia', detalle: n + ': ' + (e.noVa ? 'no va a Dilegno' + (e.laqueado ? ', laqueado' : '') : [e.placa, e.fina, e.canto].filter(Boolean).map(p => p.codigo || p.id).join(' · ')) });
           St.listaGuardarLocal('equivalencias', St.listaCompartida('equivalencias').filter(x => St.claveColor(x.material) !== St.claveColor(n)).concat([nueva]));
           programarSubidaListas(); r = n; dlg.close();
         }
@@ -5068,6 +5119,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
   }
   function agLeerGuardado() {
     try { AG.cfg = agNormCfg(JSON.parse(localStorage.getItem(AG_K) || 'null')); } catch (e) { /* sin almacenamiento: queda la configuración de esta sesión */ }
+    { const s = Sesion.leer(); if (s) AG.cfg.clave = 'sesion:' + s.s; else if (/^sesion:/.test(AG.cfg.clave)) AG.cfg.clave = ''; }
     try { const v = localStorage.getItem(AG_KV); if (v === 'cron' || v === 'lista') AG.vista = v; } catch (e) { /* queda el cronograma */ }
     try { const c = JSON.parse(localStorage.getItem(AG_KC) || 'null'); if (c && c.datos && typeof c.datos === 'object') { AG.datos = c.datos; AG.hora = c.hora || ''; } } catch (e) { /* la copia guardada es opcional */ }
   }
@@ -5109,12 +5161,14 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     const c = cfg || AG.cfg;
     if (!AG.url) throw new Error('Falta la dirección del puente de la agenda.');
     if (!c.clave) throw new Error('Falta la clave de la agenda.');
+    if (Sesion.lector() && ['ping', 'leerTodos', 'leerProyecto', 'materiales'].indexOf(accion) < 0) throw new Error('Tu usuario solo puede mirar.');
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 45000);
     let r;
-    try { r = await fetch(AG.url, { method: 'POST', body: JSON.stringify(Object.assign({ clave: c.clave, accion }, datos || {})), signal: ctl.signal }); }
+    try { r = await fetch(AG.url, { method: 'POST', body: JSON.stringify(Object.assign(/^sesion:/.test(c.clave) ? { sesion: c.clave.slice(7), accion } : { clave: c.clave, accion }, datos || {})), signal: ctl.signal }); }
     catch (e) { throw new Error(e && e.name === 'AbortError' ? 'Google tardó demasiado en responder.' : 'No se pudo conectar con la agenda (revisá la dirección y la conexión).'); }
     finally { clearTimeout(t); }
     let j; try { j = await r.json(); } catch (e) { throw new Error('La respuesta no se entendió: revisá que la dirección sea la de “Implementar → Aplicación web”.'); }
+    if (j && j.codigo === 'sesion') sesionCerrada();
     if (!j || !j.ok) throw new Error((j && j.error) || 'Error desconocido en la agenda');
     return j.datos;
   }
@@ -5500,6 +5554,7 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
 
   function agConfigHtml() {
     const c = AG.cfg;
+    if (Sesion.leer()) return '<div class="card no-print ag ag-cfg"><h2>Conexión con Google</h2><p class="hint">Estás conectado con tu PIN, como ' + esc(Sesion.nombre()) + '. No hace falta ninguna clave.</p><input id="agClave" type="hidden" value="' + esc(c.clave) + '"><div class="campo"><label class="l">Margen del amarillo (días)</label><input id="agMargen" type="number" min="0" max="60" step="1" value="' + c.margen + '"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button data-ag-guardar-cfg>Guardar</button><button class="sec" data-ag-probar>Probar conexión</button></div></div>';
     const corta = AG.url ? AG.url.replace(/^https:\/\//, '').replace(/^(.{22}).*(.{8})$/, '$1…$2') : '';
     return '<div class="card no-print ag ag-cfg"><h2>Conexión con Google</h2>' +
       '<p class="hint">' + (AG.url ? 'Sólo hace falta la clave del puente de la agenda. Queda guardada en este navegador.' : 'Todavía no hay dirección del puente cargada: pegala acá abajo (o dejala en <code>' + AG_RUTA_JSON + '</code> del repositorio) y escribí la clave.') + '</p>' +
@@ -6802,7 +6857,41 @@ header.top .titulo .sub.ag-sub:empty { display: none; }
     });
   }
 
+  /* ---- Entrar con PIN: la llave de GitHub y los permisos llegan desde Google, según quién sos ---- */
+  let sesionVencida = false, pidiendoLlave = false;
+  function pintarCuenta() {
+    const s = Sesion.leer(), b = $('#btnCuenta'); if (!b) return;
+    b.textContent = s ? 'Mi cuenta (' + s.nombre + ')' : 'Entrar con mi PIN'; $('#btnNombre').style.display = s ? 'none' : ''; $('#btnCfg').textContent = s ? 'Autoguardado' : 'GitHub'; $('#btnCfg').style.display = Sesion.lector() ? 'none' : '';
+    document.body.classList.toggle('lector', Sesion.lector());
+  }
+  function sesionCerrada() {
+    if (!Sesion.leer()) return; Sesion.olvidar(); sesionVencida = true; AG.cfg.clave = ''; agGuardarCfg();
+    if (St.ghConfig().sesion) St.ghGuardarConfig({ owner: '', repo: '', branch: 'main', carpeta: 'proyectos', token: '', off: true });
+    pintarCuenta(); fijarModo('libre', null); render();
+  }
+  async function conectarSesion() {
+    const s = Sesion.leer(); if (!s || pidiendoLlave) return; pidiendoLlave = true;
+    try {
+      const y = await Sesion.llamar('yo', { app: 'despiece' }), rolAntes = s.rol;
+      if (y.rol !== s.rol || y.nombre !== s.nombre) Sesion.guardar(Object.assign({}, s, { rol: y.rol, nombre: y.nombre }));
+      const g = y.github, c = St.ghConfig(), cambia = g && ['owner', 'repo', 'branch', 'carpeta', 'token'].some(k => c[k] !== g[k]);
+      if (g && (cambia || !c.sesion)) St.ghGuardarConfig(Object.assign({ sesion: true }, g));
+      if (!g) toast('Entraste, pero falta cargar las llaves de GitHub en el script.', 'err');
+      pintarCuenta();
+      if (cambia || y.rol !== rolAntes) {
+        St.ghTraerListas().then(() => { if (D) render(); }).catch(() => { /* se usa la lista guardada */ });
+        if (modo !== 'editando') iniciarModo(); else if (Sesion.lector()) iniciarModo();
+      }
+      Sesion.enviar();
+    } catch (e) { if (e.codigo === 'sesion') sesionCerrada(); /* sin conexión: se sigue con lo último que se recibió */ }
+    pidiendoLlave = false;
+  }
+  function dialogoAutoguardado() {
+    const dlg = dialogo('<h3>Autoguardado en GitHub</h3><p class="hint">Estás conectado con tu PIN. La llave de GitHub llega sola.</p><select id="gAuto" aria-label="Cada cuánto se guarda">' + [[0, 'Apagado'], [1, 'Cada 1 minuto'], [3, 'Cada 3 minutos'], [5, 'Cada 5 minutos'], [10, 'Cada 10 minutos']].map(o => '<option value="' + o[0] + '"' + (St.autoMinutos() === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select><div class="pie-d"><button onclick="this.closest(\'dialog\').close()">Listo</button></div>');
+    dlg.addEventListener('change', (e) => { if (e.target.id === 'gAuto') { St.setAutoMinutos(Number(e.target.value)); clearTimeout(timerAuto); timerAuto = null; armarAuto(); } });
+  }
   function dialogoGithub() {
+    if (Sesion.leer()) { dialogoAutoguardado(); return; }
     const c = St.ghConfig();
     const dlg = dialogo('<h3>Conectar GitHub</h3><p class="hint">Los proyectos se guardan como archivos .json en un repositorio <strong>privado</strong> tuyo, con historial de versiones. El token se guarda sólo en este navegador. Usá un token “fine-grained” limitado a ese único repositorio, con permiso <em>Contents: Read and write</em>.</p>' +
       '<div class="grid2"><div><label class="l">Usuario u organización</label><input id="gOwner" value="' + esc(c.owner) + '"></div><div><label class="l">Repositorio</label><input id="gRepo" value="' + esc(c.repo) + '" placeholder="mestizo-proyectos"></div><div><label class="l">Rama</label><input id="gBranch" value="' + esc(c.branch) + '"></div><div><label class="l">Carpeta</label><input id="gCarpeta" value="' + esc(c.carpeta) + '"></div></div>' +
@@ -7056,7 +7145,9 @@ lPlaca: vacio(c.lPlaca) ? (vacio(c.dlPlaca) ? '' : num(t.modulo.l) + Number(c.dl
   // Lo que se puede hacer en solo lectura: mirar, buscar, imprimir, exportar, marcar piezas cortadas y tocar las listas compartidas (esas se mezclan solas).
   const ACC_LECTURA = new Set(['cut-mod', 'cut-un', 'perfil-ir', 'piso-ir', 'cut-clear', 'print', 'print-cortes', 'print-sec', 'etiquetas-pdf', 'limpiar-busq', 'prov-csv', 'prov-json', 'cat-file', 'cat-gh',
     'mat-add', 'mat-eq', 'mat-del', 'mat-subir', 'mat-traer', 'tipo-del', 'tipo-guardar', 'f-tipo-guardar', 'lista-add', 'amb-add', 'amb-del', 'bq-reintentar', 'bq-tomar', 'bq-soltar']);
+  const ACC_LECTOR = new Set(['perfil-ir', 'piso-ir', 'print', 'print-cortes', 'print-sec', 'etiquetas-pdf', 'limpiar-busq', 'prov-csv', 'prov-json']);
   function accionPermitidaEnLectura(a, btn) {
+    if (Sesion.lector()) return ACC_LECTOR.has(a);
     if (ACC_LECTURA.has(a)) return true;
     return (a === 'sel-modo' || a === 'sel-borrar') && !!btn && /^l:/.test(btn.dataset.ctx || '');
   }
@@ -7065,6 +7156,7 @@ lPlaca: vacio(c.lPlaca) ? (vacio(c.dlPlaca) ? '' : num(t.modulo.l) + Number(c.dl
     if (el.dataset && el.dataset.ftab !== undefined) return true;   // cambiar de pestaña no modifica nada
     if (el.closest && el.closest('#tabs')) return true;
     const d = el.dataset || {};
+    if (Sesion.lector() && (d.cut !== undefined || d.nuevo !== undefined || (d.k && /^amb:/.test(d.k)) || /^(matNuevo|ambNuevo|ambCod)$/.test(el.id) || Object.keys(d).some(k => /^ag(Fecha|Estado|Hecha|Nueva|Reprog|ComT|ComOk|Sinc|SincCal|Confirmar|OtroNuevo|PlanVer|Carpeta|Pon|Pfecha)$/.test(k)))) return false;
     if (d.cut !== undefined || d.oc !== undefined || d.busq !== undefined || d.filtro !== undefined || d.agrupar !== undefined || d.subpieza !== undefined || d.matlista !== undefined || d.compl !== undefined || d.nuevo !== undefined) return true;
     if (d.k && /^amb:/.test(d.k)) return true;
     if (el.id === 'matNuevo' || el.id === 'ambNuevo' || el.id === 'ambCod') return true;
@@ -7082,6 +7174,7 @@ lPlaca: vacio(c.lPlaca) ? (vacio(c.dlPlaca) ? '' : num(t.modulo.l) + Number(c.dl
   }
   function avisoSoloLectura() {
     const t = Date.now(); if (t - (avisoSoloLectura.ult || 0) < 1500) return; avisoSoloLectura.ult = t;
+    if (Sesion.lector()) { toast('Tu usuario solo puede mirar.', 'err'); return; }
     toast(modo === 'verificando' ? 'Un momento: estoy viendo si alguien más está editando.' : 'Solo lectura' + (bloqueoInfo ? ': ' + bloqueoInfo.por + ' está editando este proyecto.' : '.') + ' Para cambiar algo pedí la edición en el aviso de arriba.', 'err');
   }
   function hace(iso) {
@@ -7091,17 +7184,21 @@ lPlaca: vacio(c.lPlaca) ? (vacio(c.dlPlaca) ? '' : num(t.modulo.l) + Number(c.dl
   function pintarBloqueo() {
     const el = document.getElementById('bloqueo'); if (!el) return;
     let h = '';
-    if (modo === 'lectura') {
+    if (modo === 'lectura' && Sesion.lector()) h += '<div class="bloq"><span class="bloq-txt">' + ICO.lock + '<span><strong>Tu usuario solo puede mirar.</strong> Podés abrir proyectos, buscar e imprimir.' + (bloqueoInfo ? ' <b>' + esc(bloqueoInfo.por) + '</b> lo está editando.' : '') + '</span></span></div>';
+    else if (modo === 'lectura') {
       const i = bloqueoInfo;
       h = '<div class="bloq"><span class="bloq-txt">' + ICO.lock + '<span><strong>Solo lectura.</strong> ' + (i ? '<b>' + esc(i.por) + '</b> está editando este proyecto' + (i.desde ? ' desde hace ' + hace(i.desde) : '') + (i.latido ? ' · activo hace ' + hace(i.latido) : '') + '.' : 'Nadie lo está editando ahora.') +
         ' Podés mirar, buscar, imprimir y marcar piezas cortadas.</span></span><span class="bloq-btns"><button class="mini" data-acc="bq-reintentar">' + (i ? 'Pedir edición' : 'Editar') + '</button>' + (i ? '<button class="sec mini" data-acc="bq-tomar">Tomar el control…</button>' : '') + '</span></div>';
     } else if (modo === 'editando') {
       h = '<div class="bloq editando"><span class="bloq-txt">' + ICO.edit + '<span>Estás editando' + (St.nombreUsuario() ? ' como <b>' + esc(St.nombreUsuario()) + '</b>' : '') + '. Los demás lo ven en solo lectura.</span></span><span class="bloq-btns"><button class="sec mini" data-acc="bq-soltar">Dejar de editar</button></span></div>';
     }
+    if (sesionVencida) h = '<div class="bloq aviso"><span class="bloq-txt">Tu sesión se cerró. Lo que tenías abierto sigue guardado en este equipo.</span><span class="bloq-btns"><a class="btn-lnk" href="claves/?volver=despiece">Entrar con mi PIN</a></span></div>' + h;
     if (avisoBloqueo) h += '<div class="bloq aviso"><span class="bloq-txt">' + esc(avisoBloqueo) + '</span></div>';
     el.innerHTML = h;
   }
   function fijarModo(m, info) {
+    if (Sesion.lector() && m !== 'verificando') m = 'lectura';       // quien solo mira nunca edita
+    if (sesionVencida && !St.ghListo()) m = 'libre';
     modo = m; soloLectura = (m === 'verificando' || m === 'lectura'); bloqueoInfo = info || null;
     pintarBloqueo(); actualizarBotones();
   }
@@ -7118,6 +7215,7 @@ lPlaca: vacio(c.lPlaca) ? (vacio(c.dlPlaca) ? '' : num(t.modulo.l) + Number(c.dl
     clearTimeout(timerSondeo); timerSondeo = null;
     if (!puedeBloquear()) { avisoBloqueo = ''; fijarModo('libre', null); render(); return; }
     const miD = D;
+    if (Sesion.lector()) { avisoBloqueo = ''; fijarModo('lectura', null); await cargarCortes(); if (D === miD) { render(); programarSondeo(); } return; }
     fijarModo('verificando', null); render();
     if (!St.nombreUsuario()) await pedirNombre();
     try {
@@ -7298,7 +7396,8 @@ lPlaca: vacio(c.lPlaca) ? (vacio(c.dlPlaca) ? '' : num(t.modulo.l) + Number(c.dl
     $('#btnGuardar').onclick = guardar;
     $('#btnJson').onclick = () => St.descargar(St.slug(D.proyecto.nombre) + '.json', St.serializar(D));
     $('#btnHist').onclick = dialogoHistorial;
-    $('#btnCfg').onclick = dialogoGithub;
+    $('#btnCfg').onclick = dialogoGithub; $('#btnCuenta').onclick = () => { location.href = 'claves/' + (Sesion.leer() ? '' : '?volver=despiece'); }; pintarCuenta();
+    window.addEventListener('mestizo:llave', conectarSesion); conectarSesion();
     $('#btnNombre').onclick = async () => { await pedirNombre(); pintarBloqueo(); };
     let d = null;
     const ult = St.ultimoId();

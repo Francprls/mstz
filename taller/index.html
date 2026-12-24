@@ -326,6 +326,34 @@ textarea:focus,input:focus{ outline:3px solid var(--ink); outline-offset:2px; bo
 <div id="avisos"></div>
 
 <script>
+/* Sesión compartida con la app de claves (carpeta claves/): quién sos, qué podés hacer y el aviso de cada cambio al registro. */
+window.Sesion = (() => {
+  'use strict';
+  const K = 'mestizo:sesion', KC = 'mestizo:cola';
+  const leer = () => { try { const s = JSON.parse(localStorage.getItem(K)); return s && s.s && /^https:\/\/script\.google\.com\//.test(s.url || '') ? s : null; } catch (e) { return null; } };
+  const guardar = (s) => { try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) { /* sin almacenamiento */ } };
+  const rol = () => { const s = leer(); return s ? s.rol : ''; };
+  async function llamar(accion, datos, extra) {
+    const s = leer(); if (!s) throw new Error('No entraste con tu PIN.');
+    let j; try { j = await (await fetch(s.url, Object.assign({ method: 'POST', body: JSON.stringify(Object.assign({ sesion: s.s, accion }, datos || {})) }, extra || {}))).json(); } catch (e) { throw new Error('No me pude conectar con Google.'); }
+    if (!j.ok) { const e = new Error(j.error); e.codigo = j.codigo; throw e; } return j.datos;
+  }
+  // Los avisos esperan en este equipo hasta que Google los recibe.
+  const cola = () => { try { return JSON.parse(localStorage.getItem(KC)) || []; } catch (e) { return []; } };
+  const ponerCola = (c) => { try { localStorage.setItem(KC, JSON.stringify(c.slice(-200))); } catch (e) { /* sin almacenamiento */ } };
+  let t = 0, enviando = false;
+  function avisar(ev) { if (!leer()) return; ponerCola(cola().concat([Object.assign({ id: Math.random().toString(36).slice(2) }, ev)])); clearTimeout(t); t = setTimeout(enviar, 4000); }
+  async function enviar(alCerrar) {
+    const c = cola().slice(0, 60); if (!c.length || enviando || !leer()) return; enviando = true;
+    try { await llamar('registrar', { eventos: c.map(({ id, ...e }) => e) }, alCerrar === true ? { keepalive: true } : null); const ids = new Set(c.map(x => x.id)); ponerCola(cola().filter(x => !ids.has(x.id))); }
+    catch (e) { /* queda en la cola y se reintenta */ }
+    enviando = false; if (cola().length) { clearTimeout(t); t = setTimeout(enviar, 60000); }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) enviar(true); });
+  return { leer, guardar, rol, lector: () => rol() === 'lector', admin: () => rol() === 'admin', nombre: () => { const s = leer(); return s ? s.nombre : ''; }, llamar, avisar, enviar, olvidar: () => { try { localStorage.removeItem(K); } catch (e) { /* nada */ } } };
+})();
+</script>
+<script>
 (function () {
   'use strict';
 
@@ -439,6 +467,7 @@ textarea:focus,input:focus{ outline:3px solid var(--ink); outline-offset:2px; bo
     try { const g = JSON.parse(localStorage.getItem(KV) || '{}'); Object.assign(S.cfg, g); } catch (e) { /* primera vez */ }
     try { const c = JSON.parse(localStorage.getItem(KC) || 'null'); if (c && c.datos) { S.datos = c.datos; S.hora = c.hora || ''; } } catch (e) { /* sin copia */ }
     if (!/^https:\/\//.test(S.cfg.url || '')) S.cfg.url = URL_PUENTE;
+    { const x = Sesion.leer(); if (x) { S.cfg.clave = 'sesion:' + x.s; S.cfg.url = x.url; S.cfg.nombre = x.nombre; } else if (/^sesion:/.test(S.cfg.clave || '')) S.cfg.clave = ''; }
     const m = Math.floor(Number(S.cfg.margen)); S.cfg.margen = Number.isFinite(m) && m >= 0 && m <= 60 ? m : 7;
   }
   function guardarCfg() { try { localStorage.setItem(KV, JSON.stringify(S.cfg)); } catch (e) { /* sólo esta sesión */ } aplicarTema(); }
@@ -471,8 +500,9 @@ textarea:focus,input:focus{ outline:3px solid var(--ink); outline-offset:2px; bo
   async function api(accion, datos) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 30000);
     try {
-      const r = await fetch(S.cfg.url, { method: 'POST', body: JSON.stringify(Object.assign({ clave: S.cfg.clave, accion }, datos || {})), redirect: 'follow', signal: ctl.signal });
+      const r = await fetch(S.cfg.url, { method: 'POST', body: JSON.stringify(Object.assign(/^sesion:/.test(S.cfg.clave) ? { sesion: S.cfg.clave.slice(7), accion } : { clave: S.cfg.clave, accion }, datos || {})), redirect: 'follow', signal: ctl.signal });
       const j = await r.json();
+      if (j.codigo === 'sesion') { Sesion.olvidar(); S.cfg.clave = ''; S.error = j.error; guardarCfg(); setTimeout(() => { S.hoja = null; pintar(); pintarHoja(); }, 0); }
       if (!j.ok) throw new Error(j.error || 'Error desconocido');
       return j.datos;
     } catch (e) {
@@ -594,9 +624,10 @@ textarea:focus,input:focus{ outline:3px solid var(--ink); outline-offset:2px; bo
 
   function pantallaConexion() {
     return '<div class="pant"><div class="logo">Mestizo · Taller</div><h1>Conectar <em>la app</em></h1>' +
-      '<p>Pegá la clave del taller que te pasó Fran. Si te mandó un enlace, abrilo y se conecta solo.</p>' +
+      '<p>Entrá con tu nombre y tu PIN. Si es tu primera vez, pedile el código a Fran o a Seba.</p><a class="btn" href="../claves/?volver=taller" style="text-decoration:none">Entrar con mi PIN</a>' +
+      '<details style="margin-top:22px"><summary style="cursor:pointer;min-height:44px">Tengo la clave vieja del taller</summary>' +
       '<div class="campo"><label for="cClave">Clave del taller</label><input id="cClave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="La frase larga"></div>' +
-      '<button class="btn" data-act="conectar">' + ico('hecha') + 'Conectar</button>' +
+      '<button class="btn" data-act="conectar">' + ico('hecha') + 'Conectar</button></details>' +
       '<div class="caja ' + (S.error ? 'mal' : '') + '" style="margin-top:16px;' + (S.error ? '' : 'display:none') + '">' + esc(S.error) + '</div></div>';
   }
 
@@ -640,8 +671,8 @@ textarea:focus,input:focus{ outline:3px solid var(--ink); outline-offset:2px; bo
       (inf.atrasadas ? '<p>' + plural(inf.atrasadas, 'etapa atrasada', 'etapas atrasadas') + '</p>' : '') + det +
       '<p>' + inf.hechas + ' de ' + inf.total + ' etapas hechas' + (inf.entrega ? ' · Entrega: ' + esc(fmt(inf.entrega)) : '') + '</p>' +
       segmentos(etapas, h) +
-      '<button class="btn roble" data-act="comentar-p" data-p="' + esc(n) + '">' + ico('com') + 'Dejar un comentario</button></div>' +
-      '<div class="tit-sec">Etapas · tocá una para cambiarla</div>' +
+      (soloMira() ? '' : '<button class="btn roble" data-act="comentar-p" data-p="' + esc(n) + '">' + ico('com') + 'Dejar un comentario</button>') + '</div>' +
+      '<div class="tit-sec">' + (soloMira() ? 'Etapas · tocá una para verla' : 'Etapas · tocá una para cambiarla') + '</div>' +
       orden.map((e) => tarjetaEtapa(e, h, e.id === sig, false)).join('') + '</div>';
   }
 
@@ -687,8 +718,10 @@ textarea:focus,input:focus{ outline:3px solid var(--ink); outline-offset:2px; bo
   }
 
   /* ============================ Hoja (ventana de abajo) ============================ */
+  const soloMira = () => Sesion.lector();
   function hojaEtapa(hj) {
     const e = buscar(hj.id); if (!e) return '';
+    if (soloMira()) { const h0 = hoy(), d0 = dias(h0, e.fecha), c0 = e.comentarios || []; return '<div class="h-top"><span class="ec-ico">' + ico(e.etapa) + '</span><div class="ec-c"><div class="h-pro">' + esc(e.proyecto) + '</div><div class="ec-n">' + esc(e.etapa) + '</div></div><button class="ib" data-act="cerrar" aria-label="Cerrar">' + ico('cerrar') + '</button></div><div class="tit-sec" style="margin-top:6px">Estado</div><p>' + esc(NOM_EST[e.estado] || e.estado) + '</p><div class="tit-sec">Fecha</div><p>' + esc(fmt(e.fecha)) + (e.estado === 'hecha' ? '' : ' · ' + esc(relLargo(d0))) + '</p><div class="tit-sec">Comentarios' + (c0.length ? ' (' + c0.length + ')' : '') + '</div>' + bloqueComentarios(hj, c0) + '<p class="aviso-borrar">Tu usuario solo puede mirar.</p>'; }
     const h = hoy(), s = semEtapa(e, h, S.cfg.margen), fecha = hj.pend || e.fecha, d = dias(h, fecha), coms = e.comentarios || [];
     const cambio = hj.pend && hj.pend !== e.fecha;
     const sub = e.estado === 'hecha' && !cambio ? '' : '<small class="' + (d < 0 ? 'rojo' : d <= S.cfg.margen ? 'amarillo' : 'verde') + '">' + esc(relLargo(d)) + '</small>';
@@ -708,11 +741,11 @@ textarea:focus,input:focus{ outline:3px solid var(--ink); outline-offset:2px; bo
     const lista = coms.length
       ? '<div class="com-l">' + coms.map((c) => '<div class="cm"><div class="cm-c">' + avatar(c.autor) + '<span class="quien">' + esc(c.autor || 'Alguien') + '</span><span class="t">' + esc(cuando(c.fecha)) + '</span></div><div class="cm-t">' + esc(c.texto) + '</div></div>').join('') + '</div>'
       : '<div class="sin-com">Todavía no hay comentarios en esta etapa.</div>';
-    return lista + cajaComentario(hj);
+    return lista + (soloMira() ? '' : cajaComentario(hj));
   }
 
   function cajaComentario(hj) {
-    return '<div class="como"><span>Comentás como <b>' + esc(S.cfg.nombre) + '</b></span><button data-act="config">Cambiar</button></div>' +
+    return '<div class="como"><span>Comentás como <b>' + esc(S.cfg.nombre) + '</b></span>' + (Sesion.leer() ? '' : '<button data-act="config">Cambiar</button>') + '</div>' +
       '<textarea id="cTxt" maxlength="' + MAX_COM + '" placeholder="Escribí acá lo que quieras avisar…" aria-label="Comentario">' + esc(hj.texto || '') + '</textarea>' +
       '<div class="contador" id="cCont">' + (hj.texto || '').length + ' / ' + MAX_COM + '</div>' +
       '<button class="btn roble" data-act="enviar" id="cEnv"' + ((hj.texto || '').trim() ? '' : ' disabled') + '>' + ico('enviar') + 'Enviar comentario</button>';
@@ -731,18 +764,18 @@ textarea:focus,input:focus{ outline:3px solid var(--ink); outline-offset:2px; bo
     const t = hj.test;
     let caja = '';
     if (t) caja = '<div class="caja ' + t.clase + '">' + esc(t.texto) + '</div>';
-    if (S.rol === 'admin') caja += '<div class="caja ojo">Este celular está usando la clave de administración. Para el taller conviene la clave del taller: así no se puede crear ni renombrar proyectos desde acá.</div>';
+    if (S.rol === 'admin' && !Sesion.leer()) caja += '<div class="caja ojo">Este celular está usando la clave de administración. Para el taller conviene la clave del taller: así no se puede crear ni renombrar proyectos desde acá.</div>';
     return '<div class="h-top"><span class="ec-ico">' + ico('config') + '</span><div class="ec-c"><div class="ec-n">Ajustes</div></div><button class="ib" data-act="cerrar" aria-label="Cerrar">' + ico('cerrar') + '</button></div>' +
-      '<div class="tit-sec" style="margin-top:6px">¿Quién sos?</div><div class="chips">' + GENTE.map((n) => '<button class="chip' + (S.cfg.nombre === n ? ' on' : '') + '" data-act="nombre" data-n="' + esc(n) + '">' + avatar(n) + esc(n) + '</button>').join('') + '</div>' +
+      (Sesion.leer() ? '<div class="tit-sec" style="margin-top:6px">Tu cuenta</div><div class="caja">Entraste como <b>' + esc(S.cfg.nombre) + '</b>' + (soloMira() ? '. Solo podés mirar.' : '.') + '</div><a class="btn sec" href="../claves/" style="text-decoration:none">Mi cuenta y mi PIN</a>' : '<div class="tit-sec" style="margin-top:6px">¿Quién sos?</div><div class="chips">' + GENTE.map((n) => '<button class="chip' + (S.cfg.nombre === n ? ' on' : '') + '" data-act="nombre" data-n="' + esc(n) + '">' + avatar(n) + esc(n) + '</button>').join('') + '</div>' +
       (GENTE.indexOf(S.cfg.nombre) < 0 && S.cfg.nombre ? '<div class="caja">Nombre actual: <b>' + esc(S.cfg.nombre) + '</b></div>' : '') +
-      '<div class="campo"><label for="cOtro">Otro nombre</label><input id="cOtro" type="text" maxlength="30" placeholder="Escribí tu nombre"></div><button class="btn sec" data-act="nombre-otro" style="margin-bottom:6px">Usar ese nombre</button>' +
+      '<div class="campo"><label for="cOtro">Otro nombre</label><input id="cOtro" type="text" maxlength="30" placeholder="Escribí tu nombre"></div><button class="btn sec" data-act="nombre-otro" style="margin-bottom:6px">Usar ese nombre</button>') +
       '<div class="tit-sec">Pantalla</div>' + sw('oscuro', 'Modo oscuro', S.cfg.oscuro) + sw('grande', 'Letra más grande', S.cfg.grande) +
       '<div class="campo" style="margin-top:14px"><label for="cMargen">Días para que se ponga amarillo</label><input id="cMargen" type="number" inputmode="numeric" min="0" max="60" value="' + S.cfg.margen + '"><div class="ay">Una etapa se pone amarilla cuando faltan estos días o menos. Es igual que en la app de despiece.</div></div>' +
       '<div class="tit-sec">Conexión</div>' + caja +
       '<div class="fb-g"><button class="btn sec" data-act="probar">' + ico('refrescar') + 'Probar la conexión</button>' +
-      '<button class="btn sec" data-act="enlace">Copiar enlace de acceso</button>' +
+      (Sesion.leer() ? '</div>' : '<button class="btn sec" data-act="enlace">Copiar enlace de acceso</button>' +
       '<button class="btn rojo" data-act="desconectar">Desconectar este celular</button></div>' +
-      '<p class="aviso-borrar">El enlace de acceso lleva la clave: mandalo sólo por mensaje privado.</p>';
+      '<p class="aviso-borrar">El enlace de acceso lleva la clave: mandalo sólo por mensaje privado.</p>');
   }
 
   /* ============================ Pintado ============================ */
@@ -1027,6 +1060,7 @@ textarea:focus,input:focus{ outline:3px solid var(--ink); outline-offset:2px; bo
   try { Promise.race([document.fonts.load('700 100px "Suisse Intl"'), new Promise((r) => setTimeout(r, 1500))]).then(instalable, instalable); } catch (e) { instalable(); }
   if (S.cfg.clave) {
     cargar();
+    if (Sesion.leer()) Sesion.llamar('yo', { app: 'taller' }).then((y) => { const x = Sesion.leer(); if (x && (x.rol !== y.rol || x.nombre !== y.nombre)) { Sesion.guardar(Object.assign({}, x, { rol: y.rol, nombre: y.nombre })); S.cfg.nombre = y.nombre; pintar(); if (S.hoja) pintarHoja(); } }).catch(() => { /* sin conexión */ });
     api('ping').then((r) => { S.rol = (r && r.rol) || ''; }).catch(() => { /* se ve en Ajustes */ });
   }
   void vinoEnlace;
