@@ -110,23 +110,15 @@ svg.i.f{ fill:currentColor; stroke:none; }
 
 /* ---------- resumen (filtros) ---------- */
 .saludo{ font-size:1.25rem; margin:4px 2px 12px; font-weight:500; }
-/* Resumen: una sola tarjeta. Arriba, una barra con el peso de cada grupo; abajo, cuatro columnas que filtran.
-   Orden: a tiempo, ajustado, atrasado, terminado. Cada columna tiene ícono, número y nombre (nada depende sólo del color). */
-.res{ background:var(--card); border-radius:24px; box-shadow:var(--sombra); margin:6px 0 24px; padding-top:14px; overflow:hidden; }
-:root[data-tema="oscuro"] .res{ box-shadow:0 0 0 1px var(--linea), var(--sombra); }
-.res-bar{ display:flex; gap:4px; height:10px; margin:0 14px 4px; }
-.res-bar i{ border-radius:6px; min-width:10px; }
-.res-col{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); }
-.rt{ position:relative; border:0; background:none; color:var(--ink); display:flex; flex-direction:column; align-items:center; gap:2px; padding:12px 4px 14px; min-height:100px; }
-.rt + .rt{ border-left:1px solid var(--linea); }
-.rt svg.i{ width:1.4rem; height:1.4rem; color:var(--fg); }
-.rt .n{ font-size:1.75rem; font-weight:700; line-height:1.05; font-variant-numeric:tabular-nums; }
-.rt .t{ font-size:.8rem; font-weight:600; color:var(--mute); }
-.rt::after{ content:""; position:absolute; left:22%; right:22%; bottom:0; height:4px; border-radius:4px 4px 0 0; background:var(--c); }
-.rt.on{ background:var(--tint); }
-.rt.on .t{ color:var(--fg); font-weight:700; }
-.rt.on::after{ left:0; right:0; border-radius:0; }
-.rt.cero .n, .rt.cero svg.i{ opacity:.45; }
+/* Resumen: cuatro filtros sueltos. El círculo de cada uno lleva el mismo color que su semáforo en las tarjetas de abajo. */
+.res{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; margin:14px 0 34px; }
+.rt{ border:0; background:none; color:var(--ink); display:flex; flex-direction:column; align-items:center; padding:12px 2px 14px; border-radius:24px; }
+.rt .o{ width:56px; height:56px; border-radius:50%; display:grid; place-items:center; background:var(--tint); color:var(--fg); }
+.rt svg.i{ width:1.5rem; height:1.5rem; }
+.rt .n{ font-size:1.7rem; font-weight:700; line-height:1; margin-top:14px; font-variant-numeric:tabular-nums; }
+.rt .t{ font-size:.82rem; font-weight:500; color:var(--mute); margin-top:7px; }
+.rt.on{ background:var(--card); box-shadow:0 0 0 2px var(--c); } .rt.on .t{ color:var(--ink); font-weight:700; }
+.rt.cero .n{ color:var(--mute); font-weight:500; }
 .verde{ --c:var(--verde); --fg:var(--verde-fg); --tint:var(--verde-bg); }
 .amarillo{ --c:var(--amar); --fg:var(--amar-fg); --tint:var(--amar-bg); }
 .rojo{ --c:var(--rojo); --fg:var(--rojo-fg); --tint:var(--rojo-bg); }
@@ -645,16 +637,14 @@ window.Sesion = (() => {
     items.forEach((it) => { cuenta[it.info.color]++; });
     // Orden del resumen: a tiempo, ajustado, atrasado, terminado
     const ORD = [['verde', 'A tiempo'], ['amarillo', 'Ajustado'], ['rojo', 'Atrasado'], ['terminado', 'Terminado']];
-    const total = items.length;
-    const bar = total ? '<div class="res-bar" aria-hidden="true">' + ORD.filter(([k]) => cuenta[k]).map(([k]) => '<i class="' + k + '" style="flex:' + cuenta[k] + ';background:var(--c)"></i>').join('') + '</div>' : '';
-    const tile = (k, t) => '<button class="rt ' + k + (S.filtro === k ? ' on' : '') + (cuenta[k] ? '' : ' cero') + '" data-act="filtro" data-k="' + k + '" aria-pressed="' + (S.filtro === k) + '">' + ico(k) + '<span class="n">' + cuenta[k] + '</span><span class="t">' + t + '</span></button>';
+    const tile = (k, t) => '<button class="rt ' + k + (S.filtro === k ? ' on' : '') + (cuenta[k] ? '' : ' cero') + '" data-act="filtro" data-k="' + k + '" aria-pressed="' + (S.filtro === k) + '"><span class="o">' + ico(k) + '</span><span class="n">' + cuenta[k] + '</span><span class="t">' + t + '</span></button>';
     const lista = items.filter((it) => S.filtro ? it.info.color === S.filtro : it.info.color !== 'terminado');
     let cuerpo;
     if (!S.datos) cuerpo = '<div class="vacio">' + ico('refrescar') + '<br>Cargando los proyectos…</div>';
     else if (!lista.length) cuerpo = '<div class="vacio">' + ico('vacio') + '<br>' + (S.filtro ? 'No hay proyectos en este grupo.' : 'No hay proyectos en marcha.') + '</div>';
     else cuerpo = lista.map((it) => tarjetaProyecto(it, h)).join('');
     return barra('Hola, <em>' + esc(S.cfg.nombre || '') + '</em>') +
-      '<div class="cont"><div class="res">' + bar + '<div class="res-col">' + ORD.map(([k, t]) => tile(k, t)).join('') + '</div></div>' +
+      '<div class="cont"><div class="res">' + ORD.map(([k, t]) => tile(k, t)).join('') + '</div>' +
       (S.filtro ? '<div class="filtro-av"><span>Viendo: <b>' + esc(({ rojo: 'Atrasados', amarillo: 'Ajustados', verde: 'A tiempo', terminado: 'Terminados' })[S.filtro]) + '</b></span><button data-act="filtro" data-k="" aria-label="Quitar el filtro">' + ico('cerrar') + 'Filtros</button></div>' : '') +
       cuerpo + '</div>';
   }

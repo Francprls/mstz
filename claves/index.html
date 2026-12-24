@@ -36,6 +36,7 @@ button:active,.btn:active{background:var(--madera2)}button[disabled]{opacity:.55
 .codigo{font-size:30px;font-weight:600;letter-spacing:.1em;text-align:center;border:1px dashed var(--linea2);border-radius:14px;padding:16px;margin:14px 0;background:var(--soft);user-select:all;-webkit-user-select:all}
 .dia{font-weight:600;font-size:15px;margin:22px 0 4px}.ev{border-top:1px solid var(--linea);padding:10px 0;display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:15px}.ev time{color:var(--mute);font-variant-numeric:tabular-nums}.ev .d{color:var(--mute);font-size:14px;overflow-wrap:anywhere}.ev.ojo b{color:var(--err)}
 dialog{border:0;border-radius:18px;background:var(--card);color:var(--txt);max-width:420px;width:calc(100% - 32px);padding:22px}dialog::backdrop{background:rgba(0,0,0,.5)}dialog h2{margin:0 0 8px}.dos{display:flex;gap:10px}.dos button{margin-top:16px}
+.solo-pc{ display:none; } @media (hover:hover) and (pointer:fine){ .solo-pc{ display:block; } }
 </style>
 </head>
 <body>
@@ -99,7 +100,7 @@ dialog{border:0;border-radius:18px;background:var(--card);color:var(--txt);max-w
     primera: () => cab() + '<h1>Elegí tu PIN</h1><p class="gris">Necesitás el código que te pasaron Fran o Seba. Sirve una sola vez.</p><form data-f="activar">' +
       inp('nombre', 'Tu nombre', 'autocomplete="username" autocapitalize="words" maxlength="30"') + inp('codigo', 'Código', 'class="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"') + pin('nuevo', 'PIN nuevo, de 6 números', 'new-password') + pin('otra', 'Repetilo', 'new-password') + mal() + bot('Guardar y entrar', 'Guardando…') + '</form><button class="link" data-ir="entrar">Ya tengo PIN</button>',
     inicio: () => cab() + (nota ? '<div class="bien" role="status">' + esc(nota) + '</div>' : '') + '<h1>Hola, ' + esc(S.nombre) + '</h1><p class="gris">' + (S.rol === 'lector' ? 'Podés mirar todo. Para cambiar algo, pedíselo a quien edita.' : 'Podés editar el despiece y la agenda.') + '</p>' +
-      '<a class="btn" href="../">Abrir el despiece y la agenda</a><a class="btn sec" href="../taller/">Abrir la app del taller</a><h2>Tu cuenta</h2>' +
+      '<a class="btn" href="../" target="_blank" rel="noopener" data-app>Abrir el despiece y la agenda</a><a class="btn sec" href="../taller/" target="_blank" rel="noopener" data-app>Abrir la app del taller</a><p class="gris chico solo-pc" style="margin:12px 0 0">Se abren en otra pestaña. Con <b>Ctrl + clic</b> (Cmd en Mac) quedan atrás y seguís acá.</p><h2>Tu cuenta</h2>' +
       (S.rol === 'admin' ? '<button class="sec" data-ir="maestra">Administración</button>' : '') + '<button class="sec" data-ir="cambiar">Cambiar mi PIN</button><button class="rojo" data-a="salir">Salir en este equipo</button>' + mal(),
     cambiar: () => cab() + '<h1>Cambiar mi PIN</h1><p class="gris">Se cierra tu sesión en los otros equipos donde hayas entrado.</p><form data-f="cambiar"><input type="text" autocomplete="username" value="' + esc(S.nombre) + '" hidden>' + pin('actual', 'PIN actual', 'current-password') + pin('nuevo', 'PIN nuevo', 'new-password') + pin('otra', 'Repetilo', 'new-password') + mal() + bot('Cambiar el PIN', 'Cambiando…') + '</form><button class="link" data-ir="inicio">Volver</button>',
     maestra: () => cab() + '<h1>Administración</h1><p class="gris">Escribí la clave maestra. Se vuelve a pedir después de 15 minutos sin uso.</p><form data-f="maestra">' + inp('maestra', 'Clave maestra', 'type="password" autocomplete="off"') + mal() + bot('Abrir', 'Abriendo…') + '</form><button class="link" data-ir="inicio">Volver</button>',
@@ -158,6 +159,12 @@ dialog{border:0;border-radius:18px;background:var(--card);color:var(--txt);max-w
     if (t.dataset.rol) hacer(async () => { try { const r = await api('usuarioRol', { id: t.dataset.rol, rol: t.value }); if (r.cambiarLlave) avisoLlave('GITHUB_EDITAR', 'Ahora solo puede mirar, pero ese equipo pudo haber quedado con la llave de editar.'); } finally { await traerGente(); } });
   });
   function avisoLlave(k, p) { dialogo('<h2>Falta un paso</h2><p>' + esc(p) + '</p><p>Creá una llave nueva en GitHub, ponela en la propiedad <b>' + k + '</b> del script y borrá la anterior. El resto del equipo recibe la nueva sola, sin hacer nada.</p><button data-x>Entendido</button>'); }
+  // Las otras apps se abren en una pestaña aparte. Desde el ícono de la pantalla de inicio se abren en el lugar,
+  // porque una pestaña nueva no tendría tu ingreso.
+  app.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-app]');
+    if (a && (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches)) a.removeAttribute('target');
+  });
   app.addEventListener('click', async (e) => {
     const b = e.target.closest('button'); if (!b || ocupado) return; const d = b.dataset;
     if (d.ir) { nota = ''; if (d.ir === 'maestra' && pase) { vista = 'admin'; hacer(traerGente); return; } ir(d.ir); return; }

@@ -824,12 +824,24 @@ nav.tabs a .n.ctl-b.err { color: var(--err); }
 .f-cab .id-pill[data-tipo] { background: var(--mc); color: var(--on-s); border: 0; }
 .f-cab .chip.chip-tipo[data-tipo] { background: var(--mb); color: var(--mc); border-color: transparent; font-weight: 700; }
 .f-cab .f-borrar { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; }
-.f-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; margin-bottom: 10px; }
-.f-tabs button.f-tab { min-width: 0; height: 52px; padding: 0 2px; border: 0; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 600; line-height: 1.1; background: color-mix(in srgb, var(--s) 12%, var(--card)); color: var(--s); filter: none; opacity: 1; cursor: pointer; }
-.f-tabs button.f-tab.on { background: var(--s); color: var(--on-s); }
-.f-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.f-tabs button.f-tab { position: relative; }
-.f-tab-av { position: absolute; top: 3px; right: 3px; font-style: normal; font-size: 10px; font-weight: 700; line-height: 1; padding: 3px 5px; border-radius: 999px; background: var(--warn); color: var(--card); white-space: nowrap; }
+.f-cab { background: var(--mb); border-radius: 12px; padding: 10px 12px 10px 18px; border-left: 6px solid var(--mc); }
+.f-nom { min-width: 0; } .f-nom h2 { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 700; color: var(--mc); letter-spacing: -.01em; } .f-nom p { margin: 3px 0 0; font-size: 13.5px; color: var(--txt); }
+@media (min-width: 721px) { .f-cab { position: sticky; top: calc(var(--hh, 60px) + 6px); z-index: 6; box-shadow: 0 0 0 6px var(--bg); } }
+@media (max-width: 420px) { .f-cab { padding-left: 14px; } .f-nom { flex: 1 1 calc(100% - 60px); } .f-cab > span { display: none; } .f-cab .f-borrar { order: 1; } .f-cab .mini:not(.f-borrar) { order: 2; flex: 1 1 auto; } .f-nom h2 { font-size: 24px; } }
+.f-tabs { display: flex; gap: 2px; margin: 0; padding: 4px 6px 0; overflow-x: auto; scrollbar-width: none; position: relative; z-index: 1; } .f-tabs::-webkit-scrollbar { display: none; }
+.f-tabs button.f-tab { flex: 1 0 auto; min-width: 0; height: 40px; min-height: 40px; padding: 0 12px; border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13.5px; font-weight: 600; line-height: 1; background: transparent; color: var(--mute); white-space: nowrap; filter: none; box-shadow: none; }
+.f-tabs button.f-tab svg { width: 16px; height: 16px; flex: none; color: var(--s); }
+.f-tabs button.f-tab:hover { color: var(--txt); background: var(--soft2); }
+.f-tabs button.f-tab.on { background: var(--card); color: var(--txt); font-weight: 700; border-color: var(--borde2); box-shadow: inset 0 3px 0 var(--s); margin-bottom: -1px; height: 41px; }
+.f-tabs button.f-tab:focus-visible { outline: 2px solid var(--s); outline-offset: -3px; }
+.f-tab-av { font-style: normal; font-size: 11px; font-weight: 700; line-height: 1; padding: 3px 6px; border-radius: 999px; background: var(--warn); color: var(--card); white-space: nowrap; }
+.f-cuerpo .f-p { border: 1px solid var(--borde2); border-radius: 12px; background: var(--card); overflow: hidden; } .f-cuerpo .f-p > .fsec { border: 0; border-radius: 0; margin: 0; box-shadow: none; } .f-cuerpo .f-p > .fsec + .fsec { border-top: 1px solid var(--borde2); }
+@media (min-width: 721px) { .f-tabs button.f-tab { padding: 0 8px; font-size: 13px; } }
+@media (min-width: 721px) and (max-width: 1199px) { .f-tabs button.f-tab svg { display: none; } .f-tabs button.f-tab { padding: 0 7px; } }
+.f-tabs.mas-der { -webkit-mask-image: linear-gradient(to left, transparent, #000 40px); mask-image: linear-gradient(to left, transparent, #000 40px); }
+.f-tabs.mas-izq { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px); mask-image: linear-gradient(to right, transparent, #000 40px); }
+.f-tabs.mas-izq.mas-der { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+@media (max-width: 720px) { .f-tabs button.f-tab { height: 44px; min-height: 44px; flex: 0 0 auto; } .f-tabs button.f-tab.on { height: 45px; } .f-tabs button.f-tab svg { display: none; } }
 .f-p[hidden] { display: none; }
 .f-cuerpo.con-lado { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 12px; align-items: start; }
 .f-lado .tabla-wrap { overflow-x: auto; }
@@ -839,7 +851,6 @@ nav.tabs a .n.ctl-b.err { color: var(--err); }
 .f-lado .pz-tag { width: 16px; height: 16px; border-radius: 4px; }
 .f-lado .pz-tag svg { width: 11px; height: 11px; }
 @media (min-width: 1500px) { .f-cuerpo.con-lado { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } }
-@media (max-width: 420px) { .f-tabs { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Reordenar módulos */
 .f-items { padding-top: 4px; }
@@ -914,7 +925,7 @@ nav.tabs a[data-tab].activa .n, nav.tabs a[data-tab].activa .n.ctl-b, nav.tabs a
         <button id="btnNombre" class="sec" title="Tu nombre: se ve cuando editás un proyecto y queda en el historial">Mi nombre</button>
         <button id="btnCfg" class="sec" title="Conectar GitHub">GitHub</button>
         <button id="btnAvisos" class="sec" title="Avisos del proyecto: vigentes y descartados">Avisos</button>
-        <div class="ver-app" title="Versión de la app">v18 · 23/12/26</div>
+        <div class="ver-app" title="Versión de la app">v19 · 24/12/26</div>
       </div>
     </div>
   </header>
@@ -4302,32 +4313,40 @@ window.Sesion = (() => {
     const nFijo = num(m.eFijo), nEst = Math.min(12, nFijo + num(m.eMovil)), ys = Array.from({ length: nEst }, (_, i) => y1 - z - (q(H) - 2 * z) * (i + 1) / (nEst + 1)), dos = num(m.pteExtra) > 0;
     // cajones: los de frente a la vista, de arriba hacia abajo como están cargados; los internos, apilados desde la base
     const caj = D.cajones.filter(c => String(c.idModulo || '').trim() === id), libre = (c) => (M.CORREDERAS[c.corredera || pr.corredera] || { libre: 20 }).libre, cajas = [], frentes = []; let yf = 0, yi = E;
-    caj.filter(c => c.interno !== true).forEach(c => { const hf = num(c.lPlaca) || num(c.h) + 50; frentes.push([yf, hf]); yf += hf; cajas.push([Math.min(H - yf, H) + E + libre(c), c]); });
-    caj.filter(c => c.interno === true).forEach(c => { cajas.push([yi + libre(c), c]); yi += libre(c) + num(c.h) + 30; });
+    // Es interno si está marcado, o si su frente entra entre los laterales: va detrás del frente de otro cajón.
+    const esInt = (c) => c.interno === true || (num(c.aPlaca) > 0 && num(c.aPlaca) <= L - 2 * E), vis = caj.filter(c => !esInt(c)), ints = caj.filter(esInt), internos = [];
+    const altoF = (c) => num(c.lPlaca) || num(c.h) + 50, suma = vis.reduce((t, c) => t + altoF(c), 0), k = suma > H ? H / suma : 1;     // si los frentes suman más que el módulo, se achican para que entren
+    const huecos = []; let noEntra = 0;
+    vis.forEach(c => { const hf = altoF(c) * k; frentes.push([yf, hf, altoF(c)]); yf += hf; const fin = H - yf, b = Math.max(fin, 0) + E + libre(c), ha = Math.max(Math.min(num(c.h) || 100, hf - E - libre(c) - 6), 12); cajas.push([b, c, ha]); huecos.push({ b: b + ha, tope: fin + hf - E }); });
+    ints.forEach(c => {
+      const ha = num(c.h) || 100, alto1 = Math.max(ha + libre(c), num(c.lPlaca)), u = huecos.find(x => x.tope - x.b >= alto1 + 6), b = u ? u.b + 6 : vis.length ? null : yi;
+      const base = b === null ? huecos.reduce((m, x) => x.tope - x.b > m.tope - m.b ? x : m).b + 6 : b;
+      const tope = Math.max(H - E - base, 12); if (tope < alto1) noEntra++; cajas.push([base + libre(c), c, Math.max(Math.min(ha, tope - libre(c)), 12)]); if (num(c.lPlaca)) internos.push([base, Math.min(num(c.lPlaca), tope)]); if (u) u.b = base + alto1; else if (!vis.length) yi += alto1 + 30;
+    });
     const X = 6, W = q(L);
     let f = R(X, y0, W, q(H), 'd-fondo');
     f += fuera ? R(X, y1 - z, W, z, 'd-p') + (techo ? R(X, y0, W, z, 'd-p') : '') + R(X, y0 + (techo ? z : 0), z, q(H) - z * (techo ? 2 : 1), 'd-p') + R(X + W - z, y0 + (techo ? z : 0), z, q(H) - z * (techo ? 2 : 1), 'd-p')
       : R(X, y0, z, q(H), 'd-p') + R(X + W - z, y0, z, q(H), 'd-p') + R(X + z, y1 - z, W - 2 * z, z, 'd-p') + (techo ? R(X + z, y0, W - 2 * z, z, 'd-p') : '');
     const yTop = techo ? y0 + z : y0;
     f += R(X + z, yTop, W - 2 * z, q(A), 'd-pte') + (dos ? R(X + z, y1 - z - q(A), W - 2 * z, q(A), 'd-pte') : '') + (cat.paranteBase && !techo ? R(X + z, y0, W - 2 * z, z, 'd-p') : '');
-    f += ys.map(y => R(X + z, y - z / 2, W - 2 * z, z, 'd-est')).join('') + cajas.map(([b, c]) => { const a = q(Math.min(num(c.l) || L - 63, L - 36)); return R(X + (W - a) / 2, y1 - q(b) - q(num(c.h) || 100), a, q(num(c.h) || 100), 'd-caj'); }).join('');
+    f += ys.map(y => R(X + z, y - z / 2, W - 2 * z, z, 'd-est')).join('') + cajas.map(([b, c, ha]) => { const a = q(Math.min(num(c.l) || L - 63, L - 36)); return R(X + (W - a) / 2, y1 - q(b + ha), a, q(ha), 'd-caj'); }).join('');
     const vista1 = f + (Z ? R(X, y1, W, q(Z), 'd-zoc') : '') + (Me ? R(X, y0 - q(Me), W, q(Me), 'd-mes') : '');
     const pt = z, DP = q(P), tapa = frentes.length || (cat.puertaObligatoria && m.puertasHechas !== true) || D.puertas.some(p => String(p.idModulo || '').trim() === id);
     const xi = X + (tapa ? pt : 0), wi = DP - (tapa ? pt : 0);
     let c = R(xi, y0, wi, q(H), 'd-lat') + R(xi, y1 - z, wi, z, 'd-p') + (techo ? R(xi, y0, wi, z, 'd-p') : R(xi, y0, q(A), z, 'd-pte')) + R(xi + wi - z - 1.5, yTop, z, q(A), 'd-pte') + (dos ? R(xi + wi - z - 1.5, y1 - z - q(A), z, q(A), 'd-pte') : '') + (m.fondo !== false ? R(xi + wi - 1.5, y0, 1.5, q(H), 'd-est') : '');
     if (tapa) c += frentes.length ? frentes.map(([a, h]) => R(X, y0 + q(a) + .6, pt - .6, q(h) - 1.2, 'd-pta')).join('') : R(X, y0, pt - .6, q(H), 'd-pta');
-    c += ys.map(y => R(xi + 2, y - z / 2, wi - z - 5, z, 'd-est')).join('') + cajas.map(([b, k]) => R(xi + 1, y1 - q(b) - q(num(k.h) || 100), q(num(k.p) || 300), q(num(k.h) || 100), 'd-caj')).join('');
+    c += ys.map(y => R(xi + 2, y - z / 2, wi - z - 5, z, 'd-est')).join('') + cajas.map(([b, x, ha]) => R(xi + z, y1 - q(b + ha), Math.min(q(num(x.p) || 300), wi - z - 2), q(ha), 'd-caj')).join('') + internos.map(([b, h]) => R(xi + .5, y1 - q(b + h), z - .5, q(h), 'd-pta')).join('');
     const vista2 = c + (Z ? R(xi + q(50), y1, z, q(Z), 'd-zoc') : '') + (Me ? R(X, y0 - q(Me), DP, q(Me), 'd-mes') : '');
     // de frente: las hojas con su medida real
     let g = R(X, y0, W, q(H), 'd-fondo') + (Z ? R(X, y1, W, q(Z), 'd-zoc') : '') + (Me ? R(X, y0 - q(Me), W, q(Me), 'd-mes') : ''), hay = false;
-    if (frentes.length) { hay = true; g += frentes.map(([a, h]) => R(X + .8, y0 + q(a) + .8, W - 1.6, q(h) - 1.6, 'd-pta') + (q(h) > 14 ? T(X + W / 2, y0 + q(a) + q(h) / 2 + 3, String(h)) : '')).join(''); }
+    if (frentes.length) { hay = true; g += frentes.map(([a, h, real]) => R(X + .8, y0 + q(a) + .8, W - 1.6, q(h) - 1.6, 'd-pta') + (q(h) > 14 ? T(X + W / 2, y0 + q(a) + q(h) / 2 + 3, String(real)) : '')).join(''); }
     let x = X + 1; if (m.puertasHechas !== true) D.puertas.filter(p => String(p.idModulo || '').trim() === id).forEach(p => {
       const md = /^(\d+) × (\d+)$/.exec(medidaPuerta(p)); if (!md) return; const ha = Number(md[1]), an = Number(md[2]);
       for (let k = 0; k < Math.min(8, cantPuerta(p)); k++) { hay = true; const y = p.corte === 'Puerta32' ? y1 - q(ha) - .5 : y0 + .5; g += R(x, y, q(an), q(ha), 'd-pta' + (p.aConfirmar ? ' d-dud' : '')) + (q(an) > 26 ? T(x + q(an) / 2, y + q(ha) / 2 + 3, an + (p.aConfirmar ? '?' : '')) : ''); x += q(an) + .8; }
     });
     const caja = (inner, w, t, cota) => '<figure><svg viewBox="0 0 ' + (w + 12).toFixed(0) + ' ' + (alto + 26).toFixed(0) + '" style="width:' + (w + 12).toFixed(0) + 'px" role="img" aria-label="' + esc(id + ', ' + t.toLowerCase()) + '">' + inner + T(6 + w / 2, alto + 20, cota) + '</svg><figcaption>' + t + '</figcaption></figure>';
     return '<div class="fsec dibujo" id="f-dibujo"><h4>Dibujo</h4><div class="d-vistas">' + caja(vista1, W, 'Por dentro', L + ' × ' + H) + caja(vista2, DP, 'De costado', String(P)) + (hay ? caja(g, Math.max(W, x - X), 'De frente', L + ' × ' + H) : '') + '</div>' +
-      '<p class="hint d-ref"><i class="d-k pte"></i>Parantes <i class="d-k est"></i>Estantes' + (caj.length ? ' <i class="d-k caj"></i>Cajones' : '') + '</p>' + (nFijo ? '<p class="hint" style="margin:4px 0 0">Los estantes se dibujan repartidos parejo. La altura del fijo la dice el plano.</p>' : '') + '</div>';
+      '<p class="hint d-ref"><i class="d-k pte"></i>Parantes <i class="d-k est"></i>Estantes' + (caj.length ? ' <i class="d-k caj"></i>Cajones' : '') + '</p>' + (suma > H ? '<p class="hint" style="margin:4px 0 0;color:var(--warn)">Los frentes suman ' + suma + ' y el módulo mide ' + H + ': los achiqué para dibujarlos.</p>' : '') + (vis.length && ints.length ? '<p class="hint" style="margin:4px 0 0">' + (ints.length === 1 ? 'Un cajón va por dentro, detrás de un frente.' : ints.length + ' cajones van por dentro, detrás de un frente.') + (noEntra ? ' Con estas alturas no queda lugar: revisalas.' : '') + '</p>' : '') + (nFijo ? '<p class="hint" style="margin:4px 0 0">Los estantes se dibujan repartidos parejo. La altura del fijo la dice el plano.</p>' : '') + '</div>';
   }
   function vistaTallerTab() {
     if (!R || !R.ok) return sinResultado();
@@ -4440,12 +4459,18 @@ window.Sesion = (() => {
 
   // Pestañas internas de la ficha. La elegida se conserva al pasar de un módulo a otro.
   let fichaTab = 'med';
+  // En el celular la fila de pestañas se desliza: la elegida queda siempre a la vista.
+  function mostrarPestana(x) { const b = x && x.parentNode; if (b && b.scrollWidth > b.clientWidth) b.scrollLeft = x.offsetLeft - (b.clientWidth - x.offsetWidth) / 2; if (b) bordesPestanas(b); }
+  // El borde se desvanece del lado donde quedan más pestañas.
+  function bordesPestanas(b) { const r = b.scrollWidth - b.clientWidth; b.classList.toggle('mas-izq', b.scrollLeft > 4); b.classList.toggle('mas-der', r > 4 && b.scrollLeft < r - 4); }
+  document.addEventListener('scroll', e => { const b = e.target; if (b.classList && b.classList.contains('f-tabs')) bordesPestanas(b); }, true);
+  window.addEventListener('resize', () => document.querySelectorAll('.f-tabs').forEach(bordesPestanas));
   const mqAncha = matchMedia('(min-width: 1200px)');   // desde este ancho, “Así va saliendo” queda al costado
   function mostrarFichaTab(k) {
     const d = document.querySelector('#main .f-detalle'); if (!d || !d.querySelector('.f-p[data-p="' + k + '"]')) return;
     fichaTab = k;
     d.querySelectorAll('.f-p').forEach(x => { x.hidden = x.dataset.p !== k; });
-    d.querySelectorAll('.f-tab').forEach(x => { const on = x.dataset.ftab === k; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    d.querySelectorAll('.f-tab').forEach(x => { const on = x.dataset.ftab === k; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); if (on) mostrarPestana(x); });
   }
 
   function seccionFicha(titulo, tk, id, textoAdd, opt) {
@@ -4682,7 +4707,7 @@ window.Sesion = (() => {
     const av = avisosDeModulo(id);
     const avHtml = av.length ? '<div class="avisos" style="margin:0 0 10px"><ul style="margin:0">' + av.map(a => '<li>' + esc(a.texto) + (a.codigo === 'columna-parante' && !soloLectura ? ' <button class="sec mini" data-acc="f-parante">Sumar el segundo parante</button>' : '') + (a.codigo === 'tapacanto-mezcla' && !soloLectura ? ' <button class="sec mini" data-acc="f-separar" data-pieza="' + esc(a.pieza) + '">Separar por medida</button>' : '') + btnDescartar(a) + '</li>').join('') + '</ul></div>' : '';
 
-    const cabecera = '<div class="f-cab"><span class="id-pill id-grande" data-tipo="' + tipoKey(m.tipo) + '">' + esc(id) + '</span><span class="chip">' + esc(m.ambiente || '—') + '</span><span class="chip chip-tipo" data-tipo="' + tipoKey(m.tipo) + '">' + esc(m.tipo || '—') + '</span>' +
+    const cabecera = '<div class="f-cab" data-tipo="' + tipoKey(m.tipo) + '"><div class="f-nom"><h2>' + esc(id) + '</h2><p>' + esc([m.tipo || 'Sin tipo', m.ambiente, [m.h, m.l, m.p].every(x => num(x) > 0) ? [m.h, m.l, m.p].join(' × ') : ''].filter(Boolean).join(' · ')) + '</p></div>' +
       '<span style="flex:1"></span><button class="mini" data-acc="f-guardar" title="Guardar el proyecto con este módulo">' + ICO.save + ' Guardar módulo</button><button class="sec mini" data-acc="f-tipo-guardar" title="Guardar este módulo como plantilla">☆ Guardar como tipo</button><button class="peligro mini f-borrar" data-acc="f-borrar-mod" title="Borrar módulo" aria-label="Borrar módulo">' + ICO.trash + '</button></div>' + avHtml;
     const sMedidas = '<div class="fsec">' +
       '<div class="f-fila2">' + campo('ambiente') + campo('tipo') + '</div>' +
@@ -4732,7 +4757,7 @@ window.Sesion = (() => {
       const porTab = {};
       av.forEach(a => { let k = pestanaDeAviso(a); if (!tabs.some(t => t[0] === k)) k = 'med'; (porTab[k] = porTab[k] || []).push(a.texto); });
       const marca = (k) => porTab[k] ? '<i class="f-tab-av" title="' + esc(porTab[k].join('\n')) + '">⚠ ' + porTab[k].length + '</i>' : '';
-      const barra = '<div class="f-tabs no-print" role="tablist">' + tabs.map(([k, t, ic, c]) => '<button type="button" role="tab" class="f-tab' + (k === act ? ' on' : '') + '" aria-selected="' + (k === act) + '" data-ftab="' + k + '" data-sec="' + c + '"' + (porTab[k] ? ' aria-label="' + t + ': ' + porTab[k].length + ' aviso' + (porTab[k].length > 1 ? 's' : '') + '"' : '') + '>' + secIco(ic, 18) + '<span>' + t + '</span>' + marca(k) + '</button>').join('') + '</div>';
+      const barra = '<div class="f-tabs no-print" role="tablist">' + tabs.map(([k, t, ic, c]) => '<button type="button" role="tab" class="f-tab' + (k === act ? ' on' : '') + '" aria-selected="' + (k === act) + '" data-ftab="' + k + '" data-sec="' + c + '"' + (porTab[k] ? ' aria-label="' + t + ': ' + porTab[k].length + ' aviso' + (porTab[k].length > 1 ? 's' : '') + '"' : '') + '>' + secIco(ic, 16) + '<span>' + t + '</span>' + marca(k) + '</button>').join('') + '</div>';
       const paneles = tabs.map(([k, , , , html]) => '<div class="f-p" data-p="' + k + '"' + (k === act ? '' : ' hidden') + '>' + html + '</div>').join('');
       return ancho ? '<div class="f-cuerpo con-lado"><div style="min-width:0">' + barra + paneles + '</div><div class="f-lado" style="min-width:0">' + sDib + sVivo + '</div></div>' : '<div class="f-cuerpo">' + barra + paneles + '</div>';
     }
@@ -4746,6 +4771,7 @@ window.Sesion = (() => {
     const d = f.querySelector('.f-detalle'), on = f.querySelector('.f-mod.on'); if (!d) return;
     if (mqAngosta.matches && on) { if (on.nextElementSibling !== d) on.after(d); }
     else if (d.parentNode !== f) f.appendChild(d);
+    mostrarPestana(d.querySelector('.f-tab.on'));
   }
   // Lleva la vista al módulo elegido, con su ficha justo debajo.
   function verModuloSel() {
